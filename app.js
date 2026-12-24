@@ -627,7 +627,7 @@
       ctx.font = '800 18px -apple-system, sans-serif';
       ctx.fillStyle = '#e86f51';
       ctx.fillText('✦', Math.sin(t) * 24 - 8, -22);
-      ctx.fillStyle = '#334b37';
+      ctx.fillStyle = '#2e2559';
       ctx.fillText('#@!', Math.cos(t * 0.8) * 12 - 16, 4);
       ctx.restore();
     }
