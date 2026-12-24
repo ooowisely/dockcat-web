@@ -1,199 +1,433 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DockCat — 一只住在你 Dock 栏上的猫</title>
-  <meta name="description" content="DockCat 是一款专为 macOS 打造的纯矢量桌面宠物，支持 7 种猫咪毛色、喵喵队开大会、治愈打呼噜声、打架对峙、逗蝴蝶与 24 节气大雪特效。" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f6f5ef" />
+  <meta name="description" content="DockCat，一只住在你 Mac Dock 栏上的纯 Swift 原生小猫。7 种毛色与专属声线、8 种多猫互动剧本、趴顶拍打 Dock 图标、三段式鼻涕泡打盹、逗蝴蝶与 24 节气大雪联动。" />
+  <title>DockCat — 桌面再忙，也要有猫。</title>
   <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-  <div class="wrap">
-    <!-- 顶部极简导航 -->
-    <header class="nav">
-      <a class="brand" href="#">
-        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3.4 12.9L4.6 4.1c1.4.2 3.5 1.8 4.8 3.2 1.7-.7 3.5-.7 5.2 0 1.3-1.4 3.4-3 4.8-3.2l1.2 8.8c1.9 4.8-1.6 8.8-8.6 8.8s-10.5-4-8.6-8.8zm4.4.9a1.5 1.7 0 1 0 3 0 1.5 1.7 0 1 0-3 0zm5.4 0a1.5 1.7 0 1 0 3 0 1.5 1.7 0 1 0-3 0z" fill-rule="evenodd"/>
-        </svg>
-        <span>DockCat</span>
+  <div class="nav-wrap">
+    <nav class="nav wrap" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="DockCat 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 10 4.5 4.5 9 7l3-2 3 2 4.5-2.5L19 10c1.2 1.4 1.8 2.9 1.5 4.7-.5 3.1-3.9 5.3-8.5 5.3s-8-2.2-8.5-5.3C3.2 12.9 3.8 11.4 5 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M8.5 13h.01M15.5 13h.01M10 16c1.3 1 2.7 1 4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>DockCat<small>YOUR TINY DESK FRIEND</small></span>
       </a>
-      <nav class="nav-links">
+      <div class="nav-links">
+        <a href="#play">摸摸小猫</a>
         <a href="#features">它会做什么</a>
-        <a href="#install">安装</a>
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="切换深浅色外观" title="切换深浅色外观">◐</button>
-        <a href="https://github.com/ooowisely" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </header>
-
-    <!-- 首屏 Hero -->
-    <section class="hero">
-      <div class="hero-left">
-        <h1>一只住在你 <span class="mark">Dock 栏</span>上的猫</h1>
-        <p class="lede">
-          在 macOS 屏幕底部的 Dock 栏上散步、坐下摇尾巴、蜷成一团打呼噜、睡醒伸大懒腰，还能喊上 7 只不同花色的小猫一起开大会、弓背对峙、互相挥猫猫拳。纯矢量绘制，不联网，不打扰你手头的工作。
-        </p>
-
-        <div class="cta-row">
-          <a class="btn-primary" href="./DockCat-1.0.0-universal.dmg" download>
-            <span class="btn-main">下载 macOS 通用版</span>
-            <span class="btn-sub">macOS 11.0+ · Apple Silicon &amp; Intel · 1.2 MB</span>
-          </a>
-          <div class="cta-links">
-            <a href="#install">查看安装说明</a>
-            <span class="dot">·</span>
-            <a href="#features">看看它都会啥</a>
-          </div>
-        </div>
-
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-num">7</div>
-            <div class="stat-label">种精选毛色<br/><span>可单养也能全员开大会</span></div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">1.2 MB</div>
-            <div class="stat-label">通用安装包<br/><span>纯 Swift 原生零依赖</span></div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">24</div>
-            <div class="stat-label">节气联动<br/><span>大雪自动飘雪铺积雪</span></div>
-          </div>
-        </div>
+        <a href="#voices">专属声线</a>
+        <a href="#install">安装方式</a>
       </div>
-
-      <!-- 右侧实时交互式 Dock 舞台 -->
-      <div class="hero-right">
-        <div class="stage" id="catStage">
-          <div class="hint" id="stageHint">在这块 Dock 上摸摸小猫、点它蹦跳，或试试下方按钮</div>
-          <canvas id="dockCanvas" width="960" height="620" aria-label="DockCat 实时互动演示"></canvas>
-        </div>
-
-        <!-- 7 种毛色胶囊切换 -->
-        <div class="control-block">
-          <div class="control-label">毛色</div>
-          <div class="pills" id="breedPills" role="group" aria-label="选择猫咪毛色">
-            <button class="pill" data-breed="black" aria-pressed="true"><span class="swatch sw-black"></span>黑猫</button>
-            <button class="pill" data-breed="siamese" aria-pressed="false"><span class="swatch sw-siamese"></span>暹罗猫</button>
-            <button class="pill" data-breed="calico" aria-pressed="false"><span class="swatch sw-calico"></span>三花猫</button>
-            <button class="pill" data-breed="orange" aria-pressed="false"><span class="swatch sw-orange"></span>橘猫</button>
-            <button class="pill" data-breed="cow" aria-pressed="false"><span class="swatch sw-cow"></span>奶牛猫</button>
-            <button class="pill" data-breed="silver" aria-pressed="false"><span class="swatch sw-silver"></span>银渐层</button>
-            <button class="pill" data-breed="jianzhou" aria-pressed="false"><span class="swatch sw-jianzhou"></span>简州猫</button>
-          </div>
-        </div>
-
-        <!-- 互动体验按钮 -->
-        <div class="control-block">
-          <div class="control-label">试试互动</div>
-          <div class="pills" id="actionPills">
-            <button class="pill action-pill" id="btnParty" aria-pressed="false">🐾 喵喵队开大会</button>
-            <button class="pill action-pill" id="btnNap" aria-pressed="false">💤 哄它打盹</button>
-            <button class="pill action-pill" id="btnButterfly" aria-pressed="false">🦋 逗蝴蝶</button>
-            <button class="pill action-pill" id="btnSnow" aria-pressed="false">❄️ 大雪积雪</button>
-          </div>
-        </div>
+      <div class="nav-right">
+        <span class="version">macOS 11.0+ · v1.0.0</span>
+        <a class="btn btn-dark" href="https://ooowisely.github.io/dockcat-web/DockCat-1.0.0-universal.dmg" download>领养一只 <span class="arrow">↗</span></a>
+        <button class="mobile-menu" type="button" aria-label="跳转到安装" onclick="document.querySelector('#install').scrollIntoView({behavior:'smooth'})">☰</button>
       </div>
-    </section>
-
-    <!-- 特色功能区 -->
-    <section class="section" id="features">
-      <h2>它会做什么</h2>
-      <div class="features">
-        <article class="card feature">
-          <div class="emoji">🐾</div>
-          <h3>贴着 Dock 栏散步</h3>
-          <p>实时读取 macOS 真实 Dock 栏位置与宽度，走到尽头会优雅转身。非猫咪区域完全鼠标穿透，一点也不挡底下的窗口与图标。</p>
-        </article>
-        <article class="card feature">
-          <div class="emoji">🎨</div>
-          <h3>7 种毛色 · 喵喵队开大会</h3>
-          <p>内置黑猫、暹罗、三花、橘猫、奶牛、银渐层、简州猫。打开「喵喵队开大会」，7 只小猫同框偶遇会贴贴、拍毛线球、弓背对峙甚至挥猫猫拳。</p>
-        </article>
-        <article class="card feature">
-          <div class="emoji">💤</div>
-          <h3>打盹呼噜 &amp; 醒来伸懒腰</h3>
-          <p>走累了自己蜷起来打盹冒 Zzz，伴随着温柔的治愈打呼噜声；睡醒会伸个大懒腰打哈欠，打架时还有奶凶拌嘴音效，随时可一键静音。</p>
-        </article>
-        <article class="card feature">
-          <div class="emoji">🦋</div>
-          <h3>摸头、拎起与逗蝴蝶</h3>
-          <p>鼠标移到身上会停下来坐好眯眼冒爱心，按住可以把它拎起来晃小短腿；打开逗蝴蝶，小猫会坐着紧盯光标并纵身跃起扑抓。</p>
-        </article>
-        <article class="card feature">
-          <div class="emoji">❄️</div>
-          <h3>24 节气天气特效</h3>
-          <p>自动根据系统时间识别 24 节气：到了「大雪」会在 Dock 栏上方轻柔飘雪并铺上一层贴合顶边的积雪，也可以在菜单里随时预览。</p>
-        </article>
-        <article class="card feature">
-          <div class="emoji">⏰</div>
-          <h3>纯原生轻量 · 定时喵叫</h3>
-          <p>全部用 Swift + AppKit 纯矢量绘制，没有 Electron 负担、不联网也不采集隐私；还能设置定时提醒，到点正坐张嘴喵喵提醒你休息。</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 安装区 -->
-    <section class="section" id="install">
-      <h2>安装</h2>
-      <div class="install-grid">
-        <article class="card os mine">
-          <div class="os-head">
-            <h3>macOS 通用版</h3>
-            <span class="badge">你的系统</span>
-          </div>
-          <p class="os-meta">macOS 11.0 及以上，Apple Silicon（M1–M4）与 Intel Mac 均原生支持，安装包约 1.2 MB。</p>
-          <ol class="steps">
-            <li>下载 <code>DockCat-1.0.0-universal.dmg</code>，双击挂载后把 <code>DockCat.app</code> 拖进「应用程序」文件夹。</li>
-            <li>首次打开若提示来自未识别开发者，打开「终端」粘贴这行命令回车即可放行并启动：
-              <div class="code-box">
-                <pre><code id="cmdQuarantine">xattr -dr com.apple.quarantine /Applications/DockCat.app && open /Applications/DockCat.app</code></pre>
-                <button class="copy-btn" type="button" data-copy-target="cmdQuarantine">复制</button>
-              </div>
-            </li>
-            <li>启动后小猫直接出现在 Dock 栏上方，点击顶部菜单栏小猫图标或右键小猫即可切换毛色、体型、开大会、节气特效与音效开关。</li>
-          </ol>
-          <a class="inline-dl" href="./DockCat-1.0.0-universal.dmg" download>下载 DockCat-1.0.0-universal.dmg</a>
-        </article>
-
-        <article class="card os">
-          <div class="os-head">
-            <h3>右键与菜单栏玩法</h3>
-            <span class="badge badge-subtle">使用贴士</span>
-          </div>
-          <p class="os-meta">安装打开后，右键小猫或点击屏幕顶部菜单栏的小黑猫图标，即可随时调教你的桌面小猫。</p>
-          <ol class="steps">
-            <li><strong>换毛色 &amp; 喵喵队开大会</strong>：7 种花色随心切换；开启「喵喵队开大会」后 7 只小猫同框漫步、贴贴、玩球、弓背对峙与挥猫猫拳。</li>
-            <li><strong>体型与行走范围</strong>：支持小巧 (0.8x) / 标准 (1.0x) / 肥猫 (1.25x)，可选「仅沿 Dock 栏顶部」或「整个屏幕底部边缘」。</li>
-            <li><strong>24 节气 &amp; 治愈音效</strong>：大雪节气自动在 Dock 顶边飘雪铺积雪（支持手动预览）；熟睡打呼声与打架音效可随时在菜单一键静音。</li>
-          </ol>
-          <a class="inline-dl" href="#catStage">回到顶部交互舞台试玩 ↑</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- 温馨说明卡片 -->
-    <section class="section">
-      <div class="card note-banner">
-        <div class="note-text">
-          <h2>做一只不打扰你的桌面小猫 🐟</h2>
-          <p>
-            写代码累了抬头看一眼，发现橘猫和三花正在 Dock 栏上互相挥猫猫拳，黑猫蜷在雪地里打着呼噜冒 Zzz——这就是做 DockCat 的全部初衷。完全离线运行，不申请多余权限，也不偷看你屏幕上的任何内容。
-          </p>
-        </div>
-        <div class="note-chip">
-          <div class="note-chip-title">DockCat v1.0.0</div>
-          <div class="note-chip-sub">Swift · AppKit · Universal</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 页脚 -->
-    <footer class="footer">
-      <p>DockCat · 专为 macOS 打造的纯矢量 Dock 栏桌面宠物 · 完全本地运行</p>
-      <p>由 <a href="https://github.com/ooowisely" target="_blank" rel="noopener">ooowisely</a> 维护 · 愿每一行代码旁都有小猫陪伴</p>
-    </footer>
+    </nav>
   </div>
 
+  <main id="top">
+    <!-- 首屏 Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">A LITTLE CAT, A LITTLE JOY</span>
+          <h1>桌面再忙，<br>也要有<span>猫。</span></h1>
+          <p class="hero-lead">
+            一只住在 Mac Dock 栏上的小猫。陪你散步、蜷缩打盹冒鼻涕泡、无聊趴顶拍打 Dock 图标、追逐蝴蝶，还能召集 7 只不同毛色与声线的朋友来一场猫猫大会。它很有存在感，却从不打扰你。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="https://ooowisely.github.io/dockcat-web/DockCat-1.0.0-universal.dmg" download>下载 DockCat <span class="arrow">↓</span></a>
+            <a class="btn btn-light" href="#play">先和它玩一会 <span class="arrow">↘</span></a>
+          </div>
+          <div class="meta-row">
+            <span>◈ Swift + AppKit 原生</span>
+            <b></b>
+            <span>◌ 完全本地离线运行</span>
+            <b></b>
+            <span>⌘ Apple Silicon &amp; Intel</span>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="desktop-scene" role="img" aria-label="Mac 桌面 Dock 栏上的三只小猫示意图">
+            <div class="menu-bar">
+              <div class="menu-left">
+                <i class="apple-dot"></i>
+                <b>DockCat</b>
+                <span>喵喵队</span>
+                <span>节气</span>
+                <span>提醒</span>
+              </div>
+              <div class="menu-right">
+                <span>◉</span>
+                <span>⌁</span>
+                <span>◔</span>
+                <span>16:28</span>
+              </div>
+            </div>
+            <div class="tiny-window">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <strong>今天也辛苦啦。</strong>
+              <p>工作间隙，记得起来活动一下。<br>我先替你看着桌面和 Dock。</p>
+            </div>
+            <div class="desktop-note">
+              <div class="note-head"><i></i> YOUR DESK COMPANION</div>
+              <div class="note-title">喵，下午好。</div>
+              <div class="note-sub">别忘了喝水，定时提醒<br>到点我会正坐喵喵叫你。</div>
+            </div>
+            <div class="wallpaper-orb"></div>
+            <div class="scene-caption">
+              A QUIET LITTLE PRESENCE
+              <strong>透明区域鼠标穿透，不抢你的窗口焦点。</strong>
+            </div>
+            <div class="dock-shelf">
+              <div class="dock-icon"></div>
+              <div class="dock-icon"></div>
+              <div class="dock-icon"></div>
+              <div class="dock-icon"></div>
+              <div class="dock-divider"></div>
+              <div class="dock-cat">
+                <svg viewBox="0 0 100 110" aria-hidden="true">
+                  <g class="tail"><path d="M62 83 Q87 82 82 59 Q80 48 90 45" fill="none" stroke="#e9a45e" stroke-width="9" stroke-linecap="round"/></g>
+                  <ellipse cx="48" cy="81" rx="27" ry="18" fill="#e9a45e"/>
+                  <ellipse cx="49" cy="88" rx="19" ry="9" fill="#fff0d9"/>
+                  <path d="M24 39 27 16 43 29Q53 25 64 30L78 16 80 43Q86 55 76 67Q66 78 49 77Q29 77 20 64Q14 51 24 39Z" fill="#e9a45e"/>
+                  <path d="m31 26 3 14 8-8M69 27l-5 14-8-9" fill="#f6c69a"/>
+                  <path d="M24 48Q39 39 51 44Q65 39 79 48L77 59Q64 67 49 65Q34 67 24 59Z" fill="#fff0d9"/>
+                  <ellipse cx="39" cy="48" rx="3" ry="4" fill="#384236"/>
+                  <ellipse cx="65" cy="48" rx="3" ry="4" fill="#384236"/>
+                  <path d="m47 55 5 0-2.5 3Z" fill="#b86f62"/>
+                  <path d="M49 58q-5 7-10 1m13-1q5 7 10 1" fill="none" stroke="#655046" stroke-width="1.7" stroke-linecap="round"/>
+                  <ellipse cx="34" cy="98" rx="10" ry="5" fill="#e9a45e"/>
+                  <ellipse cx="64" cy="98" rx="10" ry="5" fill="#e9a45e"/>
+                </svg>
+              </div>
+              <div class="dock-cat">
+                <svg viewBox="0 0 100 110" aria-hidden="true">
+                  <g class="tail"><path d="M62 83 Q87 82 82 59 Q80 48 90 45" fill="none" stroke="#333b35" stroke-width="9" stroke-linecap="round"/></g>
+                  <ellipse cx="48" cy="81" rx="27" ry="18" fill="#343c36"/>
+                  <ellipse cx="49" cy="88" rx="19" ry="9" fill="#f5f0e5"/>
+                  <path d="M24 39 27 16 43 29Q53 25 64 30L78 16 80 43Q86 55 76 67Q66 78 49 77Q29 77 20 64Q14 51 24 39Z" fill="#343c36"/>
+                  <path d="m31 26 3 14 8-8M69 27l-5 14-8-9" fill="#8f9991"/>
+                  <path d="M24 48Q39 39 51 44Q65 39 79 48L77 59Q64 67 49 65Q34 67 24 59Z" fill="#f5f0e5"/>
+                  <ellipse cx="39" cy="48" rx="3" ry="4" fill="#d4dfbd"/>
+                  <ellipse cx="65" cy="48" rx="3" ry="4" fill="#d4dfbd"/>
+                  <path d="m47 55 5 0-2.5 3Z" fill="#b98279"/>
+                </svg>
+              </div>
+              <div class="dock-cat">
+                <svg viewBox="0 0 100 110" aria-hidden="true">
+                  <g class="tail"><path d="M62 83 Q87 82 82 59 Q80 48 90 45" fill="none" stroke="#d0d1c7" stroke-width="9" stroke-linecap="round"/></g>
+                  <ellipse cx="48" cy="81" rx="27" ry="18" fill="#d0d1c7"/>
+                  <ellipse cx="49" cy="88" rx="19" ry="9" fill="#faf8ee"/>
+                  <path d="M24 39 27 16 43 29Q53 25 64 30L78 16 80 43Q86 55 76 67Q66 78 49 77Q29 77 20 64Q14 51 24 39Z" fill="#d0d1c7"/>
+                  <path d="m31 26 3 14 8-8M69 27l-5 14-8-9" fill="#eef0e8"/>
+                  <path d="M24 48Q39 39 51 44Q65 39 79 48L77 59Q64 67 49 65Q34 67 24 59Z" fill="#faf8ee"/>
+                  <ellipse cx="39" cy="48" rx="3" ry="4" fill="#495647"/>
+                  <ellipse cx="65" cy="48" rx="3" ry="4" fill="#495647"/>
+                  <path d="m47 55 5 0-2.5 3Z" fill="#c38e85"/>
+                </svg>
+              </div>
+              <div class="dock-icon"></div>
+              <div class="dock-icon"></div>
+            </div>
+          </div>
+          <div class="float-tag one">
+            <span class="float-icon">⌘</span>
+            <span><strong>原生轻量</strong>通用包约 1.4 MB</span>
+          </div>
+          <div class="float-tag two">
+            <span class="float-icon">🐾</span>
+            <span><strong>7 种毛色</strong>每种都有专属声线</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint">SCROLL TO MEET YOUR CAT</div>
+    </section>
+
+    <!-- 关键数字 -->
+    <section class="stats">
+      <div class="wrap stats-inner">
+        <div class="stat">
+          <strong>7</strong>
+          <span><b>种精选毛色</b>独立声线，可单养也能全员开大会</span>
+        </div>
+        <div class="stat">
+          <strong>1.4<span class="unit">MB</span></strong>
+          <span><b>通用安装包</b>Swift + AppKit 原生零依赖</span>
+        </div>
+        <div class="stat">
+          <strong>8</strong>
+          <span><b>种多猫互动剧本</b>贴贴、毛线球、对峙、烟雾大乱斗</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实时交互试玩场（真实 Canvas 舞台） -->
+    <section class="playground" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">A CAT YOU CAN PLAY WITH</span>
+            <h2>先来认识一下，<br>你的新室友。</h2>
+          </div>
+          <p>挑一只喜欢的毛色，在 Dock 舞台上直接摸它、点它蹦跳，或试试最新加入的「趴顶拍图标」与「大雪节气」。</p>
+        </div>
+
+        <div class="play-card">
+          <div class="play-stage" id="catStage">
+            <div class="stage-label">DOCKCAT PLAYROOM / <b>LIVE CANVAS</b></div>
+            <div class="cat-message" id="catMessage">今天也要开心喵。</div>
+            <div class="hint" id="stageHint">悬停摸摸头 · 点击让它蹦跳 · 点空白处引导散步</div>
+            <canvas id="dockCanvas" width="960" height="620" aria-label="DockCat 实时互动演示"></canvas>
+          </div>
+
+          <div class="play-controls">
+            <span class="eyebrow">01 / PICK YOUR CAT</span>
+            <h3>今天想和谁一起？</h3>
+            <p>全部 7 个品种均采用纯矢量绘制，切换即可看到对应花色与特色声线。</p>
+
+            <div class="control-label">选择毛色</div>
+            <div class="coat-grid" id="breedPills" role="group" aria-label="选择猫咪毛色">
+              <button class="coat" data-breed="black" aria-pressed="false"><i class="coat-face" style="--fur:#2c302d"></i>黑猫</button>
+              <button class="coat" data-breed="siamese" aria-pressed="false"><i class="coat-face" style="--fur:#c9ae8c"></i>暹罗</button>
+              <button class="coat" data-breed="calico" aria-pressed="true"><i class="coat-face" style="--fur:#f3dcc1"></i>三花</button>
+              <button class="coat" data-breed="orange" aria-pressed="false"><i class="coat-face" style="--fur:#f0a860"></i>橘猫</button>
+              <button class="coat" data-breed="cow" aria-pressed="false"><i class="coat-face" style="--fur:#f5f3ea"></i>奶牛</button>
+              <button class="coat" data-breed="silver" aria-pressed="false"><i class="coat-face" style="--fur:#ced6d9"></i>银渐层</button>
+              <button class="coat" data-breed="jianzhou" aria-pressed="false"><i class="coat-face" style="--fur:#9f9a92"></i>简州</button>
+            </div>
+
+            <div class="control-label">试试真实互动</div>
+            <div class="actions-grid">
+              <button class="action-btn" id="btnParty" type="button" aria-pressed="false"><span>🐾</span>喵喵队开大会</button>
+              <button class="action-btn" id="btnNap" type="button" aria-pressed="false"><span>💤</span>哄它打个盹</button>
+              <button class="action-btn" id="btnTapDock" type="button" aria-pressed="false"><span>🎵</span>趴顶拍图标</button>
+              <button class="action-btn" id="btnButterfly" type="button" aria-pressed="false"><span>🦋</span>逗蝴蝶玩</button>
+              <button class="action-btn action-wide" id="btnSnow" type="button" aria-pressed="false"><span>❄️</span>预览大雪节气（飘雪与积雪）</button>
+            </div>
+
+            <div class="play-foot">
+              <i></i>
+              <span id="playStatus">三花猫已就位 · 声线：娇甜软糯奶音「咪呀~」</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 大真实功能 -->
+    <section class="features" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">SMALL THINGS, BIG COMFORT</span>
+            <h2>它不只是待在那儿。<br>它真的有自己的生活。</h2>
+          </div>
+          <p>无需打开多余窗口。抬头看一眼 Dock，就能发现它正在做自己的小事。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-num">01 — WALK</span>
+            <div class="feature-icon">🐾</div>
+            <h3>贴着 Dock 栏散步</h3>
+            <p>通过 CoreGraphics 实时追踪 macOS Dock 的真实位置与宽度，走到边缘自然转身；透明区域鼠标穿透，可切换「仅 Dock 栏」或「整个屏幕底部」。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">02 — FRIENDS</span>
+            <div class="feature-icon">🐈</div>
+            <h3>7 种毛色 · 8 种互动剧本</h3>
+            <p>黑猫、暹罗、三花、橘猫、奶牛、银渐层、简州猫。开大会偶遇会贴贴蹭蹭、拍毛线球、弓背对峙、互拍猫猫拳、追逐打闹，甚至触发动漫烟雾大乱斗。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">03 — NAP</span>
+            <div class="feature-icon">💤</div>
+            <h3>三段式鼻涕泡打盹</h3>
+            <p>睡姿2先吹出 2 个短泡泡小打盹，再进入 8–20 秒随机长泡泡鼓胀循环，破泡瞬间直接惊跳坐起，睡着时伴有温柔无缝的打呼噜声。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">04 — DOCK TAP</span>
+            <div class="feature-icon">🎵</div>
+            <h3>无聊趴顶拍打 Dock 图标</h3>
+            <p>漫步无聊时会趴在 Dock 顶边连续拍打 20–30 秒，爪底泛起柔和双层水波涟漪，耳朵上方随机弹出星星、音符、爱心、问号等 6 种纯矢量符号。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">05 — SEASONS</span>
+            <div class="feature-icon">❄️</div>
+            <h3>24 节气天气联动</h3>
+            <p>自动根据系统日期计算太阳黄经并识别 24 节气。到了「大雪」会在 Dock 上方轻柔飘雪、铺上贴合顶边的积雪，也可在菜单中随时预览或关闭。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">06 — TOUCH &amp; REMIND</span>
+            <div class="feature-icon">⏰</div>
+            <h3>逗蝴蝶、拎起来与定时提醒</h3>
+            <p>摸头坐下冒爱心，按住拎起晃尾巴，开启逗蝴蝶看它跃起扑抓。支持定时提醒（到点正坐张嘴喵叫）、开机自启与音效一键静音。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 品种专属声线一览 -->
+    <section class="voices" id="voices">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">DISTINCT VOICES</span>
+            <h2>每只小猫，<br>都有自己的小脾气和叫声。</h2>
+          </div>
+          <p>基于 <code>AVAudioEngine</code> 实时塑形真实猫声，独立调校音高、语速与共振峰；且只有两只猫激烈大乱斗时才会对飙吵架声，日常打闹安静不吵人。</p>
+        </div>
+        <div class="voice-grid" id="voiceGrid">
+          <button class="voice-card" data-breed="black" type="button">
+            <span class="voice-dot" style="background:#262926"></span>
+            <strong>小黑猫</strong>
+            <span class="voice-tag">沉稳低磁 ·「嗯喵~」</span>
+            <small>低沉胸腔共鸣，干脆稳重</small>
+          </button>
+          <button class="voice-card" data-breed="siamese" type="button">
+            <span class="voice-dot" style="background:#c9ae8c"></span>
+            <strong>暹罗猫</strong>
+            <span class="voice-tag">话痨鼻音 ·「哇呜—喵！」</span>
+            <small>招牌拖长鼻音 + 上扬二连叫</small>
+          </button>
+          <button class="voice-card" data-breed="calico" type="button">
+            <span class="voice-dot" style="background:#e9c396"></span>
+            <strong>三花猫</strong>
+            <span class="voice-tag">娇甜奶音 ·「咪呀~」</span>
+            <small>软糯清亮，带着微微上扬</small>
+          </button>
+          <button class="voice-card" data-breed="orange" type="button">
+            <span class="voice-dot" style="background:#f0a860"></span>
+            <strong>橘猫</strong>
+            <span class="voice-tag">憨厚圆润 ·「嗷呜~喵」</span>
+            <small>浑厚低频，慢悠悠拖长音</small>
+          </button>
+          <button class="voice-card" data-breed="cow" type="button">
+            <span class="voice-dot" style="background:#d8dbd4"></span>
+            <strong>奶牛猫</strong>
+            <span class="voice-tag">元气搞怪 ·「喵！喵！」</span>
+            <small>活泼短促二连叫，第二声上扬</small>
+          </button>
+          <button class="voice-card" data-breed="silver" type="button">
+            <span class="voice-dot" style="background:#c3ccd2"></span>
+            <strong>银渐层</strong>
+            <span class="voice-tag">优雅轻柔 ·「咪~呜」</span>
+            <small>纤细温柔的夹子音色</small>
+          </button>
+          <button class="voice-card" data-breed="jianzhou" type="button">
+            <span class="voice-dot" style="background:#9d958b"></span>
+            <strong>简州猫</strong>
+            <span class="voice-tag">中气十足 ·「喵呜！」</span>
+            <small>响亮利落的田园猎手嗓音</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 原生轻量横幅 -->
+    <section class="native">
+      <div class="wrap">
+        <div class="native-card">
+          <div class="native-copy">
+            <span class="eyebrow">MADE FOR MAC</span>
+            <h2>把可爱留在桌面，<br>把负担留在门外。</h2>
+            <p>DockCat 使用 Swift 与 AppKit 原生构建，没有 Electron 负担、不联网、不采集任何隐私。它安静地住在你的屏幕底部边缘，把注意力留给真正重要的事。</p>
+          </div>
+          <div class="native-points">
+            <div class="native-point"><strong>1.4 MB</strong><span>通用安装包</span></div>
+            <div class="native-point"><strong>0</strong><span>第三方运行依赖</span></div>
+            <div class="native-point"><strong>100%</strong><span>本地离线运行</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三步安装 -->
+    <section class="install" id="install">
+      <div class="wrap install-grid">
+        <div class="install-copy">
+          <span class="eyebrow">READY TO ADOPT?</span>
+          <h2>三步安装，<br>马上有猫。</h2>
+          <p>给它一个 Dock 的位置就好。支持 Apple Silicon（M 系列）与 Intel Mac，macOS 11.0 及以上系统均可原生运行。</p>
+          <div class="compat">
+            <span>macOS 11.0+</span>
+            <span>Apple Silicon</span>
+            <span>Intel Mac</span>
+            <span>Universal</span>
+          </div>
+          <a class="btn btn-dark" style="margin-top:27px" href="https://ooowisely.github.io/dockcat-web/DockCat-1.0.0-universal.dmg" download>下载 macOS 通用版 <span class="arrow">↓</span></a>
+        </div>
+
+        <div class="install-panel">
+          <div class="step">
+            <div class="step-no">01</div>
+            <div>
+              <h3>下载并打开安装包</h3>
+              <p>下载 <code>DockCat-1.0.0-universal.dmg</code>（约 1.4 MB），双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-no">02</div>
+            <div>
+              <h3>首次打开，允许应用启动</h3>
+              <p>如果系统提示应用来自未识别开发者，打开「终端」，复制下面这行命令并回车即可放行启动。</p>
+              <div class="codebox">
+                <code id="terminalCommand">xattr -dr com.apple.quarantine /Applications/DockCat.app && open /Applications/DockCat.app</code>
+                <button class="copy-btn" type="button" id="copyCommand">复制命令</button>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-no">03</div>
+            <div>
+              <h3>去 Dock 边上找它</h3>
+              <p>启动后小猫就会出现在 Dock 上方。右键小猫或点击菜单栏猫咪图标，可切换毛色、体型、行走范围、喵喵队开大会、节气特效、定时提醒、开机自启与音效开关。</p>
+            </div>
+          </div>
+          <div class="install-bottom">
+            <span>安装包约 1.4 MB（1,514,489 字节）<br>版本：DockCat v1.0.0 · Universal</span>
+            <a href="https://ooowisely.github.io/dockcat-web/DockCat-1.0.0-universal.dmg" class="btn btn-dark" download>下载 DockCat <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 10 4.5 4.5 9 7l3-2 3 2 4.5-2.5L19 10c1.2 1.4 1.8 2.9 1.5 4.7-.5 3.1-3.9 5.3-8.5 5.3s-8-2.2-8.5-5.3C3.2 12.9 3.8 11.4 5 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M8.5 13h.01M15.5 13h.01M10 16c1.3 1 2.7 1 4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>DockCat<small>YOUR TINY DESK FRIEND</small></span>
+        </a>
+        <div class="footer-note">愿每一行代码旁，都有小猫陪伴。</div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 DockCat · 专为 macOS 打造的纯矢量 Dock 栏桌面宠物</span>
+        <div class="footer-links">
+          <a href="https://github.com/ooowisely" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已复制命令</div>
   <script src="app.js"></script>
 </body>
 </html>

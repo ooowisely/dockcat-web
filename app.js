@@ -5,46 +5,48 @@
 (() => {
   'use strict';
 
-  // MARK: - 1. 浅/深色主题切换与一键复制命令
-  const themeBtn = document.getElementById('themeToggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const root = document.documentElement;
-      const cur = root.getAttribute('data-theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = cur ? cur === 'dark' : prefersDark;
-      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    });
+  // MARK: - 1. 一键复制命令与 Toast 提示
+  const copyBtn = document.getElementById('copyCommand');
+  const toastEl = document.getElementById('toast');
+  function showToast(text) {
+    if (!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1900);
   }
-
-  document.querySelectorAll('.copy-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const targetId = btn.getAttribute('data-copy-target');
-      const el = targetId ? document.getElementById(targetId) : null;
-      if (!el) return;
-      try {
-        await navigator.clipboard.writeText(el.textContent.trim());
-        const old = btn.textContent;
-        btn.textContent = '已复制';
-        setTimeout(() => { btn.textContent = old; }, 1600);
-      } catch {
-        btn.textContent = '请手动复制';
-        setTimeout(() => { btn.textContent = '复制'; }, 1600);
-      }
-    });
+  copyBtn?.addEventListener('click', async () => {
+    const cmdEl = document.getElementById('terminalCommand');
+    if (!cmdEl) return;
+    const text = cmdEl.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      const old = copyBtn.textContent;
+      copyBtn.textContent = '已复制';
+      showToast('安装命令已复制');
+      setTimeout(() => { copyBtn.textContent = old; }, 1800);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(cmdEl);
+      const sel = getSelection();
+      sel?.removeAllRanges();
+      sel?.addRange(range);
+      showToast('请按 ⌘C 复制选中的命令');
+    }
   });
 
-  // MARK: - 2. 7 种猫咪色板定义（与 macOS 原生版 1:1 对齐）
+  // MARK: - 2. 7 种猫咪色板与真实专属声线（与 macOS 原生版 1:1 对齐）
   const BREEDS = {
-    black:    { name: '黑猫',   body: '#1e1e22', far: '#141418', outline: '#101014', earIn: '#eba0a8', eye: '#f4d35e', nose: '#e89ba3', sock: null,       tail: '#1e1e22' },
-    siamese:  { name: '暹罗猫', body: '#f0e5d1', far: '#dfd2bc', outline: null,      earIn: '#d99a98', eye: '#6db5e8', nose: '#3f2c23', sock: '#463127',  tail: '#463127' },
-    calico:   { name: '三花猫', body: '#fcf8f5', far: '#ebe4df', outline: '#3f3735', earIn: '#f0aaa0', eye: '#b5ce74', nose: '#f4a9a3', sock: null,       tail: '#f6b684' },
-    orange:   { name: '橘猫',   body: '#f3b26b', far: '#df9951', outline: null,      earIn: '#f4a89d', eye: '#3b2b1d', nose: '#e68c82', sock: '#fff3df',  tail: '#f3b26b' },
-    cow:      { name: '奶牛猫', body: '#ffffff', far: '#e6e4e0', outline: '#222227', earIn: '#f0a6ad', eye: '#70b868', nose: '#ea98a0', sock: null,       tail: '#222227' },
-    silver:   { name: '银渐层', body: '#eef2f5', far: '#d4dce3', outline: '#58616a', earIn: '#efb0b6', eye: '#3aa876', nose: '#e08e96', sock: null,       tail: '#b9c2cb' },
-    jianzhou: { name: '简州猫', body: '#8b8884', far: '#726f6b', outline: '#343230', earIn: '#eca4a4', eye: '#b7c762', nose: '#e58686', sock: '#f9f8f6',  tail: '#8b8884' }
+    black:    { name: '小黑猫', voice: '沉稳低磁「嗯喵~」', quote: '别慌，我帮你看着 Dock。', body: '#1e1e22', far: '#141418', outline: '#101014', earIn: '#eba0a8', eye: '#f4d35e', nose: '#e89ba3', sock: null,      tail: '#1e1e22' },
+    siamese:  { name: '暹罗猫', voice: '话痨鼻音「哇呜—喵！」（招牌二连叫）', quote: '哇呜—喵！今天代码写完了吗？', body: '#f0e5d1', far: '#dfd2bc', outline: null,      earIn: '#d99a98', eye: '#6db5e8', nose: '#3f2c23', sock: '#463127', tail: '#463127' },
+    calico:   { name: '三花猫', voice: '娇甜软糯奶音「咪呀~」', quote: '今天也要开心喵。', body: '#fcf8f5', far: '#ebe4df', outline: '#3f3735', earIn: '#f0aaa0', eye: '#b5ce74', nose: '#f4a9a3', sock: null,      tail: '#f6b684' },
+    orange:   { name: '橘猫',   voice: '憨厚圆润「嗷呜~喵」', quote: '工作累了，先吃点小鱼干吧。', body: '#f3b26b', far: '#df9951', outline: null,      earIn: '#f4a89d', eye: '#3b2b1d', nose: '#e68c82', sock: '#fff3df', tail: '#f3b26b' },
+    cow:      { name: '奶牛猫', voice: '元气搞怪「喵！喵！」（二连上扬）', quote: '喵！喵！看我拍这个图标！', body: '#ffffff', far: '#e6e4e0', outline: '#222227', earIn: '#f0a6ad', eye: '#70b868', nose: '#ea98a0', sock: null,      tail: '#222227' },
+    silver:   { name: '银渐层', voice: '优雅轻柔夹子音「咪~呜」', quote: '记得喝水，保持优雅哦。', body: '#eef2f5', far: '#d4dce3', outline: '#58616a', earIn: '#efb0b6', eye: '#3aa876', nose: '#e08e96', sock: null,      tail: '#b9c2cb' },
+    jianzhou: { name: '简州猫', voice: '中气十足「喵呜！」', quote: '有蝴蝶！交给我来抓！', body: '#8b8884', far: '#726f6b', outline: '#343230', earIn: '#eca4a4', eye: '#b7c762', nose: '#e58686', sock: '#f9f8f6', tail: '#8b8884' }
   };
   const BREED_KEYS = Object.keys(BREEDS);
+  const TAP_SYMBOLS = ['star', 'note', 'heart', 'question', 'exclaim', 'dots'];
 
   // MARK: - 3. Canvas 舞台状态与实体
   const canvas = document.getElementById('dockCanvas');
@@ -60,11 +62,20 @@
   const TRACK_MIN = DOCK.x + 56;
   const TRACK_MAX = DOCK.x + DOCK.w - 56;
 
-  let currentBreed = 'black';
+  let currentBreed = 'calico';
   let partyMode = false;
   let snowMode = false;
   let butterflyMode = false;
+  let tapDockMode = false;
   let hintDismissed = false;
+  const msgEl = document.getElementById('catMessage');
+  const statusEl = document.getElementById('playStatus');
+
+  function updateStatusUI(customMsg, customStatus) {
+    const pal = BREEDS[currentBreed] || BREEDS.calico;
+    if (msgEl) msgEl.textContent = customMsg || pal.quote;
+    if (statusEl) statusEl.textContent = customStatus || `${pal.name}已就位 · 声线：${pal.voice}`;
+  }
 
   const mouse = { x: W * 0.5, y: H * 0.4, inside: false };
   const butterfly = { x: W * 0.62, y: 290, phase: 0 };
@@ -109,6 +120,9 @@
       this.isInitiator = false;
       this.zzzTimer = 0.8;
       this.heartCooldown = 0;
+      this.tapPhase = 0;
+      this.tapSymbolTimer = 0.9;
+      this.bubblePhase = 0;
     }
 
     isHovered(mx, my) {
@@ -129,6 +143,17 @@
       this.stateTimer = 14 + Math.random() * 8;
       this.arch = 0;
       this.reach = 0;
+      this.bubblePhase = 0;
+    }
+
+    triggerTapDock() {
+      this.state = 'tap';
+      this.stateTimer = 24;
+      this.arch = 0;
+      this.sleep = 0;
+      this.sit = 0;
+      this.tapPhase = 0;
+      this.tapSymbolTimer = 0.7;
     }
 
     update(dt) {
@@ -195,6 +220,7 @@
       } else if (this.state === 'nap') {
         targetSleep = 1;
         this.jumpY = 0;
+        this.bubblePhase += dt * 1.35;
         this.zzzTimer -= dt;
         if (this.zzzTimer <= 0 && this.sleep > 0.7) {
           spawnParticle('zzz', this.x + (this.facingRight ? 26 : -26), this.y - 54);
@@ -204,6 +230,23 @@
         if (this.stateTimer <= 0) {
           this.state = 'walk';
           this.stateTimer = 4 + Math.random() * 5;
+        }
+      } else if (this.state === 'tap') {
+        targetSleep = 0.78;
+        this.jumpY = 0;
+        this.tapPhase += dt * 6.8;
+        const hit = Math.sin(this.tapPhase);
+        targetReach = 0.25 + Math.max(0, hit) * 0.22;
+        this.tapSymbolTimer -= dt;
+        if (this.tapSymbolTimer <= 0) {
+          const sym = TAP_SYMBOLS[Math.floor(Math.random() * TAP_SYMBOLS.length)];
+          spawnParticle(sym, this.x + (this.facingRight ? 18 : -18), this.y - 84);
+          this.tapSymbolTimer = 1.05 + Math.random() * 0.7;
+        }
+        this.stateTimer -= dt;
+        if (this.stateTimer <= 0 && !tapDockMode) {
+          this.state = 'walk';
+          this.stateTimer = 4 + Math.random() * 4;
         }
       } else if (this.state === 'jump') {
         this.stateTimer -= dt;
@@ -303,12 +346,35 @@
     ctx.save();
     ctx.translate(cat.x, cat.y - cat.jumpY);
 
-    // 地面投影
+    // 地面投影（同步原生端压扁优化：2.6px）
     const shadowW = (44 + slp * 10) * s * Math.max(0.45, 1 - cat.jumpY / 100);
-    ctx.fillStyle = 'rgba(42, 32, 16, 0.16)';
+    ctx.fillStyle = 'rgba(42, 32, 16, 0.20)';
     ctx.beginPath();
-    ctx.ellipse(0, cat.jumpY + 2, shadowW * 0.5, 4.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, cat.jumpY + 1.5, shadowW * 0.5, 2.6, 0, 0, Math.PI * 2);
     ctx.fill();
+
+    // 趴顶拍打 Dock 图标时：爪底柔和双层同心水波涟漪
+    if (cat.state === 'tap') {
+      const cyc = cat.tapPhase % (Math.PI * 2);
+      if (cyc > 0.3 && cyc < 2.9) {
+        const p = (cyc - 0.3) / 2.6;
+        const rx = (12 + p * 38);
+        const ry = (3.5 + p * 9.5);
+        const px = dir * 44;
+        ctx.save();
+        ctx.strokeStyle = `rgba(110, 178, 224, ${(1 - p) * 0.62})`;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.ellipse(px, 4, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(176, 222, 248, ${(1 - p) * 0.45})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(px, 4, rx * 0.62, ry * 0.62, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
 
     ctx.scale(dir * s, s);
     if (reach > 0.02) {
@@ -600,6 +666,25 @@
     ctx.beginPath(); ctx.ellipse(leftEyeX - 2.5, ny + 0.6, 2.2, 1.1, 0, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.ellipse(rightEyeX + 2.5, ny + 0.6, 2.2, 1.1, 0, 0, Math.PI * 2); ctx.fill();
 
+    // 睡姿鼻涕泡（呼吸鼓胀效果）
+    if (cat.state === 'nap' && slp > 0.72) {
+      const bp = 0.5 + 0.5 * Math.sin(cat.bubblePhase);
+      const r = 3.2 + bp * 5.2;
+      ctx.save();
+      ctx.fillStyle = 'rgba(182, 222, 250, 0.58)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.arc(nx + r * 0.82, ny + 0.4 - r * 0.15, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+      ctx.arc(nx + r * 0.55, ny - r * 0.42, r * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
     ctx.restore();
   }
 
@@ -774,6 +859,26 @@
         ctx.fillStyle = '#574c3b';
         ctx.font = '800 20px -apple-system, sans-serif';
         ctx.fillText('Z', -6, 6);
+      } else if (p.kind === 'note') {
+        ctx.fillStyle = '#38a3f1';
+        ctx.font = '800 22px -apple-system, sans-serif';
+        ctx.fillText('♪', -7, 6);
+      } else if (p.kind === 'star') {
+        ctx.fillStyle = '#f4b400';
+        ctx.font = '800 23px -apple-system, sans-serif';
+        ctx.fillText('✨', -10, 6);
+      } else if (p.kind === 'question') {
+        ctx.fillStyle = '#8b6cd9';
+        ctx.font = '800 22px -apple-system, sans-serif';
+        ctx.fillText('?', -6, 6);
+      } else if (p.kind === 'exclaim') {
+        ctx.fillStyle = '#f07152';
+        ctx.font = '800 22px -apple-system, sans-serif';
+        ctx.fillText('!', -4, 6);
+      } else if (p.kind === 'dots') {
+        ctx.fillStyle = '#6c7a66';
+        ctx.font = '800 22px -apple-system, sans-serif';
+        ctx.fillText('…', -9, 4);
       } else {
         ctx.fillStyle = '#ff9f1c';
         ctx.font = '800 22px -apple-system, sans-serif';
@@ -862,54 +967,94 @@
     }
   });
 
-  const breedPills = document.querySelectorAll('#breedPills .pill');
+  const breedPills = document.querySelectorAll('#breedPills .coat');
+  const voiceCards = document.querySelectorAll('#voiceGrid .voice-card');
+
+  function selectBreed(b, shouldScroll = false) {
+    if (!b || !BREEDS[b]) return;
+    dismissHint();
+    currentBreed = b;
+    partyMode = false;
+    tapDockMode = false;
+    document.getElementById('btnParty')?.setAttribute('aria-pressed', 'false');
+    document.getElementById('btnTapDock')?.setAttribute('aria-pressed', 'false');
+    document.getElementById('btnNap')?.setAttribute('aria-pressed', 'false');
+    breedPills.forEach((p) => p.setAttribute('aria-pressed', p.getAttribute('data-breed') === b ? 'true' : 'false'));
+    voiceCards.forEach((c) => c.classList.toggle('active', c.getAttribute('data-breed') === b));
+    rebuildCats();
+    cats[0].triggerJump();
+    updateStatusUI();
+    if (shouldScroll) document.querySelector('#play')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
   breedPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      dismissHint();
-      const b = pill.getAttribute('data-breed');
-      if (!b || !BREEDS[b]) return;
-      currentBreed = b;
-      partyMode = false;
-      document.getElementById('btnParty')?.setAttribute('aria-pressed', 'false');
-      breedPills.forEach((p) => p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'));
-      rebuildCats();
-      cats[0].triggerJump();
-    });
+    pill.addEventListener('click', () => selectBreed(pill.getAttribute('data-breed'), false));
+  });
+  voiceCards.forEach((card) => {
+    card.addEventListener('click', () => selectBreed(card.getAttribute('data-breed'), true));
   });
 
   const btnParty = document.getElementById('btnParty');
   const btnNap = document.getElementById('btnNap');
+  const btnTapDock = document.getElementById('btnTapDock');
   const btnButterfly = document.getElementById('btnButterfly');
   const btnSnow = document.getElementById('btnSnow');
 
   btnParty?.addEventListener('click', () => {
     dismissHint();
     partyMode = !partyMode;
+    tapDockMode = false;
     btnParty.setAttribute('aria-pressed', String(partyMode));
+    btnTapDock?.setAttribute('aria-pressed', 'false');
     rebuildCats();
+    if (partyMode) updateStatusUI('朋友们，集合啦！', '7 只小猫已同框登场，偶遇会弓背对峙与挥猫猫拳。');
+    else updateStatusUI();
   });
 
   btnNap?.addEventListener('click', () => {
     dismissHint();
+    tapDockMode = false;
+    btnTapDock?.setAttribute('aria-pressed', 'false');
     const allNapping = cats.every((c) => c.state === 'nap');
     btnNap.setAttribute('aria-pressed', String(!allNapping));
     for (const c of cats) {
       if (allNapping) c.triggerJump();
       else c.triggerNap();
     }
+    if (!allNapping) updateStatusUI('嘘……我吹泡泡打个盹。', '已进入打盹模式，鼻涕泡随呼吸起伏，呼噜声准备就绪。');
+    else updateStatusUI();
+  });
+
+  btnTapDock?.addEventListener('click', () => {
+    dismissHint();
+    tapDockMode = !tapDockMode;
+    btnTapDock.setAttribute('aria-pressed', String(tapDockMode));
+    btnNap?.setAttribute('aria-pressed', 'false');
+    for (const c of cats) {
+      if (tapDockMode) c.triggerTapDock();
+      else { c.state = 'walk'; c.stateTimer = 3.5; }
+    }
+    if (tapDockMode) updateStatusUI('哒哒哒，拍拍你的 Dock~', '趴顶拍打模式：爪底泛起双层水波，随机弹出 6 种互动符号。');
+    else updateStatusUI();
   });
 
   btnButterfly?.addEventListener('click', () => {
     dismissHint();
     butterflyMode = !butterflyMode;
     btnButterfly.setAttribute('aria-pressed', String(butterflyMode));
+    if (butterflyMode) updateStatusUI('蝴蝶！别跑！', '在舞台里移动光标，小猫会紧盯并跃起扑抓蝴蝶。');
+    else updateStatusUI();
   });
 
   btnSnow?.addEventListener('click', () => {
     dismissHint();
     snowMode = !snowMode;
     btnSnow.setAttribute('aria-pressed', String(snowMode));
+    if (snowMode) updateStatusUI('下雪啦，伸爪接一片。', '已开启「大雪」节气预览：飘雪与 Dock 顶边积雪。');
+    else updateStatusUI();
   });
+
+  updateStatusUI();
 
   // MARK: - 8. 60fps 主循环
   let lastTs = performance.now();
