@@ -186,9 +186,25 @@
         <div class="play-card">
           <div class="play-stage" id="catStage">
             <div class="stage-label">DOCKCAT PLAYROOM / <b>LIVE CANVAS</b></div>
+            <button class="sound-pill" id="soundToggle" type="button" aria-pressed="false" title="开启真实七品种猫叫声与打呼噜声">
+              <span id="soundIcon">🔇</span><span id="soundLabel">音效关</span>
+            </button>
             <div class="cat-message" id="catMessage">今天也要开心喵。</div>
-            <div class="hint" id="stageHint">悬停摸摸头 · 点击让它蹦跳 · 点空白处引导散步</div>
+            <div class="hint" id="stageHint">悬停摸头 · 点击蹦跳 · 按住拎起晃尾巴 · 右键呼出菜单</div>
             <canvas id="dockCanvas" width="960" height="620" aria-label="DockCat 实时互动演示"></canvas>
+            <!-- 原生风右键菜单 -->
+            <div class="cat-menu" id="catContextMenu" role="menu" hidden>
+              <button type="button" role="menuitem" data-menu="pet">摸摸小猫</button>
+              <button type="button" role="menuitem" data-menu="wag">坐下摇尾巴</button>
+              <button type="button" role="menuitem" data-menu="nap">哄它打盹 / 叫醒</button>
+              <button type="button" role="menuitem" data-menu="tap">趴顶拍打 Dock</button>
+              <button type="button" role="menuitem" data-menu="butterfly">逗蝴蝶 / 结束</button>
+              <div class="menu-sep"></div>
+              <div class="menu-title">小猫体型</div>
+              <button type="button" role="menuitem" data-size="0.8">小巧 (0.8x) ✓</button>
+              <button type="button" role="menuitem" data-size="1.0">标准 (1.0x)</button>
+              <button type="button" role="menuitem" data-size="1.25">大猫 (1.25x)</button>
+            </div>
           </div>
 
           <div class="play-controls">
@@ -285,7 +301,7 @@
             <span class="eyebrow">DISTINCT VOICES</span>
             <h2>每只小猫，<br>都有自己的小脾气和叫声。</h2>
           </div>
-          <p>基于 <code>AVAudioEngine</code> 实时塑形真实猫声，独立调校音高、语速与共振峰；且只有两只猫激烈大乱斗时才会对飙吵架声，日常打闹安静不吵人。</p>
+          <p>基于 <code>AVAudioEngine</code> 实时塑形真实猫声，独立调校音高、语速与共振峰；且只有两只猫激烈大乱斗时才会对飙吵架声，日常打闹安静不吵人。点卡片可切换猫咪并试听声线。</p>
         </div>
         <div class="voice-grid" id="voiceGrid">
           <button class="voice-card" data-breed="black" type="button">
