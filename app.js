@@ -77,27 +77,32 @@
   const CELL_H = 144;
   const GROUND_FROM_TOP = 112; // 144 - 32
   const ANIMS = {
-    walk:     { row: 0, frames: 8, fps: 10 },
-    sit:      { row: 1, frames: 6, fps: 4.5 },
-    sleep:    { row: 2, frames: 6, fps: 2.0 },
-    tap:      { row: 3, frames: 8, fps: 5.5 },
-    jump:     { row: 4, frames: 4, fps: 7.5 },
-    standoff: { row: 5, frames: 2, fps: 3.0 },
-    dangle:   { row: 6, frames: 6, fps: 5.5 },
-    stretch:  { row: 7, frames: 6, fps: 3.2 },
-    bandage:  { row: 8, frames: 4, fps: 8.5 }
+    walk:     { row: 0, frames: 20, fps: 25 },
+    sit:      { row: 1, frames: 12, fps: 10 },
+    sleep:    { row: 2, frames: 16, fps: 4.5 },
+    tap:      { row: 3, frames: 20, fps: 14 },
+    jump:     { row: 4, frames: 8,  fps: 14 },
+    standoff: { row: 5, frames: 6,  fps: 8 },
+    dangle:   { row: 6, frames: 12, fps: 10 },
+    stretch:  { row: 7, frames: 12, fps: 8 },
+    bandage:  { row: 8, frames: 12, fps: 16 }
   };
 
   const sprites = {};
+  const spriteReady = {};
   function loadSprite(breed) {
     if (sprites[breed]) return sprites[breed];
     const img = new Image();
-    img.src = `assets/sprites/${breed}.png`;
+    img.decoding = 'async';
+    img.src = `assets/sprites/${breed}.png?v=2`;
+    // 预解码纹理，避免切换毛色或动作瞬间掉帧卡顿
+    img.decode?.().then(() => { spriteReady[breed] = true; }).catch(() => { spriteReady[breed] = true; });
+    img.onload = () => { spriteReady[breed] = true; };
     sprites[breed] = img;
     return img;
   }
   loadSprite('calico');
-  setTimeout(() => { BREED_KEYS.forEach(loadSprite); }, 350);
+  setTimeout(() => { BREED_KEYS.forEach(loadSprite); }, 250);
 
   // MARK: - 3. Web Audio 真实猫叫声 / 打呼噜 / 大乱斗吵架声引擎
   let soundEnabled = false;
@@ -237,7 +242,9 @@
   const statusEl = document.getElementById('playStatus');
   const menuEl = document.getElementById('catContextMenu');
   if (!canvas || !stageEl) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   const W = 960;
   const H = 620;
@@ -411,7 +418,9 @@
 
       if (this.state === 'walk' || this.state === 'bandage') {
         const dir = this.facingRight ? 1 : -1;
-        this.x += dir * 64 * sizeScalePreset * 1.15 * dt;
+        // 与原生 CatStateMachine.walkSpeed 比例严格对齐，消除滑步与顿挫感
+        const walkSpeedPx = (2 * 6.2 / (0.56 * 0.8)) * getCatDrawScale();
+        this.x += dir * walkSpeedPx * dt;
         this.jumpY = 0;
         if (this.x > TRACK_MAX) { this.x = TRACK_MAX; this.facingRight = false; }
         if (this.x < TRACK_MIN) { this.x = TRACK_MIN; this.facingRight = true; }
@@ -466,8 +475,8 @@
         }
       } else if (this.state === 'jump') {
         this.stateTimer -= dt;
-        const p = 1 - Math.max(0, this.stateTimer / 0.56);
-        this.jumpY = Math.sin(p * Math.PI) * 18 * (sizeScalePreset / 0.8);
+        // 原生 jump 帧已包含完整抛物线跃起高度，避免重复叠加跳动
+        this.jumpY = 0;
         if (this.stateTimer <= 0) {
           this.jumpY = 0;
           if (this.nextStateAfterJump === 'stretch') {
@@ -514,7 +523,7 @@
   function drawCat(cat) {
     if (cat.state === 'hidden') return;
     const img = loadSprite(cat.breed);
-    if (!img || !img.complete || img.naturalWidth === 0) return;
+    if (!img || (!spriteReady[cat.breed] && (!img.complete || img.naturalWidth === 0))) return;
 
     const anim = ANIMS[cat.state] || ANIMS.sit;
     let frameIndex;

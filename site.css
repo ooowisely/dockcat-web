@@ -222,18 +222,18 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
   height: 62.77px;
   flex: none;
   background-repeat: no-repeat;
-  background-size: 800% 900%;
+  background-size: 2000% 900%;
   background-position: 0% 12.5%;
   filter: drop-shadow(0 4px 8px rgba(8, 5, 24, .32));
   animation: heroCatBob 3.2s ease-in-out infinite;
 }
-.hero-cat-black    { background-image: url("assets/sprites/black.png"); animation-delay: 0s; }
-.hero-cat-siamese  { background-image: url("assets/sprites/siamese.png"); animation-delay: -.45s; }
-.hero-cat-calico   { background-image: url("assets/sprites/calico.png"); animation-delay: -.9s; }
-.hero-cat-orange   { background-image: url("assets/sprites/orange.png"); animation-delay: -1.35s; }
-.hero-cat-cow      { background-image: url("assets/sprites/cow.png"); animation-delay: -1.8s; }
-.hero-cat-silver   { background-image: url("assets/sprites/silver.png"); animation-delay: -2.25s; }
-.hero-cat-jianzhou { background-image: url("assets/sprites/jianzhou.png"); animation-delay: -2.7s; }
+.hero-cat-black    { background-image: url("assets/sprites/black.png?v=2"); animation-delay: 0s; }
+.hero-cat-siamese  { background-image: url("assets/sprites/siamese.png?v=2"); animation-delay: -.45s; }
+.hero-cat-calico   { background-image: url("assets/sprites/calico.png?v=2"); animation-delay: -.9s; }
+.hero-cat-orange   { background-image: url("assets/sprites/orange.png?v=2"); animation-delay: -1.35s; }
+.hero-cat-cow      { background-image: url("assets/sprites/cow.png?v=2"); animation-delay: -1.8s; }
+.hero-cat-silver   { background-image: url("assets/sprites/silver.png?v=2"); animation-delay: -2.25s; }
+.hero-cat-jianzhou { background-image: url("assets/sprites/jianzhou.png?v=2"); animation-delay: -2.7s; }
 
 /* 底部深色毛玻璃 macOS Dock 栏（参考图同款 10 枚圆角方块图标） */
 .hero-dock {
