@@ -406,7 +406,15 @@ button:focus-visible, a:focus-visible { outline: 3px solid #759b55; outline-offs
   transition: .2s;
 }
 .action-btn.action-wide { grid-column: 1 / -1; justify-content: center; }
-.action-btn:hover, .action-btn[aria-pressed="true"] { background: #e8f1d9; border-color: #8eab6b; color: #2d4329; }
+.action-btn:hover:not(:disabled), .action-btn[aria-pressed="true"]:not(:disabled) { background: #e8f1d9; border-color: #8eab6b; color: #2d4329; }
+.action-btn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  background: #f2f3ec;
+  border-color: #e4e6dc;
+  color: #8f968a;
+  filter: grayscale(.35);
+}
 .action-btn span:first-child { font-size: 15px; }
 .play-foot { font-size: 11px; color: #6e7866; margin-top: 16px; display: flex; align-items: center; gap: 8px; line-height: 1.5; }
 .play-foot i { flex: none; width: 6px; height: 6px; background: #8cb263; border-radius: 50%; }
