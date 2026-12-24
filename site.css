@@ -397,35 +397,19 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 }
 .sound-pill:hover { transform: translateY(-1px); border-color: #826bd6; }
 .sound-pill[aria-pressed="true"] { background: var(--purple-deep); color: #f6f3ff; border-color: var(--purple-deep); }
-.cat-menu {
-  position: absolute;
-  z-index: 12;
-  min-width: 168px;
-  background: rgba(252, 250, 255, .95);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(58, 44, 114, .16);
-  border-radius: 12px;
-  padding: 6px;
-  box-shadow: 0 14px 36px rgba(30, 21, 64, .24);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+.size-btn {
+  border: 1px solid #e1dcf0;
+  background: #fdfcff;
+  border-radius: 11px;
+  padding: 8px 6px;
+  color: #5a5178;
+  font-size: 11px;
+  font-weight: 650;
+  transition: .18s;
 }
-.cat-menu[hidden] { display: none; }
-.cat-menu button {
-  border: 0;
-  background: transparent;
-  color: #241d40;
-  text-align: left;
-  font-size: 12px;
-  padding: 6px 10px;
-  border-radius: 7px;
-  transition: background .12s, color .12s;
-}
-.cat-menu button:hover:not(:disabled) { background: var(--purple-deep); color: #f7f4ff; }
-.cat-menu button:disabled { color: #a7a0bc; cursor: not-allowed; }
-.menu-sep { height: 1px; background: rgba(58, 44, 114, .12); margin: 4px 6px; }
-.menu-title { font-size: 10px; font-weight: 700; color: #7c7399; padding: 3px 10px 2px; letter-spacing: .04em; }
+.size-btn:hover { border-color: #9e8be3; transform: translateY(-1px); }
+.size-btn[aria-pressed="true"] { background: #eee8fc; border-color: #826bd6; color: #2f235f; font-weight: 750; }
 
 .hint {
   position: absolute;

@@ -135,21 +135,8 @@
               <span id="soundIcon">🔇</span><span id="soundLabel">音效关</span>
             </button>
             <div class="cat-message" id="catMessage">今天也要开心喵。</div>
-            <div class="hint" id="stageHint">悬停摸头 · 点击蹦跳 · 按住拎起晃尾巴 · 右键呼出菜单</div>
+            <div class="hint" id="stageHint">悬停摸头 · 点击蹦跳 · 按住拎起晃尾巴</div>
             <canvas id="dockCanvas" width="960" height="620" aria-label="DockCat 实时互动演示"></canvas>
-            <!-- 原生风右键菜单 -->
-            <div class="cat-menu" id="catContextMenu" role="menu" hidden>
-              <button type="button" role="menuitem" data-menu="pet">摸摸小猫</button>
-              <button type="button" role="menuitem" data-menu="wag">坐下摇尾巴</button>
-              <button type="button" role="menuitem" data-menu="nap">哄它打盹 / 叫醒</button>
-              <button type="button" role="menuitem" data-menu="tap">趴顶拍打 Dock</button>
-              <button type="button" role="menuitem" data-menu="butterfly">逗蝴蝶 / 结束</button>
-              <div class="menu-sep"></div>
-              <div class="menu-title">小猫体型</div>
-              <button type="button" role="menuitem" data-size="0.8">小巧 (0.8x) ✓</button>
-              <button type="button" role="menuitem" data-size="1.0">标准 (1.0x)</button>
-              <button type="button" role="menuitem" data-size="1.25">大猫 (1.25x)</button>
-            </div>
           </div>
 
           <div class="play-controls">
@@ -168,12 +155,21 @@
               <button class="coat" data-breed="jianzhou" aria-pressed="false"><i class="coat-face" style="--fur:#9f9a92"></i>简州</button>
             </div>
 
+            <div class="control-label">小猫体型</div>
+            <div class="size-grid" id="sizePills" role="group" aria-label="选择小猫体型">
+              <button class="size-btn" type="button" data-size="0.8" aria-pressed="true">小巧 0.8x</button>
+              <button class="size-btn" type="button" data-size="1.0" aria-pressed="false">标准 1.0x</button>
+              <button class="size-btn" type="button" data-size="1.25" aria-pressed="false">大猫 1.25x</button>
+            </div>
+
             <div class="control-label">试试真实互动</div>
             <div class="actions-grid">
               <button class="action-btn" id="btnParty" type="button" aria-pressed="false"><span>🐾</span>喵喵队开大会</button>
               <button class="action-btn" id="btnNap" type="button" aria-pressed="false"><span>💤</span>哄它打个盹</button>
               <button class="action-btn" id="btnTapDock" type="button" aria-pressed="false"><span>🎵</span>趴顶拍图标</button>
               <button class="action-btn" id="btnButterfly" type="button" aria-pressed="false"><span>🦋</span>逗蝴蝶玩</button>
+              <button class="action-btn" id="btnPet" type="button"><span>♡</span>摸摸小猫</button>
+              <button class="action-btn" id="btnWag" type="button"><span>〰️</span>坐下摇尾巴</button>
               <button class="action-btn action-wide" id="btnSnow" type="button" aria-pressed="false"><span>❄️</span>预览大雪节气（飘雪与积雪）</button>
             </div>
 

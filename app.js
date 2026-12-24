@@ -240,7 +240,6 @@
   const hintEl = document.getElementById('stageHint');
   const msgEl = document.getElementById('catMessage');
   const statusEl = document.getElementById('playStatus');
-  const menuEl = document.getElementById('catContextMenu');
   if (!canvas || !stageEl) return;
   const ctx = canvas.getContext('2d', { alpha: true });
   ctx.imageSmoothingEnabled = true;
@@ -775,17 +774,13 @@
     }
   }
 
-  // MARK: - 6. 指针交互（悬停摸头 / 点击蹦跳 / 拖拽拎起晃尾 / 右键菜单）
+  // MARK: - 6. 指针交互（悬停摸头 / 点击蹦跳 / 拖拽拎起晃尾，所有按钮操作集中于右侧面板）
   function toCanvasCoords(evt) {
     const rect = canvas.getBoundingClientRect();
     return {
       x: ((evt.clientX - rect.left) / rect.width) * W,
       y: ((evt.clientY - rect.top) / rect.height) * H
     };
-  }
-
-  function hideMenu() {
-    if (menuEl) menuEl.hidden = true;
   }
 
   stageEl.addEventListener('pointermove', (e) => {
@@ -810,7 +805,6 @@
 
   stageEl.addEventListener('pointerdown', (e) => {
     if (e.button === 2) return;
-    hideMenu();
     const pt = toCanvasCoords(e);
     mouse.x = pt.x;
     mouse.y = pt.y;
@@ -845,60 +839,41 @@
     }
   });
 
-  // 右键小猫弹出原生风菜单
-  stageEl.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-    if (!menuEl) return;
-    const rect = stageEl.getBoundingClientRect();
-    const x = Math.min(rect.width - 176, Math.max(8, e.clientX - rect.left));
-    const y = Math.min(rect.height - 220, Math.max(8, e.clientY - rect.top));
-    menuEl.style.left = `${x}px`;
-    menuEl.style.top = `${y}px`;
-    menuEl.hidden = false;
-    menuEl.querySelectorAll('[data-menu]').forEach((btn) => {
-      const k = btn.getAttribute('data-menu');
-      if (k === 'nap' || k === 'tap' || k === 'butterfly') btn.disabled = partyMode;
-    });
-    menuEl.querySelectorAll('[data-size]').forEach((btn) => {
-      const s = parseFloat(btn.getAttribute('data-size'));
-      const base = s === 0.8 ? '小巧 (0.8x)' : (s === 1.0 ? '标准 (1.0x)' : '大猫 (1.25x)');
-      btn.textContent = Math.abs(s - sizeScalePreset) < 0.01 ? `${base} ✓` : base;
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (menuEl && !menuEl.hidden && !menuEl.contains(e.target)) hideMenu();
-  });
-
-  menuEl?.addEventListener('click', (e) => {
-    const target = e.target.closest('button');
-    if (!target || target.disabled) return;
-    const action = target.getAttribute('data-menu');
-    const size = target.getAttribute('data-size');
-    hideMenu();
-    if (size) {
-      sizeScalePreset = parseFloat(size);
-      updateStatusUI();
-      showToast(`已切换为${sizeLabel()}`);
-      return;
-    }
-    if (action === 'pet') { cats[0]?.triggerJump(true, false); }
-    else if (action === 'wag') {
-      for (const c of cats) { c.state = 'sit'; c.stateTimer = 4.0; }
-      playBreedMeow(currentBreed);
-    } else if (action === 'nap') { btnNap?.click(); }
-    else if (action === 'tap') { btnTapDock?.click(); }
-    else if (action === 'butterfly') { btnButterfly?.click(); }
-  });
-
-  // MARK: - 7. 控制区按钮绑定（开大会时禁用其余三项互动）
+  // MARK: - 7. 控制区按钮绑定（开大会时禁用单猫互动选项）
   const breedPills = document.querySelectorAll('#breedPills .coat');
   const voiceCards = document.querySelectorAll('#voiceGrid .voice-card');
+  const sizeBtns = document.querySelectorAll('#sizePills .size-btn');
   const btnParty = document.getElementById('btnParty');
   const btnNap = document.getElementById('btnNap');
   const btnTapDock = document.getElementById('btnTapDock');
   const btnButterfly = document.getElementById('btnButterfly');
+  const btnPet = document.getElementById('btnPet');
+  const btnWag = document.getElementById('btnWag');
   const btnSnow = document.getElementById('btnSnow');
+
+  sizeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = parseFloat(btn.getAttribute('data-size'));
+      if (!next) return;
+      sizeScalePreset = next;
+      sizeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      updateStatusUI();
+      showToast(`已切换为${sizeLabel()}`);
+    });
+  });
+
+  btnPet?.addEventListener('click', () => {
+    dismissHint();
+    cats[0]?.triggerJump(true, cats[0]?.state === 'nap');
+    updateStatusUI('喵~ 摸摸好舒服！', `${BREEDS[currentBreed]?.name || '小猫'}开心蹦跳并冒出爱心。`);
+  });
+
+  btnWag?.addEventListener('click', () => {
+    dismissHint();
+    for (const c of cats) { c.state = 'sit'; c.stateTimer = 4.5; }
+    playBreedMeow(currentBreed);
+    updateStatusUI('乖乖坐好，摇摇尾巴~', '已切换为正坐摇尾巴姿态。');
+  });
 
   function syncPartyDisabledState() {
     const disableOthers = partyMode;
