@@ -245,10 +245,11 @@
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
-  const W = 1080;
-  const H = 320;
-  const DOCK = { x: 80, y: 214, w: 920, h: 86, r: 26 };
-  const DOCK_PIXEL_RATIO = DOCK.h / 68;
+  const W = 960;
+  const H = 296;
+  // 精确贴合暮光紫底部深色毛玻璃 .hero-dock 顶部边缘（bottom: 12px, height: 50px）
+  const DOCK = { x: 48, y: 234, w: 864, h: 50, r: 15 };
+  const DOCK_PIXEL_RATIO = 0.96;
   // 固定使用小猫体型 0.8x（与 macOS 原生版「小巧 (0.8x)」一致）
   const sizeScalePreset = 0.8;
   const getCatDrawScale = () => sizeScalePreset * DOCK_PIXEL_RATIO;
@@ -567,46 +568,20 @@
   }
 
   function drawDock() {
+    // 顶部暮光紫屏幕已有原生感深色毛玻璃 .hero-dock，这里仅在大雪模式绘制贴合 Dock 顶边的积雪
+    if (!snowMode) return;
     ctx.save();
-    roundRect(ctx, DOCK.x, DOCK.y, DOCK.w, DOCK.h, DOCK.r);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.44)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.beginPath();
+    ctx.moveTo(DOCK.x + 14, DOCK.y + 6);
+    ctx.lineTo(DOCK.x + 14, DOCK.y + 1);
+    ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.25, DOCK.y - 8, DOCK.x + DOCK.w * 0.5, DOCK.y - 2);
+    ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.75, DOCK.y - 9, DOCK.x + DOCK.w - 14, DOCK.y + 1);
+    ctx.lineTo(DOCK.x + DOCK.w - 14, DOCK.y + 6);
+    ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.72, DOCK.y + 11, DOCK.x + DOCK.w * 0.45, DOCK.y + 7);
+    ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.22, DOCK.y + 10, DOCK.x + 14, DOCK.y + 6);
+    ctx.closePath();
     ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.76)';
-    ctx.stroke();
-
-    const count = DOCK_ICONS.length;
-    const size = 56;
-    const gap = 22;
-    const totalW = count * size + (count - 1) * gap;
-    const startX = DOCK.x + (DOCK.w - totalW) * 0.5;
-    const iy = DOCK.y + (DOCK.h - size) * 0.5;
-    for (let i = 0; i < count; i++) {
-      const ix = startX + i * (size + gap);
-      const grad = ctx.createLinearGradient(ix, iy, ix, iy + size);
-      grad.addColorStop(0, DOCK_ICONS[i][0]);
-      grad.addColorStop(1, DOCK_ICONS[i][1]);
-      roundRect(ctx, ix, iy, size, size, 14);
-      ctx.fillStyle = grad;
-      ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      roundRect(ctx, ix + 6, iy + 6, size - 12, (size - 12) * 0.36, 8);
-      ctx.fill();
-    }
-
-    if (snowMode) {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-      ctx.beginPath();
-      ctx.moveTo(DOCK.x + 18, DOCK.y + 8);
-      ctx.lineTo(DOCK.x + 18, DOCK.y + 2);
-      ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.25, DOCK.y - 10, DOCK.x + DOCK.w * 0.5, DOCK.y - 3);
-      ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.75, DOCK.y - 11, DOCK.x + DOCK.w - 18, DOCK.y + 2);
-      ctx.lineTo(DOCK.x + DOCK.w - 18, DOCK.y + 8);
-      ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.72, DOCK.y + 15, DOCK.x + DOCK.w * 0.45, DOCK.y + 9);
-      ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.22, DOCK.y + 14, DOCK.x + 18, DOCK.y + 8);
-      ctx.closePath();
-      ctx.fill();
-    }
     ctx.restore();
   }
 
@@ -716,7 +691,7 @@
         ctx.font = '700 20px -apple-system, sans-serif';
         ctx.fillText('♥', -7, 6);
       } else if (p.kind === 'zzz') {
-        ctx.fillStyle = '#574c3b';
+        ctx.fillStyle = 'rgba(232, 224, 255, 0.92)';
         ctx.font = '800 18px -apple-system, sans-serif';
         ctx.fillText('Z', -5, 6);
       } else if (p.kind === 'spark') {
@@ -1071,68 +1046,4 @@
     }
   }
   loadReleaseStats();
-
-  // MARK: - 10. 首屏右侧暮光紫 Dock 上 7 只原生小猫实时散步
-  const heroCanvas = document.getElementById('heroWalkCanvas');
-  if (heroCanvas) {
-    const hctx = heroCanvas.getContext('2d', { alpha: true });
-    hctx.imageSmoothingEnabled = true;
-    hctx.imageSmoothingQuality = 'high';
-    const HW = heroCanvas.width;   // 900
-    const HH = heroCanvas.height;  // 160
-    const HERO_MIN = 56;
-    const HERO_MAX = HW - 56;
-    const HERO_SCALE = 1.02;
-    const HERO_DRAW_W = CELL_W * HERO_SCALE;
-    const HERO_DRAW_H = CELL_H * HERO_SCALE;
-    // 对齐 Dock 顶边基线（预留 10px 阴影余量）
-    const HERO_ANCHOR_Y = GROUND_FROM_TOP * HERO_SCALE;
-    const HERO_GROUND_Y = HH - 8;
-    // 严格对齐原生步态速度
-    const HERO_BASE_SPEED = (2 * 6.2 / (0.56 * 0.8)) * HERO_SCALE;
-
-    const heroCats = BREED_KEYS.map((breed, i) => {
-      loadSprite(breed);
-      const spacing = (HERO_MAX - HERO_MIN) / (BREED_KEYS.length - 1);
-      return {
-        breed,
-        x: HERO_MIN + i * spacing,
-        facingRight: i % 2 === 0,
-        animTime: i * 0.37,
-        speedMul: 0.86 + (i % 3) * 0.14
-      };
-    });
-
-    let heroLast = performance.now();
-    function heroFrame(ts) {
-      const dt = Math.min(0.05, Math.max(0.001, (ts - heroLast) / 1000));
-      heroLast = ts;
-      hctx.clearRect(0, 0, HW, HH);
-
-      for (const c of heroCats) {
-        const speed = HERO_BASE_SPEED * c.speedMul;
-        c.x += (c.facingRight ? 1 : -1) * speed * dt;
-        if (c.x >= HERO_MAX) { c.x = HERO_MAX; c.facingRight = false; }
-        if (c.x <= HERO_MIN) { c.x = HERO_MIN; c.facingRight = true; }
-        c.animTime += dt * c.speedMul;
-
-        const img = loadSprite(c.breed);
-        if (!img || (!spriteReady[c.breed] && (!img.complete || img.naturalWidth === 0))) continue;
-        const fi = Math.floor(c.animTime * ANIMS.walk.fps) % ANIMS.walk.frames;
-        const sx = fi * CELL_W;
-
-        hctx.save();
-        hctx.translate(c.x, HERO_GROUND_Y);
-        if (!c.facingRight) hctx.scale(-1, 1);
-        hctx.drawImage(
-          img,
-          sx, 0, CELL_W, CELL_H,
-          -HERO_DRAW_W * 0.5, -HERO_ANCHOR_Y, HERO_DRAW_W, HERO_DRAW_H
-        );
-        hctx.restore();
-      }
-      requestAnimationFrame(heroFrame);
-    }
-    requestAnimationFrame(heroFrame);
-  }
 })();
