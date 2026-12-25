@@ -2,7 +2,7 @@ name: Update Release Stats
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/15 * * * *"
   release:
     types: [published, edited, deleted]
   workflow_dispatch:
@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Fetch real download counts from GitHub Releases
         env:
@@ -76,4 +78,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats.json
           git commit -m "chore: update real release download stats"
-          git push origin main
+          git pull --rebase origin main
+          git push origin HEAD:main
