@@ -96,6 +96,30 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 .btn-light { background: #fdfcff; color: #362c63; border: 1px solid rgba(58, 45, 108, .14); }
 .btn-light:hover { box-shadow: 0 8px 22px rgba(46, 37, 89, .1); }
 .btn .arrow { font-size: 16px; line-height: 10px; }
+.btn-stack {
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 11px 22px 10px;
+  border-radius: 18px;
+}
+.btn-stack.btn-lg { padding: 12px 26px 11px; }
+.btn-stack .btn-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.btn-stack.btn-lg .btn-title { font-size: 14.5px; }
+.btn-stack .btn-sub {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgba(235, 228, 255, .82);
+  letter-spacing: .02em;
+}
 .mobile-menu { display: none; }
 
 /* 首屏 Hero：桌面端刚好占满一屏幕（100svh - 导航栏 76px） */
