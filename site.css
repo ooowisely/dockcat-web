@@ -733,10 +733,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 }
 
 /* 页脚 */
-footer { padding: 35px 0 28px; background: var(--paper); }
-.footer-main { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 27px; border-bottom: 1px solid var(--line); }
-.footer-note { font-family: var(--serif); font-style: italic; font-size: 19px; color: #5b4d8e; }
-.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 19px; font-size: 11px; color: #847ca0; }
+footer { padding: 22px 0; background: var(--paper); border-top: 1px solid var(--line); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 11px; color: #847ca0; }
 .footer-links { display: flex; gap: 20px; }
 .footer-links a:hover { color: #433282; }
 
