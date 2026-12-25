@@ -235,13 +235,18 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
   box-shadow: none;
 }
 .hero-actions-grid {
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
 }
 .hero-actions-grid .action-btn {
-  padding: 8px 9px;
-  font-size: 11px;
-  gap: 6px;
+  padding: 8px 6px;
+  font-size: 10.5px;
+  gap: 4px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.hero-actions-grid .action-btn span:first-child {
+  font-size: 13px;
 }
 .hero-controls .play-foot {
   margin-top: 11px;
@@ -672,7 +677,9 @@ footer { padding: 35px 0 28px; background: var(--paper); }
   .hero-stage-title { font-size: 34px; }
   .hero-stage-sub { font-size: 11px; margin-top: 6px; }
   .hero-stage-pill { font-size: 9.5px; padding: 4px 10px; margin-top: 8px; }
-  .hero-actions-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-actions-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .hero-actions-grid .action-btn { padding: 7px 3px; font-size: 9.5px; gap: 3px; }
+  .hero-actions-grid .action-btn span:first-child { font-size: 11px; }
   .hero-controls { padding: 4px 0 0; }
   .hero-dock { width: 94%; height: 42px; border-radius: 12px; padding: 0 6px; }
   .hero-dock-icon { width: 22px; height: 22px; border-radius: 6px; }
