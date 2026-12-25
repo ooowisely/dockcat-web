@@ -1,0 +1,10 @@
+{
+  "version": "1.0.5",
+  "build": 5,
+  "tag": "v1.0.5",
+  "publishedAt": "2026-12-25T04:24:00Z",
+  "notes": "1. 新增 KeyCat 同款后台自动更新：后台静默下载新版本，菜单点击「重启并更新」即可一键升级；\n2. 优化全部 7 个品种小猫舔爪放下过渡动画，更立体饱满；\n3. 优化应用图标（三花头像）、60fps 性能与右键菜单版本号展示。",
+  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.5/DockCat-1.0.5-universal.zip",
+  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.5/DockCat-1.0.5-universal.dmg",
+  "sha256": "ce3c56ad62f62a8cf39338a14ed2d75e5ead6bc8186b0090d88d3e687990b2ae"
+}
