@@ -228,11 +228,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 }
 .hero-controls {
   margin-top: 16px;
-  padding: 16px 18px 15px;
-  border-radius: 22px;
-  border: 1px solid rgba(64, 50, 120, .1);
-  background: #faf8fe;
-  box-shadow: 0 14px 34px rgba(42, 31, 86, .08);
+  padding: 2px 0 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .hero-actions-grid {
   grid-template-columns: repeat(2, 1fr);
@@ -673,7 +673,7 @@ footer { padding: 35px 0 28px; background: var(--paper); }
   .hero-stage-sub { font-size: 11px; margin-top: 6px; }
   .hero-stage-pill { font-size: 9.5px; padding: 4px 10px; margin-top: 8px; }
   .hero-actions-grid { grid-template-columns: repeat(2, 1fr); }
-  .hero-controls { padding: 14px 14px 14px; }
+  .hero-controls { padding: 4px 0 0; }
   .hero-dock { width: 94%; height: 42px; border-radius: 12px; padding: 0 6px; }
   .hero-dock-icon { width: 22px; height: 22px; border-radius: 6px; }
   .float-tag { padding: 8px 10px; font-size: 9px; }

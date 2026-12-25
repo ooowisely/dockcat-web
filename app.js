@@ -228,7 +228,6 @@
     if (soundEnabled) {
       await ensureAudioReady();
       playBreedMeow(currentBreed, true);
-      showToast('已开启真实七品种猫叫声');
     } else {
       updatePurrSound(0);
     }
@@ -239,7 +238,6 @@
   const stageEl = document.getElementById('catStage');
   const hintEl = document.getElementById('stageHint');
   const msgEl = document.getElementById('catMessage');
-  const statusEl = document.getElementById('playStatus');
   if (!canvas || !stageEl) return;
   const ctx = canvas.getContext('2d', { alpha: true });
   ctx.imageSmoothingEnabled = true;
@@ -338,10 +336,9 @@
     return '大猫体型 1.25x';
   }
 
-  function updateStatusUI(customMsg, customStatus) {
+  function updateStatusUI(customMsg) {
     const pal = BREEDS[currentBreed] || BREEDS.calico;
     if (msgEl) msgEl.textContent = customMsg || pal.quote;
-    if (statusEl) statusEl.textContent = customStatus || `${pal.name}（${sizeLabel()}）· 声线：${pal.voice}`;
   }
 
   function spawnParticle(kind, x, y) {
@@ -1045,43 +1042,64 @@
       });
     }
   }
-  async function loadReleaseStats() {
-    const apiUrl = 'https://api.github.com/repos/ooowisely/dockcat-web/releases';
-    try {
-      const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const releases = await res.json();
-      if (!Array.isArray(releases) || releases.length === 0) throw new Error('empty releases');
-      let total = 0;
-      for (const r of releases) {
-        if (!Array.isArray(r.assets)) continue;
-        for (const a of r.assets) {
-          if (typeof a.download_count === 'number' && /\.dmg$/i.test(a.name || '')) {
-            total += a.download_count;
-          }
+  async function fetchGitHubReleaseStats() {
+    const apiUrl = 'https://api.github.com/repos/ooowisely/dockcat-web/releases?per_page=100';
+    const res = await fetch(apiUrl, {
+      cache: 'no-store',
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const releases = await res.json();
+    if (!Array.isArray(releases) || releases.length === 0) throw new Error('empty releases');
+    let total = 0;
+    for (const r of releases) {
+      if (!Array.isArray(r.assets)) continue;
+      for (const a of r.assets) {
+        if (typeof a.download_count === 'number' && /\.dmg$/i.test(a.name || '')) {
+          total += a.download_count;
         }
       }
-      const latest = releases[0];
-      const dmg = (latest.assets || []).find((a) => /\.dmg$/i.test(a.name || ''));
-      applyReleaseStats({
-        downloads: total,
-        version: latest.tag_name || 'v1.0.4',
-        publishedAt: latest.published_at,
-        updatedAt: new Date().toISOString(),
-        downloadUrl: dmg?.browser_download_url
-      });
-      return;
-    } catch {
-      // GitHub 公共 API 限流或离线时，回退读取由 GitHub Actions 同步的真实 stats.json
     }
-    try {
-      const res = await fetch(`stats.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      applyReleaseStats(data);
-    } catch {
-      // 保持占位符，绝不展示虚假数字
+    const latest = releases[0];
+    const dmg = (latest.assets || []).find((a) => /\.dmg$/i.test(a.name || ''));
+    return {
+      downloads: total,
+      version: latest.tag_name || 'v1.0.6',
+      publishedAt: latest.published_at,
+      updatedAt: new Date().toISOString(),
+      downloadUrl: dmg?.browser_download_url
+    };
+  }
+
+  async function fetchFallbackStats() {
+    const res = await fetch(`stats.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  async function loadReleaseStats() {
+    const [apiRes, fileRes] = await Promise.allSettled([
+      fetchGitHubReleaseStats(),
+      fetchFallbackStats()
+    ]);
+    const apiData = apiRes.status === 'fulfilled' ? apiRes.value : null;
+    const fileData = fileRes.status === 'fulfilled' ? fileRes.value : null;
+    if (apiData && fileData) {
+      const merged = apiData.downloads >= (fileData.downloads || 0) ? apiData : { ...apiData, downloads: fileData.downloads };
+      applyReleaseStats(merged);
+    } else if (apiData) {
+      applyReleaseStats(apiData);
+    } else if (fileData) {
+      applyReleaseStats(fileData);
     }
   }
+
   loadReleaseStats();
+  // 用户点击下载后，延迟数秒静默重新向 GitHub API 拉取最新真实计数
+  document.querySelectorAll('[data-release-download]').forEach((a) => {
+    a.addEventListener('click', () => {
+      setTimeout(() => { fetchGitHubReleaseStats().then(applyReleaseStats).catch(() => {}); }, 2500);
+      setTimeout(() => { fetchGitHubReleaseStats().then(applyReleaseStats).catch(() => {}); }, 7000);
+    });
+  });
 })();
