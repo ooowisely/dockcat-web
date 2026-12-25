@@ -714,15 +714,6 @@ footer { padding: 35px 0 28px; background: var(--paper); }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 19px; font-size: 11px; color: #847ca0; }
 .footer-links { display: flex; gap: 20px; }
 .footer-links a:hover { color: #433282; }
-.footer-notice {
-  margin: 14px 0 0;
-  padding-top: 12px;
-  border-top: 1px dashed rgba(54, 42, 98, .12);
-  font-size: 11px;
-  line-height: 1.75;
-  color: #7d7599;
-}
-.footer-notice strong { color: #3c2f75; font-weight: 700; }
 
 .toast {
   position: fixed;
