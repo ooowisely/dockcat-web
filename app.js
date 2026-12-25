@@ -245,17 +245,56 @@
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
-  const W = 960;
-  const H = 296;
-  // 精确贴合暮光紫底部深色毛玻璃 .hero-dock 顶部边缘（bottom: 12px, height: 50px）
-  const DOCK = { x: 48, y: 234, w: 864, h: 50, r: 15 };
-  const DOCK_PIXEL_RATIO = 0.96;
+  // 1:1 动态跟随舞台真实 CSS 尺寸与 Retina DPR，彻底消除拉伸与模糊
+  let W = 600;
+  let H = 288;
+  const DOCK = { x: 30, y: 226, w: 540, h: 50, r: 15 };
+  const DOCK_PIXEL_RATIO = 0.85;
   // 固定使用小猫体型 0.8x（与 macOS 原生版「小巧 (0.8x)」一致）
   const sizeScalePreset = 0.8;
   const getCatDrawScale = () => sizeScalePreset * DOCK_PIXEL_RATIO;
-  const WALK_Y = DOCK.y;
-  const TRACK_MIN = DOCK.x + 62;
-  const TRACK_MAX = DOCK.x + DOCK.w - 62;
+  let WALK_Y = DOCK.y;
+  let TRACK_MIN = DOCK.x + 42;
+  let TRACK_MAX = DOCK.x + DOCK.w - 42;
+
+  function syncCanvasSize() {
+    const rect = stageEl.getBoundingClientRect();
+    const cssW = Math.max(260, Math.round(canvas.clientWidth || rect.width));
+    const cssH = Math.max(180, Math.round(canvas.clientHeight || rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const oldWalkY = WALK_Y;
+    W = cssW;
+    H = cssH;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    const isMobile = window.matchMedia('(max-width: 620px)').matches;
+    const dockW = W * (isMobile ? 0.94 : 0.90);
+    const dockH = isMobile ? 42 : 50;
+    DOCK.w = dockW;
+    DOCK.h = dockH;
+    DOCK.x = (W - dockW) * 0.5;
+    DOCK.y = H - 12 - dockH;
+    DOCK.r = isMobile ? 12 : 15;
+    WALK_Y = DOCK.y;
+    TRACK_MIN = DOCK.x + 36;
+    TRACK_MAX = DOCK.x + DOCK.w - 36;
+
+    if (typeof cats !== 'undefined') {
+      for (const c of cats) {
+        if (Math.abs(c.y - oldWalkY) < 4 || c.y > WALK_Y) c.y = WALK_Y;
+        c.x = Math.max(TRACK_MIN, Math.min(TRACK_MAX, c.x));
+      }
+    }
+  }
+  syncCanvasSize();
+  if (window.ResizeObserver) {
+    new ResizeObserver(syncCanvasSize).observe(canvas);
+  }
+  window.addEventListener('resize', syncCanvasSize);
 
   let currentBreed = 'calico';
   let partyMode = false;
@@ -753,8 +792,8 @@
   function toCanvasCoords(evt) {
     const rect = canvas.getBoundingClientRect();
     return {
-      x: ((evt.clientX - rect.left) / rect.width) * W,
-      y: ((evt.clientY - rect.top) / rect.height) * H
+      x: evt.clientX - rect.left,
+      y: evt.clientY - rect.top
     };
   }
 

@@ -141,19 +141,15 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 .meta-row span { display: flex; align-items: center; gap: 7px; }
 .meta-row b { width: 4px; height: 4px; background: #c5bce2; border-radius: 50%; }
 
-/* Hero 右侧：暮光靛紫缩小高度交互舞台 + 下方毛色与互动控制板 */
+/* Hero 右侧：双层白框暮光靛紫屏幕 + 下方独立互动控制卡片 */
 .hero-art { position: relative; min-width: 0; }
-.hero-shell {
-  border-radius: 30px;
-  background: #faf8fe;
-  border: 1px solid rgba(64, 50, 120, .11);
-  box-shadow: 0 28px 68px rgba(32, 23, 74, .18);
-  overflow: hidden;
-}
 .desktop-scene {
-  height: 296px;
+  height: 300px;
   position: relative;
+  border-radius: 32px;
   overflow: hidden;
+  border: 6px solid #fdfcff;
+  box-shadow: 0 34px 80px rgba(32, 23, 74, .28);
   background:
     radial-gradient(ellipse at 78% 18%, rgba(132, 102, 212, .28), transparent 44%),
     radial-gradient(ellipse at 18% 82%, rgba(92, 82, 184, .24), transparent 46%),
@@ -162,7 +158,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 28px 24px 0;
+  padding: 26px 24px 0;
   cursor: pointer;
   touch-action: none;
   isolation: isolate;
@@ -231,9 +227,12 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
   display: block;
 }
 .hero-controls {
-  padding: 16px 20px 16px;
-  border-top: 1px solid rgba(64, 50, 120, .09);
+  margin-top: 16px;
+  padding: 16px 18px 15px;
+  border-radius: 22px;
+  border: 1px solid rgba(64, 50, 120, .1);
   background: #faf8fe;
+  box-shadow: 0 14px 34px rgba(42, 31, 86, .08);
 }
 .hero-actions-grid {
   grid-template-columns: repeat(3, 1fr);
@@ -668,7 +667,7 @@ footer { padding: 35px 0 28px; background: var(--paper); }
   .mobile-menu { display: block; border: 0; background: transparent; color: #3a2e68; font-size: 21px; }
   .nav-right .btn { padding: 10px 14px; font-size: 11.5px; }
   .hero h1 { font-size: 46px; }
-  .desktop-scene { height: 256px; padding-top: 22px; }
+  .desktop-scene { height: 256px; border-width: 5px; border-radius: 24px; padding-top: 22px; }
   .hero-stage-center { margin-top: 6px; }
   .hero-stage-title { font-size: 34px; }
   .hero-stage-sub { font-size: 11px; margin-top: 6px; }
