@@ -256,6 +256,7 @@
   let WALK_Y = DOCK.y;
   let TRACK_MIN = DOCK.x + 42;
   let TRACK_MAX = DOCK.x + DOCK.w - 42;
+  let cats = [];
 
   function syncCanvasSize() {
     const rect = stageEl.getBoundingClientRect();
@@ -283,11 +284,9 @@
     TRACK_MIN = DOCK.x + 36;
     TRACK_MAX = DOCK.x + DOCK.w - 36;
 
-    if (typeof cats !== 'undefined') {
-      for (const c of cats) {
-        if (Math.abs(c.y - oldWalkY) < 4 || c.y > WALK_Y) c.y = WALK_Y;
-        c.x = Math.max(TRACK_MIN, Math.min(TRACK_MAX, c.x));
-      }
+    for (const c of cats) {
+      if (Math.abs(c.y - oldWalkY) < 4 || c.y > WALK_Y) c.y = WALK_Y;
+      c.x = Math.max(TRACK_MIN, Math.min(TRACK_MAX, c.x));
     }
   }
   syncCanvasSize();
@@ -538,7 +537,7 @@
     }
   }
 
-  let cats = [new WebCat(currentBreed, W * 0.5, true)];
+  cats = [new WebCat(currentBreed, W * 0.5, true)];
 
   function rebuildCats() {
     smokeClouds.length = 0;
