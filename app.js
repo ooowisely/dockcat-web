@@ -79,13 +79,14 @@
   const ANIMS = {
     walk:     { row: 0, frames: 20, fps: 25 },
     sit:      { row: 1, frames: 12, fps: 10 },
-    sleep:    { row: 2, frames: 16, fps: 4.5 },
+    sleep2:   { row: 2, frames: 16, fps: 4.5 },
     tap:      { row: 3, frames: 20, fps: 14 },
     jump:     { row: 4, frames: 8,  fps: 14 },
     standoff: { row: 5, frames: 6,  fps: 8 },
     dangle:   { row: 6, frames: 12, fps: 10 },
     stretch:  { row: 7, frames: 12, fps: 8 },
-    bandage:  { row: 8, frames: 12, fps: 16 }
+    bandage:  { row: 8, frames: 12, fps: 16 },
+    sleep1:   { row: 9, frames: 12, fps: 4.5 }
   };
 
   const sprites = {};
@@ -94,7 +95,7 @@
     if (sprites[breed]) return sprites[breed];
     const img = new Image();
     img.decoding = 'async';
-    img.src = `assets/sprites/${breed}.png?v=2`;
+    img.src = `assets/sprites/${breed}.png?v=3`;
     // 预解码纹理，避免切换毛色或动作瞬间掉帧卡顿
     img.decode?.().then(() => { spriteReady[breed] = true; }).catch(() => { spriteReady[breed] = true; });
     img.onload = () => { spriteReady[breed] = true; };
@@ -104,136 +105,7 @@
   loadSprite('calico');
   setTimeout(() => { BREED_KEYS.forEach(loadSprite); }, 250);
 
-  // MARK: - 3. Web Audio 真实猫叫声 / 打呼噜 / 大乱斗吵架声引擎
-  let soundEnabled = false;
-  let audioCtx = null;
-  let meowBuffer = null;
-  let fightBuffer = null;
-  let purrBuffer = null;
-  let purrSource = null;
-  let purrGain = null;
-  let lastMeowTime = 0;
-
-  async function ensureAudioReady() {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return false;
-      audioCtx = new Ctx();
-      purrGain = audioCtx.createGain();
-      purrGain.gain.value = 0;
-      purrGain.connect(audioCtx.destination);
-    }
-    if (audioCtx.state === 'suspended') {
-      await audioCtx.resume().catch(() => {});
-    }
-    if (!meowBuffer) {
-      const load = async (url) => {
-        const res = await fetch(url);
-        const arr = await res.arrayBuffer();
-        return audioCtx.decodeAudioData(arr);
-      };
-      try {
-        [meowBuffer, fightBuffer, purrBuffer] = await Promise.all([
-          load('assets/audio/cat_meow.mp3'),
-          load('assets/audio/cat_fight.m4a'),
-          load('assets/audio/cat_purr.m4a')
-        ]);
-      } catch {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function playMeowShot(cfg, delaySec, pitchShift, rateMul, gainScale) {
-    if (!audioCtx || !meowBuffer) return;
-    const now = audioCtx.currentTime + delaySec;
-    const src = audioCtx.createBufferSource();
-    src.buffer = meowBuffer;
-    const jitter = (Math.random() - 0.5) * 40;
-    src.playbackRate.value = Math.max(0.55, Math.min(1.85, cfg.rate * rateMul));
-    src.detune.value = cfg.pitch + pitchShift + jitter;
-
-    const low = audioCtx.createBiquadFilter();
-    low.type = 'lowshelf'; low.frequency.value = cfg.lowFreq; low.gain.value = cfg.lowDB;
-    const mid = audioCtx.createBiquadFilter();
-    mid.type = 'peaking'; mid.frequency.value = cfg.midFreq; mid.Q.value = 1.2; mid.gain.value = cfg.midDB;
-    const high = audioCtx.createBiquadFilter();
-    high.type = 'highshelf'; high.frequency.value = cfg.highFreq; high.gain.value = cfg.highDB;
-    const g = audioCtx.createGain();
-    g.gain.value = cfg.gain * gainScale * 0.55;
-
-    src.connect(low).connect(mid).connect(high).connect(g).connect(audioCtx.destination);
-    src.start(now);
-  }
-
-  async function playBreedMeow(breed, force = false) {
-    if (!soundEnabled && !force) return;
-    const now = performance.now();
-    if (!force && now - lastMeowTime < 380) return;
-    lastMeowTime = now;
-    const ok = await ensureAudioReady();
-    if (!ok) return;
-    const cfg = (BREEDS[breed] || BREEDS.calico).audio;
-    playMeowShot(cfg, 0, 0, 1.0, 1.0);
-    if (cfg.secondDelay > 0) {
-      playMeowShot(cfg, cfg.secondDelay, cfg.dPitch || 0, cfg.dRate || 1.15, cfg.dGain || 0.85);
-    }
-  }
-
-  async function playFightSound(breedA, breedB) {
-    if (!soundEnabled) return;
-    const ok = await ensureAudioReady();
-    if (!ok) return;
-    if (fightBuffer) {
-      const s = audioCtx.createBufferSource();
-      s.buffer = fightBuffer;
-      const g = audioCtx.createGain();
-      g.gain.value = 0.28;
-      s.connect(g).connect(audioCtx.destination);
-      s.start();
-    }
-    const a = (BREEDS[breedA] || BREEDS.orange).audio;
-    const b = (BREEDS[breedB] || BREEDS.black).audio;
-    playMeowShot(a, 0.05, 110, 1.28, 0.72);
-    playMeowShot(b, 0.34, 90, 1.22, 0.72);
-  }
-
-  function updatePurrSound(sleepingCount) {
-    if (!soundEnabled || !audioCtx || !purrBuffer || !purrGain) {
-      if (purrGain && audioCtx) {
-        purrGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15);
-      }
-      return;
-    }
-    if (sleepingCount > 0 && !purrSource) {
-      purrSource = audioCtx.createBufferSource();
-      purrSource.buffer = purrBuffer;
-      purrSource.loop = true;
-      purrSource.connect(purrGain);
-      purrSource.start();
-    }
-    const target = sleepingCount > 0 ? Math.min(0.42, 0.26 + (sleepingCount - 1) * 0.05) : 0;
-    purrGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.22);
-  }
-
-  const soundToggleBtn = document.getElementById('soundToggle');
-  const soundIconEl = document.getElementById('soundIcon');
-  const soundLabelEl = document.getElementById('soundLabel');
-  soundToggleBtn?.addEventListener('click', async () => {
-    soundEnabled = !soundEnabled;
-    soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
-    if (soundIconEl) soundIconEl.textContent = soundEnabled ? '🔊' : '🔇';
-    if (soundLabelEl) soundLabelEl.textContent = soundEnabled ? '音效开' : '音效关';
-    if (soundEnabled) {
-      await ensureAudioReady();
-      playBreedMeow(currentBreed, true);
-    } else {
-      updatePurrSound(0);
-    }
-  });
-
-  // MARK: - 4. Canvas 舞台状态与实体
+  // MARK: - 3. Canvas 舞台状态与实体（纯视觉静音体验）
   const canvas = document.getElementById('dockCanvas');
   const stageEl = document.getElementById('catStage');
   const hintEl = document.getElementById('stageHint');
@@ -368,6 +240,7 @@
       this.heartCooldown = 0;
       this.bandageTimer = 0;
       this.nextStateAfterJump = null;
+      this.sleepVariant = Math.random() < 0.5 ? 0 : 1;
     }
 
     isHovered(mx, my) {
@@ -375,7 +248,7 @@
       return Math.abs(mx - this.x) < 42 * s && my > this.y - this.jumpY - 82 * s && my < this.y - this.jumpY + 14 * s;
     }
 
-    triggerJump(withMeow = true, wakeFromNap = false) {
+    triggerJump(wakeFromNap = false) {
       this.state = 'jump';
       this.stateTimer = 0.56;
       this.animTime = 0;
@@ -387,12 +260,16 @@
         spawnParticle('heart', this.x, this.y - 80);
         this.nextStateAfterJump = null;
       }
-      if (withMeow) playBreedMeow(this.breed);
     }
 
-    triggerNap() {
+    triggerNap(variant = null) {
+      if (variant === 0 || variant === 1) {
+        this.sleepVariant = variant;
+      } else {
+        this.sleepVariant = Math.random() < 0.5 ? 0 : 1;
+      }
       this.state = 'nap';
-      this.stateTimer = 14 + Math.random() * 8;
+      this.stateTimer = 10 + Math.random() * 6;
       this.animTime = 0;
       this.jumpY = 0;
       this.y = WALK_Y;
@@ -400,7 +277,7 @@
 
     triggerTapDock() {
       this.state = 'tap';
-      this.stateTimer = 24;
+      this.stateTimer = 6.5;
       this.animTime = 0;
       this.jumpY = 0;
       this.y = WALK_Y;
@@ -504,7 +381,7 @@
       } else if (this.state === 'tap') {
         this.jumpY = 0;
         this.stateTimer -= dt;
-        if (this.stateTimer <= 0 && !tapDockMode) {
+        if (this.stateTimer <= 0) {
           this.state = 'walk';
           this.stateTimer = 4 + Math.random() * 4;
         }
@@ -560,7 +437,8 @@
     const img = loadSprite(cat.breed);
     if (!img || (!spriteReady[cat.breed] && (!img.complete || img.naturalWidth === 0))) return;
 
-    const anim = ANIMS[cat.state] || ANIMS.sit;
+    const animKey = cat.state === 'nap' ? (cat.sleepVariant === 0 ? 'sleep1' : 'sleep2') : cat.state;
+    const anim = ANIMS[animKey] || ANIMS.sit;
     let frameIndex;
     if (cat.state === 'jump') {
       const p = 1 - Math.max(0, cat.stateTimer / 0.56);
@@ -759,8 +637,7 @@
             a.state = 'hidden';
             b.state = 'hidden';
             smokeClouds.push({ x: (a.x + b.x) * 0.5, age: 0, dur: 2.3, a, b });
-            playFightSound(a.breed, b.breed);
-            updateStatusUI('噗咚！动漫烟雾大乱斗！', '打完会贴上创可贴胶布委屈走路~');
+            updateStatusUI('噗咚！动漫烟雾大乱斗！');
           } else if (r < 0.56) {
             // 一起玩毛线球
             a.state = 'sit'; b.state = 'sit';
@@ -841,78 +718,48 @@
     if (didDragMove) {
       c.state = 'walk';
       c.stateTimer = 3.0;
-      playBreedMeow(c.breed);
     } else {
       const wasNapping = c.state === 'nap';
-      c.triggerJump(true, wasNapping);
-      if (wasNapping) updateStatusUI('哇！被戳醒啦，伸个大懒腰~', '打盹惊醒冒星芒，自动衔接伸懒腰打哈欠。');
+      c.triggerJump(wasNapping);
     }
   });
 
   // MARK: - 7. 控制区按钮绑定（开大会时禁用单猫互动选项）
   const breedPills = document.querySelectorAll('#breedPills .coat');
-  const voiceCards = document.querySelectorAll('#voiceGrid .voice-card');
   const btnParty = document.getElementById('btnParty');
   const btnNap = document.getElementById('btnNap');
   const btnTapDock = document.getElementById('btnTapDock');
-  const btnButterfly = document.getElementById('btnButterfly');
-  const btnPet = document.getElementById('btnPet');
   const btnWag = document.getElementById('btnWag');
   const btnSnow = document.getElementById('btnSnow');
 
-  btnPet?.addEventListener('click', () => {
-    dismissHint();
-    cats[0]?.triggerJump(true, cats[0]?.state === 'nap');
-    updateStatusUI('喵~ 摸摸好舒服！', `${BREEDS[currentBreed]?.name || '小猫'}开心蹦跳并冒出爱心。`);
-  });
-
-  btnWag?.addEventListener('click', () => {
-    dismissHint();
-    for (const c of cats) { c.state = 'sit'; c.stateTimer = 4.5; }
-    playBreedMeow(currentBreed);
-    updateStatusUI('乖乖坐好，摇摇尾巴~', '已切换为正坐摇尾巴姿态。');
-  });
-
   function syncPartyDisabledState() {
     const disableOthers = partyMode;
-    [btnTapDock, btnWag].forEach((btn) => {
+    [btnTapDock, btnNap, btnWag].forEach((btn) => {
       if (!btn) return;
       btn.disabled = disableOthers;
       if (disableOthers) {
-        btn.setAttribute('aria-pressed', 'false');
         btn.title = '开大会模式下暂不可用，请先关闭「喵喵队开大会」';
       } else {
         btn.removeAttribute('title');
       }
     });
-    if (disableOthers) {
-      tapDockMode = false;
-      butterflyMode = false;
-    }
   }
 
-  function selectBreed(b, shouldScroll = false, playAudio = false) {
+  function selectBreed(b) {
     if (!b || !BREEDS[b]) return;
     dismissHint();
     currentBreed = b;
     partyMode = false;
-    tapDockMode = false;
     btnParty?.setAttribute('aria-pressed', 'false');
     syncPartyDisabledState();
     breedPills.forEach((p) => p.setAttribute('aria-pressed', p.getAttribute('data-breed') === b ? 'true' : 'false'));
-    voiceCards.forEach((c) => c.classList.toggle('active', c.getAttribute('data-breed') === b));
     rebuildCats();
-    cats[0].triggerJump(soundEnabled || playAudio, false);
-    if (playAudio && soundEnabled) playBreedMeow(b, true);
+    cats[0].triggerJump(false);
     updateStatusUI();
-    if (shouldScroll) document.querySelector('#play')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   breedPills.forEach((pill) => {
-    pill.addEventListener('click', () => selectBreed(pill.getAttribute('data-breed'), false, true));
-  });
-  voiceCards.forEach((card) => {
-    card.addEventListener('click', () => selectBreed(card.getAttribute('data-breed'), true, true));
+    pill.addEventListener('click', () => selectBreed(pill.getAttribute('data-breed')));
   });
 
   btnParty?.addEventListener('click', () => {
@@ -921,54 +768,42 @@
     btnParty.setAttribute('aria-pressed', String(partyMode));
     syncPartyDisabledState();
     rebuildCats();
-    if (partyMode) updateStatusUI('朋友们，集合啦！', '7 只小猫同框登场：会贴贴、玩毛线球、弓背对峙与烟雾大乱斗（其余三项已禁用）。');
-    else updateStatusUI();
+    updateStatusUI(partyMode ? '朋友们，集合啦！' : undefined);
   });
 
+  // 单次点击触发随机睡姿（睡姿1经典团子 / 睡姿2垂尾吹泡），若已在睡则切换另一种睡姿
   btnNap?.addEventListener('click', () => {
     if (partyMode) return;
     dismissHint();
-    tapDockMode = false;
-    btnTapDock?.setAttribute('aria-pressed', 'false');
-    const allNapping = cats.every((c) => c.state === 'nap');
-    btnNap.setAttribute('aria-pressed', String(!allNapping));
     for (const c of cats) {
-      if (allNapping) c.triggerJump(true, true);
-      else c.triggerNap();
+      const nextVariant = c.state === 'nap' ? (c.sleepVariant === 0 ? 1 : 0) : (Math.random() < 0.5 ? 0 : 1);
+      c.triggerNap(nextVariant);
     }
-    if (!allNapping) updateStatusUI('嘘……我吹泡泡打个盹。', '已进入原生睡姿2：垂尾拱背吹泡，点击可惊醒并伸大懒腰。');
-    else updateStatusUI();
+    updateStatusUI('嘘……我打个盹。');
   });
 
+  // 单次点击触发趴顶拍打 Dock，不保持选中状态
   btnTapDock?.addEventListener('click', () => {
     if (partyMode) return;
     dismissHint();
-    tapDockMode = !tapDockMode;
-    btnTapDock.setAttribute('aria-pressed', String(tapDockMode));
-    btnNap?.setAttribute('aria-pressed', 'false');
     for (const c of cats) {
-      if (tapDockMode) c.triggerTapDock();
-      else { c.state = 'walk'; c.stateTimer = 3.5; }
+      c.triggerTapDock();
     }
-    if (tapDockMode) updateStatusUI('哒哒哒，拍拍你的 Dock~', '原生趴顶拍打动作：爪底双层水波 + 6 种随机互动符号。');
-    else updateStatusUI();
+    updateStatusUI('哒哒哒，拍拍你的 Dock~');
   });
 
-  btnButterfly?.addEventListener('click', () => {
+  btnWag?.addEventListener('click', () => {
     if (partyMode) return;
     dismissHint();
-    butterflyMode = !butterflyMode;
-    btnButterfly.setAttribute('aria-pressed', String(butterflyMode));
-    if (butterflyMode) updateStatusUI('蝴蝶！别跑！', '在舞台里移动光标，小猫会紧盯并跃起扑抓蝴蝶。');
-    else updateStatusUI();
+    for (const c of cats) { c.state = 'sit'; c.stateTimer = 4.5; }
+    updateStatusUI('乖乖坐好，摇摇尾巴~');
   });
 
   btnSnow?.addEventListener('click', () => {
     dismissHint();
     snowMode = !snowMode;
     btnSnow.setAttribute('aria-pressed', String(snowMode));
-    if (snowMode) updateStatusUI('下雪啦，伸爪接一片。', '已开启「大雪」节气预览：飘雪与 Dock 顶边积雪。');
-    else updateStatusUI();
+    updateStatusUI(snowMode ? '下雪啦，伸爪接一片。' : undefined);
   });
 
   syncPartyDisabledState();
@@ -985,12 +820,9 @@
     drawDock();
 
     stepMultiCatInteractions();
-    let sleepingCount = 0;
     for (const c of cats) {
       c.update(dt);
-      if (c.state === 'nap') sleepingCount++;
     }
-    updatePurrSound(sleepingCount);
     for (const c of cats) drawCat(c);
     drawYarnBalls(dt);
     drawSmokeClouds(dt);
