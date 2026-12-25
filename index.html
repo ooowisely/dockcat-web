@@ -112,84 +112,62 @@
       </div>
     </section>
 
-    <!-- 原生轻量横幅 -->
-    <section class="native">
-      <div class="wrap">
-        <div class="native-card">
-          <div class="native-copy">
-            <span class="eyebrow">MADE FOR MAC</span>
-            <h2>把可爱留在桌面，<br>把负担留在门外。</h2>
-            <p>DockCat 使用 Swift 与 AppKit 原生构建，没有 Electron 负担、不联网、不采集任何隐私。它安静地住在你的屏幕底部边缘，把注意力留给真正重要的事。</p>
-          </div>
-          <div class="native-points">
-            <div class="native-point"><strong>2.2 MB</strong><span>通用安装包</span></div>
-            <div class="native-point"><strong>0</strong><span>第三方运行依赖</span></div>
-            <div class="native-point"><strong>100%</strong><span>本地离线运行</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 三步安装 -->
+    <!-- 三步安装（全新横向三步卡片设计） -->
     <section class="install" id="install">
-      <div class="wrap install-grid">
-        <div class="install-copy">
-          <span class="eyebrow">READY TO ADOPT?</span>
-          <h2>三步安装，<br>马上有猫。</h2>
-          <p>给它一个 Dock 的位置就好。支持 Apple Silicon（M 系列）与 Intel Mac，macOS 11.0 及以上系统均可原生运行。</p>
-          <div class="compat">
-            <span>macOS 11.0+</span>
-            <span>Apple Silicon</span>
-            <span>Intel Mac</span>
-            <span>Universal</span>
+      <div class="wrap">
+        <div class="install-header">
+          <div class="install-title">
+            <span class="eyebrow">READY TO ADOPT?</span>
+            <h2>三步安装，马上有猫。</h2>
+            <p>支持 Apple Silicon（M 系列）与 Intel Mac，macOS 11.0 及以上系统均可原生离线运行。</p>
+            <div class="compat">
+              <span>macOS 11.0+</span>
+              <span>Apple Silicon</span>
+              <span>Intel Mac</span>
+              <span>约 2.2 MB</span>
+              <span>静默自动更新</span>
+            </div>
           </div>
-          <a class="btn btn-dark" style="margin-top:27px" href="https://github.com/ooowisely/dockcat-web/releases/download/v1.0.6/DockCat-1.0.6-universal.dmg" data-release-download>下载 macOS 通用版 <span class="arrow">↓</span></a>
-          <div class="release-metrics" id="releaseMetrics" aria-label="真实下载与版本统计">
-            <div class="release-metric">
-              <strong id="statDownloads" data-stat-downloads>—</strong>
-              <span id="statDownloadsMeta" data-stat-downloads-meta>累计下载 · 统计中</span>
-            </div>
-            <div class="release-metric">
-              <strong id="statVersion" data-stat-version>v1.0.6</strong>
-              <span id="statVersionMeta" data-stat-version-meta>最新版本 · 2026年12月25日</span>
-            </div>
-            <div class="release-metric">
-              <strong>7</strong>
-              <span>种毛色</span>
-            </div>
+          <div class="install-cta">
+            <a class="btn btn-dark btn-lg" href="https://github.com/ooowisely/dockcat-web/releases/download/v1.0.6/DockCat-1.0.6-universal.dmg" data-release-download>下载 macOS 通用版 <span class="arrow">↓</span></a>
+            <span class="install-meta">当前版本：DockCat <b data-stat-version>v1.0.6</b> · 2,265,781 字节</span>
           </div>
         </div>
 
-        <div class="install-panel">
-          <div class="step">
-            <div class="step-no">01</div>
-            <div>
-              <h3>下载并打开安装包</h3>
-              <p>下载 <code>DockCat-1.0.6-universal.dmg</code>（约 2.2 MB），双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹。</p>
+        <div class="install-steps">
+          <article class="install-card">
+            <div class="install-card-top">
+              <span class="step-badge">01</span>
+              <span class="step-tag">DOWNLOAD</span>
             </div>
-          </div>
-          <div class="step">
-            <div class="step-no">02</div>
-            <div>
-              <h3>首次打开，允许应用启动</h3>
-              <p>如果系统提示应用来自未识别开发者，打开「终端」，复制下面这行命令并回车即可放行启动。</p>
-              <div class="codebox">
-                <code id="terminalCommand">xattr -dr com.apple.quarantine /Applications/DockCat.app && open /Applications/DockCat.app</code>
+            <h3>下载并拖入应用程序</h3>
+            <p>下载 <code>DockCat-1.0.6-universal.dmg</code>，双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹即可完成安装。</p>
+          </article>
+
+          <article class="install-card install-card-cmd">
+            <div class="install-card-top">
+              <span class="step-badge">02</span>
+              <span class="step-tag">TERMINAL ALLOW</span>
+            </div>
+            <h3>首次打开，终端放行启动</h3>
+            <p>若系统提示来自未识别开发者，打开「终端」粘贴以下命令并回车：</p>
+            <div class="term-box">
+              <div class="term-head">
+                <span class="term-dots"><i></i><i></i><i></i></span>
                 <button class="copy-btn" type="button" id="copyCommand">复制命令</button>
               </div>
+              <code id="terminalCommand">xattr -dr com.apple.quarantine /Applications/DockCat.app && open /Applications/DockCat.app</code>
             </div>
-          </div>
-          <div class="step">
-            <div class="step-no">03</div>
-            <div>
-              <h3>去 Dock 边上找它</h3>
-              <p>启动后小猫就会出现在 Dock 上方。右键小猫或点击菜单栏猫咪图标，可切换毛色、体型、行走范围、喵喵队开大会、节气特效、定时提醒、开机自启与音效开关。</p>
+          </article>
+
+          <article class="install-card">
+            <div class="install-card-top">
+              <span class="step-badge">03</span>
+              <span class="step-tag">MEET YOUR CAT</span>
             </div>
-          </div>
-          <div class="install-bottom">
-            <span>安装包约 2.2 MB（2,265,781 字节）<br>版本：DockCat <span data-stat-version>v1.0.6</span> · Universal · 支持全自动静默更新</span>
-            <a href="https://github.com/ooowisely/dockcat-web/releases/download/v1.0.6/DockCat-1.0.6-universal.dmg" class="btn btn-dark" data-release-download>下载 DockCat <span class="arrow">↗</span></a>
-          </div>
+            <h3>去 Dock 边上找它</h3>
+            <p>启动后小猫就会出现在 Dock 顶部边缘。右键小猫或点击菜单栏猫咪图标，可换毛色、调体型、开大会、切换节气特效、定时提醒与开机自启。</p>
+          </article>
         </div>
       </div>
     </section>

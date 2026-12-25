@@ -98,8 +98,15 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 .btn .arrow { font-size: 16px; line-height: 10px; }
 .mobile-menu { display: none; }
 
-/* 首屏 Hero */
-.hero { position: relative; overflow: hidden; padding: 70px 0 52px; }
+/* 首屏 Hero：桌面端刚好占满一屏幕（100svh - 导航栏 76px） */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100svh - 76px);
+  display: flex;
+  align-items: center;
+  padding: 28px 0 36px;
+}
 .hero:before {
   content: "";
   position: absolute;
@@ -111,8 +118,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
   background: radial-gradient(circle, rgba(169, 146, 240, .38), rgba(169, 146, 240, 0) 68%);
   pointer-events: none;
 }
-.hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 42px; position: relative; }
-.hero-copy { padding: 18px 0 38px; }
+.hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 44px; position: relative; }
+.hero-copy { padding: 0; }
 .hero h1 { font-size: clamp(46px, 6.2vw, 76px); line-height: 1.08; letter-spacing: -.07em; margin: 22px 0 22px; font-weight: 790; color: #1c1633; }
 .hero h1 span {
   font-family: var(--serif);
@@ -573,24 +580,113 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 .native-point strong { font-family: var(--serif); font-size: 30px; font-weight: 500; display: block; color: #d6cbff; }
 .native-point span { font-size: 11px; color: rgba(246, 243, 255, .72); }
 
-/* 安装区 */
-.install { padding: 92px 0 102px; background: var(--paper-2); }
-.install-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 55px; align-items: start; }
-.install-copy h2 { font-size: clamp(36px, 4.4vw, 52px); line-height: 1.12; letter-spacing: -.07em; margin: 15px 0; color: #1e1836; }
-.install-copy p { font-size: 13px; color: #6d6588; line-height: 1.9; margin: 0; max-width: 360px; }
-.compat { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 23px; }
-.compat span { font-size: 10.5px; color: #4d3f86; background: #faf8fe; border: 1px solid #ddd6f2; border-radius: 99px; padding: 7px 12px; }
+/* 全新横向三步安装区 */
+.install { padding: 84px 0 96px; background: var(--paper-2); border-top: 1px solid rgba(58, 45, 108, .06); }
+.install-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.install-title h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -.06em; margin: 12px 0 10px; color: #1e1836; }
+.install-title p { font-size: 13.5px; color: #6c6486; line-height: 1.8; margin: 0; max-width: 520px; }
+.compat { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.compat span { font-size: 10.5px; color: #4d3f86; background: #faf8fe; border: 1px solid #ddd6f2; border-radius: 99px; padding: 6px 12px; font-weight: 600; }
+.install-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.btn-lg { padding: 15px 26px; font-size: 14px; }
+.install-meta { font-size: 11px; color: #746c8e; }
+.install-meta b { color: #362a6e; font-weight: 700; }
+
+.install-steps {
+  display: grid;
+  grid-template-columns: 1fr 1.28fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+.install-card {
+  position: relative;
+  background: #fdfcff;
+  border: 1px solid rgba(64, 50, 120, .1);
+  border-radius: 24px;
+  padding: 26px 24px 24px;
+  box-shadow: 0 14px 36px rgba(42, 31, 86, .06);
+  display: flex;
+  flex-direction: column;
+  transition: transform .22s, box-shadow .22s, border-color .22s;
+}
+.install-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(130, 107, 214, .34);
+  box-shadow: 0 20px 44px rgba(42, 31, 86, .1);
+}
+.install-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.step-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ede7fc, #e1d7fa);
+  color: #463294;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+.step-tag {
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: #a69cc5;
+  font-weight: 700;
+}
+.install-card h3 { font-size: 17px; letter-spacing: -.03em; margin: 0 0 10px; color: #1f1938; }
+.install-card p { font-size: 12.5px; line-height: 1.85; color: #6e6688; margin: 0; }
+.install-card code { background: #efeaf9; padding: 2px 6px; border-radius: 6px; font-size: 11px; color: #3a2b78; }
+
+.term-box {
+  margin-top: 14px;
+  background: linear-gradient(155deg, #282056, #1d1740);
+  color: #efeaff;
+  border-radius: 14px;
+  padding: 10px 13px 13px;
+  border: 1px solid rgba(206, 196, 255, .14);
+}
+.term-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+.term-dots { display: inline-flex; gap: 5px; }
+.term-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .28); display: block; }
+.term-box code {
+  display: block;
+  background: none;
+  color: #ede7ff;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.copy-btn { flex: none; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .1); color: #f7f4ff; border-radius: 7px; padding: 4px 10px; font-size: 10.5px; font-weight: 600; transition: background .15s; }
+.copy-btn:hover { background: rgba(255, 255, 255, .22); }
+
 .release-metrics {
   display: flex;
   align-items: flex-start;
   gap: 28px;
   flex-wrap: wrap;
-  margin-top: 26px;
-  padding-top: 20px;
+  margin-top: 24px;
+  padding-top: 18px;
   border-top: 1px solid var(--line);
 }
 .hero-metrics {
-  margin-top: 24px;
+  margin-top: 22px;
   padding-top: 18px;
   gap: 32px;
 }
@@ -610,19 +706,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
   color: #6d6588;
   white-space: nowrap;
 }
-.install-panel { background: #fdfcff; border: 1px solid rgba(58, 45, 108, .1); border-radius: 24px; padding: 28px 30px; box-shadow: 0 14px 34px rgba(46, 35, 92, .06); }
-.step { display: grid; grid-template-columns: 32px 1fr; gap: 13px; padding: 0 0 22px; margin-bottom: 21px; border-bottom: 1px solid #e9e4f5; }
-.step:last-of-type { margin: 0; padding: 0; border: 0; }
-.step-no { width: 29px; height: 29px; border-radius: 10px; background: #eee8fc; color: #4b3896; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
-.step h3 { font-size: 14px; margin: 4px 0 7px; color: #20193a; }
-.step p { font-size: 12px; line-height: 1.8; color: #71698b; margin: 0; }
-.step code { background: #efeaf9; padding: 2px 6px; border-radius: 6px; font-size: 11px; color: #3a2b78; }
-.codebox { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #261e4c; color: #efeaff; padding: 12px 13px; border-radius: 11px; margin-top: 12px; }
-.codebox code { background: none; color: inherit; padding: 0; font-size: 11px; line-height: 1.65; overflow-wrap: anywhere; }
-.copy-btn { flex: none; border: 1px solid rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .12); color: #f7f4ff; border-radius: 8px; padding: 7px 10px; font-size: 10.5px; }
-.copy-btn:hover { background: rgba(255, 255, 255, .22); }
-.install-bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 25px; padding-top: 22px; border-top: 1px solid #e9e4f5; }
-.install-bottom span { font-size: 11px; color: #797194; line-height: 1.65; }
 
 /* 页脚 */
 footer { padding: 35px 0 28px; background: var(--paper); }
@@ -651,18 +734,12 @@ footer { padding: 35px 0 28px; background: var(--paper); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 960px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+  .hero { min-height: auto; display: block; padding: 44px 0 52px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 22px; }
   .hero-copy { padding: 0; }
-  .hero-art { max-width: 720px; width: 100%; margin: 10px auto 0; }
-  .hero { padding-top: 52px; }
-  .play-card { grid-template-columns: 1fr; }
-  .play-stage { height: 260px; min-height: 240px; }
-  .play-controls-row { grid-template-columns: 1fr; gap: 18px; }
-  .feature-grid { grid-template-columns: repeat(2, 1fr); }
-  .voice-grid { grid-template-columns: repeat(2, 1fr); }
-  .native-card { grid-template-columns: 1fr; }
-  .native-points { justify-content: flex-start; }
-  .install-grid { grid-template-columns: 1fr; gap: 30px; }
+  .hero-art { max-width: 720px; width: 100%; margin: 6px auto 0; }
+  .install-steps { grid-template-columns: 1fr; }
+  .install-cta { align-items: flex-start; }
 }
 
 @media (max-width: 620px) {
