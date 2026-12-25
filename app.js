@@ -176,6 +176,7 @@
   const butterfly = { x: W * 0.62, y: DOCK.y - 96, phase: 0 };
   const particles = [];
   const snowflakes = [];
+  let snowDepth = 0; // 0 ~ 1 积雪厚度（对齐原生 SolarTermEffects.swift）
   const smokeClouds = []; // 动漫烟雾大乱斗实体
   const yarnBalls = [];   // 玩毛线球实体
   let dragCat = null;
@@ -184,15 +185,40 @@
   let dragStartPos = { x: 0, y: 0 };
   let didDragMove = false;
 
-  for (let i = 0; i < 42; i++) {
-    snowflakes.push({
-      x: DOCK.x + Math.random() * DOCK.w,
-      y: Math.random() * (DOCK.y + 10),
-      r: 2.0 + Math.random() * 3.0,
-      vy: 36 + Math.random() * 34,
-      vx: -10 + Math.random() * 20,
-      sway: Math.random() * Math.PI * 2
-    });
+  // 1:1 复刻原生 SolarTermEffects.swift 三层景深雪花（远景微雪 / 中景轻雪 / 近景柔焦雪点）
+  function makeSnowflake(randomY = false) {
+    const roll = Math.random();
+    let r, vy, opacity, layer;
+    if (roll < 0.50) {
+      layer = 0; // 远景微雪
+      r = 0.9 + Math.random() * 0.6;
+      vy = 14 + Math.random() * 10;
+      opacity = 0.42 + Math.random() * 0.20;
+    } else if (roll < 0.85) {
+      layer = 1; // 中景轻雪
+      r = 1.6 + Math.random() * 0.7;
+      vy = 22 + Math.random() * 14;
+      opacity = 0.65 + Math.random() * 0.20;
+    } else {
+      layer = 2; // 近景柔焦雪点（绘制在猫咪前方增强立体感）
+      r = 2.4 + Math.random() * 1.0;
+      vy = 30 + Math.random() * 16;
+      opacity = 0.80 + Math.random() * 0.16;
+    }
+    return {
+      x: Math.random() * W,
+      y: randomY ? Math.random() * (DOCK.y + 4) : -r - Math.random() * 18,
+      r,
+      vy,
+      driftAmp: 7 + Math.random() * 11,
+      driftFreq: 0.8 + Math.random() * 0.9,
+      phase: Math.random() * Math.PI * 2,
+      opacity,
+      layer
+    };
+  }
+  for (let i = 0; i < 68; i++) {
+    snowflakes.push(makeSnowflake(true));
   }
 
   function dismissHint() {
@@ -480,21 +506,66 @@
     c.closePath();
   }
 
+  // 1:1 复刻原生 SolarTermEffects.swift 的 Dock 顶边蓬松积雪层
   function drawDock() {
-    // 顶部暮光紫屏幕已有原生感深色毛玻璃 .hero-dock，这里仅在大雪模式绘制贴合 Dock 顶边的积雪
-    if (!snowMode) return;
+    if (snowDepth <= 0.01) return;
+    const inset = Math.min(22, Math.max(12, DOCK.h * 0.28));
+    const startX = DOCK.x + inset;
+    const endX = DOCK.x + DOCK.w - inset;
+    const span = endX - startX;
+    if (span <= 24) return;
+
+    const baseY = DOCK.y + 1;
+    const peakH = Math.min(10.5, Math.max(6.0, DOCK.h * 0.19));
+    const maxHeight = peakH * (0.28 + 0.72 * snowDepth);
+    const taperSpan = Math.min(span * 0.22, Math.max(24, DOCK.h * 0.56));
+    const steps = Math.max(64, Math.floor(span / 3.5));
+
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const x = startX + span * t;
+      const dist = Math.min(x - startX, endX - x);
+      let edgeCurve = 1.0;
+      if (dist < taperSpan) {
+        const s = Math.max(0, Math.min(1, dist / taperSpan));
+        edgeCurve = s * s * (3 - 2 * s);
+      }
+      const lowSlope = 0.72 + 0.13 * Math.sin(t * 11.3 + 0.4) + 0.09 * Math.sin(t * 23.7 + 1.8);
+      const midBump = 0.07 * Math.sin(t * 47.1 + 0.9) + 0.05 * Math.cos(t * 79.3 + 2.5);
+      const seed = Math.sin(i * 12.9898 + 4.1414) * 43758.5453;
+      const microNoise = (seed - Math.floor(seed)) * 0.08 - 0.04;
+      const h = Math.max(0, maxHeight * edgeCurve * Math.max(0.42, lowSlope + midBump + microNoise));
+      pts.push({ x, y: baseY - h });
+    }
+
     ctx.save();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.globalAlpha = Math.min(1, snowDepth * 1.4);
+
+    // 蓬松积雪主体（底部平贴 Dock 顶边，顶部自然多频雪丘）
+    const grad = ctx.createLinearGradient(0, baseY - maxHeight, 0, baseY);
+    grad.addColorStop(0, 'rgba(242, 248, 255, 0.99)');
+    grad.addColorStop(0.65, 'rgba(224, 237, 250, 0.98)');
+    grad.addColorStop(1, 'rgba(196, 216, 238, 0.96)');
+
     ctx.beginPath();
-    ctx.moveTo(DOCK.x + 14, DOCK.y + 6);
-    ctx.lineTo(DOCK.x + 14, DOCK.y + 1);
-    ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.25, DOCK.y - 8, DOCK.x + DOCK.w * 0.5, DOCK.y - 2);
-    ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.75, DOCK.y - 9, DOCK.x + DOCK.w - 14, DOCK.y + 1);
-    ctx.lineTo(DOCK.x + DOCK.w - 14, DOCK.y + 6);
-    ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.72, DOCK.y + 11, DOCK.x + DOCK.w * 0.45, DOCK.y + 7);
-    ctx.quadraticCurveTo(DOCK.x + DOCK.w * 0.22, DOCK.y + 10, DOCK.x + 14, DOCK.y + 6);
+    ctx.moveTo(startX, baseY);
+    for (const p of pts) ctx.lineTo(p.x, p.y);
+    ctx.lineTo(endX, baseY);
     ctx.closePath();
+    ctx.fillStyle = grad;
     ctx.fill();
+
+    // 顶部雪亮柔光描边
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.strokeStyle = 'rgba(252, 254, 255, 0.88)';
+    ctx.lineWidth = 1.0;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
     ctx.restore();
   }
 
@@ -551,18 +622,50 @@
     }
   }
 
-  function drawSnowflakes(dt) {
-    if (!snowMode) return;
+  function stepSnow(dt) {
+    if (snowMode) {
+      snowDepth = Math.min(1, snowDepth + dt * 0.26);
+    } else {
+      snowDepth = Math.max(0, snowDepth - dt * 0.85);
+    }
+    if (snowDepth <= 0.005 && !snowMode) return;
+    for (let i = 0; i < snowflakes.length; i++) {
+      const f = snowflakes[i];
+      f.phase += f.driftFreq * dt;
+      f.y += f.vy * dt;
+      f.x += Math.sin(f.phase) * f.driftAmp * dt;
+      if (f.y > DOCK.y + 2) {
+        snowflakes[i] = makeSnowflake(false);
+      } else if (f.x < -10) {
+        f.x = W + 6;
+      } else if (f.x > W + 10) {
+        f.x = -6;
+      }
+    }
+  }
+
+  function drawSnowLayer(foreground) {
+    if (snowDepth <= 0.005 && !snowMode) return;
+    const masterAlpha = snowMode ? Math.min(1, snowDepth * 2.2 + 0.15) : snowDepth;
     ctx.save();
     for (const f of snowflakes) {
-      f.sway += dt * 1.8;
-      f.y += f.vy * dt;
-      f.x += (f.vx + Math.sin(f.sway) * 14) * dt;
-      if (f.y > DOCK.y + 8) { f.y = -8; f.x = DOCK.x + Math.random() * DOCK.w; }
-      if (f.x < DOCK.x - 20) f.x = DOCK.x + DOCK.w;
-      if (f.x > DOCK.x + DOCK.w + 20) f.x = DOCK.x;
-      ctx.fillStyle = 'rgba(255,255,255,0.88)';
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      if (foreground ? f.layer < 2 : f.layer >= 2) continue;
+      const topFade = Math.min(1, Math.max(0, f.y / 28));
+      const bottomFade = Math.min(1, Math.max(0, (DOCK.y + 2 - f.y) / 14));
+      const a = f.opacity * topFade * bottomFade * masterAlpha;
+      if (a <= 0.02) continue;
+
+      // 冰蓝柔焦光晕 + 纯白雪芯（1:1 复刻原生绘制）
+      const haloR = f.r * 1.55;
+      ctx.fillStyle = `rgba(220, 238, 255, ${(a * 0.36).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, haloR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(252, 254, 255, ${a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.restore();
   }
@@ -816,8 +919,9 @@
     lastTs = ts;
 
     ctx.clearRect(0, 0, W, H);
-    drawSnowflakes(dt);
-    drawDock();
+    stepSnow(dt);
+    drawSnowLayer(false); // 远/中景飘雪在猫后
+    drawDock();           // 蓬松积雪层在猫脚下
 
     stepMultiCatInteractions();
     for (const c of cats) {
@@ -828,6 +932,7 @@
     drawSmokeClouds(dt);
     drawButterfly(dt);
     drawParticles(dt);
+    drawSnowLayer(true);  // 近景柔焦大雪点在猫前
 
     requestAnimationFrame(frame);
   }
