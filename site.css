@@ -567,6 +567,31 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 .install-copy p { font-size: 13px; color: #6d6588; line-height: 1.9; margin: 0; max-width: 360px; }
 .compat { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 23px; }
 .compat span { font-size: 10.5px; color: #4d3f86; background: #faf8fe; border: 1px solid #ddd6f2; border-radius: 99px; padding: 7px 12px; }
+.release-metrics {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.release-metric strong {
+  display: block;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: #1e1836;
+  font-variant-numeric: tabular-nums;
+}
+.release-metric span {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #6d6588;
+  white-space: nowrap;
+}
 .install-panel { background: #fdfcff; border: 1px solid rgba(58, 45, 108, .1); border-radius: 24px; padding: 28px 30px; box-shadow: 0 14px 34px rgba(46, 35, 92, .06); }
 .step { display: grid; grid-template-columns: 32px 1fr; gap: 13px; padding: 0 0 22px; margin-bottom: 21px; border-bottom: 1px solid #e9e4f5; }
 .step:last-of-type { margin: 0; padding: 0; border: 0; }

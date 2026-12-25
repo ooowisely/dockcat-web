@@ -1002,4 +1002,76 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  // MARK: - 9. 真实 GitHub Releases 下载量与版本统计（实时 API 优先，stats.json 兜底）
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function formatAsOf(isoStr) {
+    const d = isoStr ? new Date(isoStr) : new Date();
+    if (Number.isNaN(d.getTime())) return '';
+    return `${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  function formatZhDate(isoStr) {
+    const d = isoStr ? new Date(isoStr) : null;
+    if (!d || Number.isNaN(d.getTime())) return '2026年12月25日';
+    return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+  }
+  function applyReleaseStats({ downloads, version, publishedAt, updatedAt, downloadUrl }) {
+    const dlEl = document.getElementById('statDownloads');
+    const dlMeta = document.getElementById('statDownloadsMeta');
+    const verEl = document.getElementById('statVersion');
+    const verMeta = document.getElementById('statVersionMeta');
+    if (dlEl && typeof downloads === 'number') {
+      dlEl.textContent = downloads.toLocaleString('en-US');
+    }
+    if (dlMeta) {
+      const asOf = formatAsOf(updatedAt);
+      dlMeta.textContent = asOf ? `累计下载 · 截至 ${asOf}` : '累计下载';
+    }
+    if (verEl && version) verEl.textContent = version;
+    if (verMeta && publishedAt) verMeta.textContent = `最新版本 · ${formatZhDate(publishedAt)}`;
+    if (downloadUrl) {
+      document.querySelectorAll('[data-release-download]').forEach((a) => {
+        a.setAttribute('href', downloadUrl);
+      });
+    }
+  }
+  async function loadReleaseStats() {
+    const apiUrl = 'https://api.github.com/repos/ooowisely/dockcat-web/releases';
+    try {
+      const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const releases = await res.json();
+      if (!Array.isArray(releases) || releases.length === 0) throw new Error('empty releases');
+      let total = 0;
+      for (const r of releases) {
+        if (!Array.isArray(r.assets)) continue;
+        for (const a of r.assets) {
+          if (typeof a.download_count === 'number' && /\.dmg$/i.test(a.name || '')) {
+            total += a.download_count;
+          }
+        }
+      }
+      const latest = releases[0];
+      const dmg = (latest.assets || []).find((a) => /\.dmg$/i.test(a.name || ''));
+      applyReleaseStats({
+        downloads: total,
+        version: latest.tag_name || 'v1.0.0',
+        publishedAt: latest.published_at,
+        updatedAt: new Date().toISOString(),
+        downloadUrl: dmg?.browser_download_url
+      });
+      return;
+    } catch {
+      // GitHub 公共 API 限流或离线时，回退读取由 GitHub Actions 同步的真实 stats.json
+    }
+    try {
+      const res = await fetch(`stats.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      applyReleaseStats(data);
+    } catch {
+      // 保持占位符，绝不展示虚假数字
+    }
+  }
+  loadReleaseStats();
 })();
