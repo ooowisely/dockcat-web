@@ -1083,4 +1083,68 @@
     }
   }
   loadReleaseStats();
+
+  // MARK: - 10. 首屏右侧暮光紫 Dock 上 7 只原生小猫实时散步
+  const heroCanvas = document.getElementById('heroWalkCanvas');
+  if (heroCanvas) {
+    const hctx = heroCanvas.getContext('2d', { alpha: true });
+    hctx.imageSmoothingEnabled = true;
+    hctx.imageSmoothingQuality = 'high';
+    const HW = heroCanvas.width;   // 900
+    const HH = heroCanvas.height;  // 160
+    const HERO_MIN = 56;
+    const HERO_MAX = HW - 56;
+    const HERO_SCALE = 1.02;
+    const HERO_DRAW_W = CELL_W * HERO_SCALE;
+    const HERO_DRAW_H = CELL_H * HERO_SCALE;
+    // 对齐 Dock 顶边基线（预留 10px 阴影余量）
+    const HERO_ANCHOR_Y = GROUND_FROM_TOP * HERO_SCALE;
+    const HERO_GROUND_Y = HH - 8;
+    // 严格对齐原生步态速度
+    const HERO_BASE_SPEED = (2 * 6.2 / (0.56 * 0.8)) * HERO_SCALE;
+
+    const heroCats = BREED_KEYS.map((breed, i) => {
+      loadSprite(breed);
+      const spacing = (HERO_MAX - HERO_MIN) / (BREED_KEYS.length - 1);
+      return {
+        breed,
+        x: HERO_MIN + i * spacing,
+        facingRight: i % 2 === 0,
+        animTime: i * 0.37,
+        speedMul: 0.86 + (i % 3) * 0.14
+      };
+    });
+
+    let heroLast = performance.now();
+    function heroFrame(ts) {
+      const dt = Math.min(0.05, Math.max(0.001, (ts - heroLast) / 1000));
+      heroLast = ts;
+      hctx.clearRect(0, 0, HW, HH);
+
+      for (const c of heroCats) {
+        const speed = HERO_BASE_SPEED * c.speedMul;
+        c.x += (c.facingRight ? 1 : -1) * speed * dt;
+        if (c.x >= HERO_MAX) { c.x = HERO_MAX; c.facingRight = false; }
+        if (c.x <= HERO_MIN) { c.x = HERO_MIN; c.facingRight = true; }
+        c.animTime += dt * c.speedMul;
+
+        const img = loadSprite(c.breed);
+        if (!img || (!spriteReady[c.breed] && (!img.complete || img.naturalWidth === 0))) continue;
+        const fi = Math.floor(c.animTime * ANIMS.walk.fps) % ANIMS.walk.frames;
+        const sx = fi * CELL_W;
+
+        hctx.save();
+        hctx.translate(c.x, HERO_GROUND_Y);
+        if (!c.facingRight) hctx.scale(-1, 1);
+        hctx.drawImage(
+          img,
+          sx, 0, CELL_W, CELL_H,
+          -HERO_DRAW_W * 0.5, -HERO_ANCHOR_Y, HERO_DRAW_W, HERO_DRAW_H
+        );
+        hctx.restore();
+      }
+      requestAnimationFrame(heroFrame);
+    }
+    requestAnimationFrame(heroFrame);
+  }
 })();
