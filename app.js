@@ -245,12 +245,12 @@
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
-  const W = 960;
-  const H = 620;
-  const DOCK = { x: 86, y: 492, w: 788, h: 92, r: 28 };
+  const W = 1080;
+  const H = 320;
+  const DOCK = { x: 80, y: 214, w: 920, h: 86, r: 26 };
   const DOCK_PIXEL_RATIO = DOCK.h / 68;
-  // 默认小猫体型 0.8x（可在右键菜单切换 0.8 / 1.0 / 1.25）
-  let sizeScalePreset = 0.8;
+  // 固定使用小猫体型 0.8x（与 macOS 原生版「小巧 (0.8x)」一致）
+  const sizeScalePreset = 0.8;
   const getCatDrawScale = () => sizeScalePreset * DOCK_PIXEL_RATIO;
   const WALK_Y = DOCK.y;
   const TRACK_MIN = DOCK.x + 62;
@@ -264,7 +264,7 @@
   let hintDismissed = false;
 
   const mouse = { x: W * 0.5, y: H * 0.4, inside: false };
-  const butterfly = { x: W * 0.62, y: 310, phase: 0 };
+  const butterfly = { x: W * 0.62, y: DOCK.y - 96, phase: 0 };
   const particles = [];
   const snowflakes = [];
   const smokeClouds = []; // 动漫烟雾大乱斗实体
@@ -683,7 +683,7 @@
     if (!butterflyMode) return;
     butterfly.phase += dt * 18;
     const tx = mouse.inside ? mouse.x : W * 0.5 + Math.sin(butterfly.phase * 0.04) * 210;
-    const ty = mouse.inside ? Math.min(DOCK.y - 60, mouse.y) : 310 + Math.cos(butterfly.phase * 0.06) * 42;
+    const ty = mouse.inside ? Math.min(DOCK.y - 54, mouse.y) : DOCK.y - 96 + Math.cos(butterfly.phase * 0.06) * 28;
     butterfly.x += (tx - butterfly.x) * Math.min(1, dt * 5);
     butterfly.y += (ty - butterfly.y) * Math.min(1, dt * 5);
     const flap = Math.abs(Math.sin(butterfly.phase)) * 0.7 + 0.3;
@@ -796,7 +796,7 @@
       }
       if (didDragMove) {
         dragCat.x = Math.max(TRACK_MIN, Math.min(TRACK_MAX, pt.x - dragOffsetX));
-        dragCat.y = Math.max(120, Math.min(WALK_Y, pt.y - dragOffsetY));
+        dragCat.y = Math.max(72, Math.min(WALK_Y, pt.y - dragOffsetY));
       }
     }
   });
@@ -842,7 +842,6 @@
   // MARK: - 7. 控制区按钮绑定（开大会时禁用单猫互动选项）
   const breedPills = document.querySelectorAll('#breedPills .coat');
   const voiceCards = document.querySelectorAll('#voiceGrid .voice-card');
-  const sizeBtns = document.querySelectorAll('#sizePills .size-btn');
   const btnParty = document.getElementById('btnParty');
   const btnNap = document.getElementById('btnNap');
   const btnTapDock = document.getElementById('btnTapDock');
@@ -850,17 +849,6 @@
   const btnPet = document.getElementById('btnPet');
   const btnWag = document.getElementById('btnWag');
   const btnSnow = document.getElementById('btnSnow');
-
-  sizeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = parseFloat(btn.getAttribute('data-size'));
-      if (!next) return;
-      sizeScalePreset = next;
-      sizeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      updateStatusUI();
-      showToast(`已切换为${sizeLabel()}`);
-    });
-  });
 
   btnPet?.addEventListener('click', () => {
     dismissHint();

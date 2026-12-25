@@ -128,41 +128,36 @@
             </button>
             <div class="cat-message" id="catMessage">今天也要开心喵。</div>
             <div class="hint" id="stageHint">悬停摸头 · 点击蹦跳 · 按住拎起晃尾巴</div>
-            <canvas id="dockCanvas" width="960" height="620" aria-label="DockCat 实时互动演示"></canvas>
+            <canvas id="dockCanvas" width="1080" height="320" aria-label="DockCat 实时互动演示"></canvas>
           </div>
 
           <div class="play-controls">
-            <span class="eyebrow">01 / PICK YOUR CAT</span>
-            <h3>今天想和谁一起？</h3>
-            <p>全部 7 个品种均采用纯矢量绘制，切换即可看到对应花色与特色声线。</p>
+            <div class="play-controls-row">
+              <div class="play-group">
+                <div class="control-label">选择毛色</div>
+                <div class="coat-grid" id="breedPills" role="group" aria-label="选择猫咪毛色">
+                  <button class="coat" data-breed="black" aria-pressed="false"><i class="coat-face" style="--fur:#2c302d"></i>黑猫</button>
+                  <button class="coat" data-breed="siamese" aria-pressed="false"><i class="coat-face" style="--fur:#c9ae8c"></i>暹罗</button>
+                  <button class="coat" data-breed="calico" aria-pressed="true"><i class="coat-face" style="--fur:#f3dcc1"></i>三花</button>
+                  <button class="coat" data-breed="orange" aria-pressed="false"><i class="coat-face" style="--fur:#f0a860"></i>橘猫</button>
+                  <button class="coat" data-breed="cow" aria-pressed="false"><i class="coat-face" style="--fur:#f5f3ea"></i>奶牛</button>
+                  <button class="coat" data-breed="silver" aria-pressed="false"><i class="coat-face" style="--fur:#ced6d9"></i>银渐层</button>
+                  <button class="coat" data-breed="jianzhou" aria-pressed="false"><i class="coat-face" style="--fur:#9f9a92"></i>简州</button>
+                </div>
+              </div>
 
-            <div class="control-label">选择毛色</div>
-            <div class="coat-grid" id="breedPills" role="group" aria-label="选择猫咪毛色">
-              <button class="coat" data-breed="black" aria-pressed="false"><i class="coat-face" style="--fur:#2c302d"></i>黑猫</button>
-              <button class="coat" data-breed="siamese" aria-pressed="false"><i class="coat-face" style="--fur:#c9ae8c"></i>暹罗</button>
-              <button class="coat" data-breed="calico" aria-pressed="true"><i class="coat-face" style="--fur:#f3dcc1"></i>三花</button>
-              <button class="coat" data-breed="orange" aria-pressed="false"><i class="coat-face" style="--fur:#f0a860"></i>橘猫</button>
-              <button class="coat" data-breed="cow" aria-pressed="false"><i class="coat-face" style="--fur:#f5f3ea"></i>奶牛</button>
-              <button class="coat" data-breed="silver" aria-pressed="false"><i class="coat-face" style="--fur:#ced6d9"></i>银渐层</button>
-              <button class="coat" data-breed="jianzhou" aria-pressed="false"><i class="coat-face" style="--fur:#9f9a92"></i>简州</button>
-            </div>
-
-            <div class="control-label">小猫体型</div>
-            <div class="size-grid" id="sizePills" role="group" aria-label="选择小猫体型">
-              <button class="size-btn" type="button" data-size="0.8" aria-pressed="true">小巧 0.8x</button>
-              <button class="size-btn" type="button" data-size="1.0" aria-pressed="false">标准 1.0x</button>
-              <button class="size-btn" type="button" data-size="1.25" aria-pressed="false">大猫 1.25x</button>
-            </div>
-
-            <div class="control-label">试试真实互动</div>
-            <div class="actions-grid">
-              <button class="action-btn" id="btnParty" type="button" aria-pressed="false"><span>🐾</span>喵喵队开大会</button>
-              <button class="action-btn" id="btnNap" type="button" aria-pressed="false"><span>💤</span>哄它打个盹</button>
-              <button class="action-btn" id="btnTapDock" type="button" aria-pressed="false"><span>🎵</span>趴顶拍图标</button>
-              <button class="action-btn" id="btnButterfly" type="button" aria-pressed="false"><span>🦋</span>逗蝴蝶玩</button>
-              <button class="action-btn" id="btnPet" type="button"><span>♡</span>摸摸小猫</button>
-              <button class="action-btn" id="btnWag" type="button"><span>〰️</span>坐下摇尾巴</button>
-              <button class="action-btn action-wide" id="btnSnow" type="button" aria-pressed="false"><span>❄️</span>预览大雪节气（飘雪与积雪）</button>
+              <div class="play-group">
+                <div class="control-label">试试真实互动</div>
+                <div class="actions-grid">
+                  <button class="action-btn" id="btnParty" type="button" aria-pressed="false"><span>🐾</span>喵喵队开大会</button>
+                  <button class="action-btn" id="btnNap" type="button" aria-pressed="false"><span>💤</span>哄它打个盹</button>
+                  <button class="action-btn" id="btnTapDock" type="button" aria-pressed="false"><span>🎵</span>趴顶拍图标</button>
+                  <button class="action-btn" id="btnButterfly" type="button" aria-pressed="false"><span>🦋</span>逗蝴蝶玩</button>
+                  <button class="action-btn" id="btnPet" type="button"><span>♡</span>摸摸小猫</button>
+                  <button class="action-btn" id="btnWag" type="button"><span>〰️</span>坐下摇尾巴</button>
+                  <button class="action-btn action-wide" id="btnSnow" type="button" aria-pressed="false"><span>❄️</span>预览大雪节气（飘雪与积雪）</button>
+                </div>
+              </div>
             </div>
 
             <div class="play-foot">
