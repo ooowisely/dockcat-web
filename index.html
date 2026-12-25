@@ -47,7 +47,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-dark" href="https://github.com/ooowisely/dockcat-web/releases/download/v1.0.6/DockCat-1.0.6-universal.dmg" data-release-download>下载 DockCat <span class="arrow">↓</span></a>
-            <a class="btn btn-light" href="#install">三步安装指南 <span class="arrow">↘</span></a>
+            <a class="btn btn-light" href="#install">两步安装指南 <span class="arrow">↘</span></a>
           </div>
           <div class="release-metrics hero-metrics" aria-label="真实下载与版本统计">
             <div class="release-metric">
@@ -112,14 +112,14 @@
       </div>
     </section>
 
-    <!-- 三步安装（全新横向三步卡片设计） -->
+    <!-- 两步安装（横向双卡片设计） -->
     <section class="install" id="install">
       <div class="wrap">
         <div class="install-header">
           <div class="install-title">
             <span class="eyebrow">READY TO ADOPT?</span>
-            <h2>三步安装，马上有猫。</h2>
-            <p>支持 Apple Silicon（M 系列）与 Intel Mac，macOS 11.0 及以上系统均可原生离线运行。</p>
+            <h2>两步安装，马上有猫。</h2>
+            <p>支持 Apple Silicon（M 系列）与 Intel Mac，macOS 11.0 及以上系统均可原生离线运行，无需额外隐私权限。</p>
             <div class="compat">
               <span>macOS 11.0+</span>
               <span>Apple Silicon</span>
@@ -142,15 +142,22 @@
             </div>
             <h3>下载并拖入应用程序</h3>
             <p>下载 <code>DockCat-1.0.6-universal.dmg</code>，双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹即可完成安装。</p>
+            <div class="install-tip-subtle">
+              <span>🐾</span>
+              <span>启动后小猫即会出现在 Dock 顶部边缘；右键小猫或点击菜单栏猫咪图标，即可换毛色、调体型、开大会、切换节气特效、定时提醒与开机自启。</span>
+            </div>
           </article>
 
           <article class="install-card install-card-cmd">
             <div class="install-card-top">
               <span class="step-badge">02</span>
-              <span class="step-tag">TERMINAL ALLOW</span>
+              <span class="step-tag">FIRST LAUNCH</span>
             </div>
-            <h3>首次打开，终端放行启动</h3>
-            <p>若系统提示来自未识别开发者，打开「终端」粘贴以下命令并回车：</p>
+            <h3>首次打开，允许应用运行</h3>
+            <div class="settings-tip">
+              <strong>系统设置放行（推荐）：</strong>首次启动若提示来自未识别开发者，请在「<b>系统设置 → 隐私与安全性</b>」页面底部找到 DockCat，点击「<b>仍要打开</b>」，再重新打开它即可。
+            </div>
+            <p class="cmd-or">或打开「终端」粘贴下方命令一键放行并启动：</p>
             <div class="term-box">
               <div class="term-head">
                 <span class="term-dots"><i></i><i></i><i></i></span>
@@ -158,15 +165,6 @@
               </div>
               <code id="terminalCommand">xattr -dr com.apple.quarantine /Applications/DockCat.app && open /Applications/DockCat.app</code>
             </div>
-          </article>
-
-          <article class="install-card">
-            <div class="install-card-top">
-              <span class="step-badge">03</span>
-              <span class="step-tag">MEET YOUR CAT</span>
-            </div>
-            <h3>去 Dock 边上找它</h3>
-            <p>启动后小猫就会出现在 Dock 顶部边缘。右键小猫或点击菜单栏猫咪图标，可换毛色、调体型、开大会、切换节气特效、定时提醒与开机自启。</p>
           </article>
         </div>
       </div>

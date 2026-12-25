@@ -601,8 +601,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 
 .install-steps {
   display: grid;
-  grid-template-columns: 1fr 1.28fr 1fr;
-  gap: 18px;
+  grid-template-columns: 1fr 1.24fr;
+  gap: 20px;
   align-items: stretch;
 }
 .install-card {
@@ -647,6 +647,31 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 .install-card h3 { font-size: 17px; letter-spacing: -.03em; margin: 0 0 10px; color: #1f1938; }
 .install-card p { font-size: 12.5px; line-height: 1.85; color: #6e6688; margin: 0; }
 .install-card code { background: #efeaf9; padding: 2px 6px; border-radius: 6px; font-size: 11px; color: #3a2b78; }
+.install-tip-subtle {
+  margin-top: auto;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: #f5f2fc;
+  border: 1px solid rgba(130, 107, 214, .14);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: #5b517a;
+}
+.settings-tip {
+  margin-top: 2px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f3effc;
+  border: 1px solid rgba(130, 107, 214, .22);
+  font-size: 12.5px;
+  line-height: 1.78;
+  color: #3a3060;
+}
+.settings-tip strong, .settings-tip b { color: #261c52; font-weight: 750; }
+.cmd-or { margin-top: 13px !important; font-size: 11.5px !important; color: #7e7699 !important; }
 
 .term-box {
   margin-top: 14px;
