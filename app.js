@@ -1016,19 +1016,28 @@
     return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
   }
   function applyReleaseStats({ downloads, version, publishedAt, updatedAt, downloadUrl }) {
-    const dlEl = document.getElementById('statDownloads');
-    const dlMeta = document.getElementById('statDownloadsMeta');
-    const verEl = document.getElementById('statVersion');
-    const verMeta = document.getElementById('statVersionMeta');
-    if (dlEl && typeof downloads === 'number') {
-      dlEl.textContent = downloads.toLocaleString('en-US');
+    if (typeof downloads === 'number') {
+      const formatted = downloads.toLocaleString('en-US');
+      document.querySelectorAll('[data-stat-downloads]').forEach((el) => {
+        el.textContent = formatted;
+      });
     }
-    if (dlMeta) {
-      const asOf = formatAsOf(updatedAt);
-      dlMeta.textContent = asOf ? `累计下载 · 截至 ${asOf}` : '累计下载';
+    const asOf = formatAsOf(updatedAt);
+    const metaText = asOf ? `累计下载 · 截至 ${asOf}` : '累计下载';
+    document.querySelectorAll('[data-stat-downloads-meta]').forEach((el) => {
+      el.textContent = metaText;
+    });
+    if (version) {
+      document.querySelectorAll('[data-stat-version]').forEach((el) => {
+        el.textContent = version;
+      });
     }
-    if (verEl && version) verEl.textContent = version;
-    if (verMeta && publishedAt) verMeta.textContent = `最新版本 · ${formatZhDate(publishedAt)}`;
+    if (publishedAt) {
+      const dateText = `最新版本 · ${formatZhDate(publishedAt)}`;
+      document.querySelectorAll('[data-stat-version-meta]').forEach((el) => {
+        el.textContent = dateText;
+      });
+    }
     if (downloadUrl) {
       document.querySelectorAll('[data-release-download]').forEach((a) => {
         a.setAttribute('href', downloadUrl);
@@ -1055,7 +1064,7 @@
       const dmg = (latest.assets || []).find((a) => /\.dmg$/i.test(a.name || ''));
       applyReleaseStats({
         downloads: total,
-        version: latest.tag_name || 'v1.0.0',
+        version: latest.tag_name || 'v1.0.4',
         publishedAt: latest.published_at,
         updatedAt: new Date().toISOString(),
         downloadUrl: dmg?.browser_download_url

@@ -576,6 +576,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
+.hero-metrics {
+  margin-top: 24px;
+  padding-top: 18px;
+  gap: 32px;
+}
 .release-metric strong {
   display: block;
   font-size: 26px;
