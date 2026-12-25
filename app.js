@@ -878,7 +878,7 @@
 
   function syncPartyDisabledState() {
     const disableOthers = partyMode;
-    [btnNap, btnTapDock, btnButterfly].forEach((btn) => {
+    [btnTapDock, btnWag].forEach((btn) => {
       if (!btn) return;
       btn.disabled = disableOthers;
       if (disableOthers) {

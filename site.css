@@ -235,8 +235,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
   box-shadow: 0 14px 34px rgba(42, 31, 86, .08);
 }
 .hero-actions-grid {
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
 }
 .hero-actions-grid .action-btn {
   padding: 8px 9px;
