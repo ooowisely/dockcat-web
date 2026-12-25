@@ -525,7 +525,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 .voice-card small { font-size: 11px; color: #787092; line-height: 1.5; }
 
 /* 原生轻量深紫横幅 */
-.native { padding: 0 0 96px; }
+.native { padding: 84px 0 96px; }
 .native-card {
   border-radius: 30px;
   background: linear-gradient(140deg, #322668 0%, #241b4e 60%, #1b143c 100%);
