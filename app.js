@@ -120,11 +120,8 @@
     sprites[breed] = img;
     return img;
   }
+  // 首屏仅加载默认三花猫精灵表（约 371 KB），其余品种在切换毛色或开大会时按需加载，显著减轻弱网首屏压力
   loadSprite('calico');
-  // 错峰顺序预加载其余品种，降低移动端弱网并发压力
-  BREED_KEYS.filter((k) => k !== 'calico').forEach((k, idx) => {
-    setTimeout(() => loadSprite(k), 220 + idx * 140);
-  });
 
   // MARK: - 3. Canvas 舞台状态与实体（纯视觉静音体验）
   const canvas = document.getElementById('dockCanvas');
@@ -960,8 +957,7 @@
   }
   requestAnimationFrame(frame);
 
-  // MARK: - 9. 真实下载量与版本统计（Cloudflare Worker 统一聚合：GitHub Releases 历史 + Worker 实时新增，告别 API 限流）
-  const WORKER_STATS_URL = 'https://dockcat-dl.ooowisely.workers.dev/stats';
+  // MARK: - 9. 真实下载量与版本统计（仅读取同源 stats.json，避免境外 workers.dev 在国内超时阻塞）
   function pad2(n) { return String(n).padStart(2, '0'); }
   function formatAsOf(isoStr) {
     const d = isoStr ? new Date(isoStr) : new Date();
@@ -997,36 +993,13 @@
       });
     }
   }
-  async function fetchWorkerStats(fresh = false) {
-    const url = fresh ? `${WORKER_STATS_URL}?fresh=1&t=${Date.now()}` : WORKER_STATS_URL;
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (typeof data.downloads !== 'number') throw new Error('invalid worker stats');
-    return data;
-  }
-
-  async function fetchFallbackStats() {
-    const res = await fetch(`stats.json?t=${Date.now()}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-  }
-
   async function loadReleaseStats() {
-    const [fileRes, workerRes] = await Promise.allSettled([
-      fetchFallbackStats(),
-      fetchWorkerStats(false)
-    ]);
-    const fileData = fileRes.status === 'fulfilled' ? fileRes.value : null;
-    const workerData = workerRes.status === 'fulfilled' ? workerRes.value : null;
-    if (workerData && fileData) {
-      const merged = workerData.downloads >= (fileData.downloads || 0) ? workerData : { ...workerData, downloads: fileData.downloads };
-      applyReleaseStats(merged);
-    } else if (fileData) {
+    try {
+      const res = await fetch(`stats.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const fileData = await res.json();
       applyReleaseStats(fileData);
-    } else if (workerData) {
-      applyReleaseStats(workerData);
-    }
+    } catch {}
   }
 
   loadReleaseStats();
