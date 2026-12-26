@@ -92,13 +92,13 @@
 
   // 直接使用原生 HTMLImageElement + img.decode()，避免移动端 Safari/WebView 对
   // createImageBitmap() 大图纹理淘汰导致的静默空白（部分猫咪显示不出来）
-  const SPRITE_VERSION = '5';
+  const SPRITE_VERSION = '6';
   const sprites = {};
   const spriteReady = {};
   const spriteRetries = {};
-  function loadSprite(breed) {
+  function loadSprite(breed, forcePng = false) {
     const cached = sprites[breed];
-    if (cached) return cached;
+    if (cached && !forcePng) return cached;
     const img = new Image();
     img.decoding = 'async';
     img.onload = () => {
@@ -111,12 +111,18 @@
       spriteReady[breed] = false;
       const attempt = (spriteRetries[breed] || 0) + 1;
       spriteRetries[breed] = attempt;
-      if (attempt <= 2) {
+      if (!forcePng && attempt === 1) {
+        // 兼容极老浏览器或 WebP 异常：自动无缝回退 PNG
         delete sprites[breed];
-        setTimeout(() => { loadSprite(breed); }, attempt * 900);
+        loadSprite(breed, true);
+      } else if (attempt <= 3) {
+        delete sprites[breed];
+        setTimeout(() => { loadSprite(breed, true); }, attempt * 900);
       }
     };
-    img.src = `assets/sprites/${breed}.png?v=${SPRITE_VERSION}`;
+    img.src = forcePng
+      ? `assets/sprites/${breed}.png?v=5`
+      : `assets/sprites/${breed}.webp?v=${SPRITE_VERSION}`;
     sprites[breed] = img;
     return img;
   }
