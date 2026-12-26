@@ -28,7 +28,7 @@ jobs:
           from datetime import datetime, timezone
 
           repo = os.environ["GITHUB_REPOSITORY"]
-          url = f"https://api.github.com/repos/{repo}/releases"
+          url = f"https://api.github.com/repos/{repo}/releases?per_page=100"
           req = urllib.request.Request(
               url,
               headers={
@@ -43,7 +43,7 @@ jobs:
           total = 0
           for r in releases:
               for a in r.get("assets", []):
-                  if str(a.get("name", "")).lower().endswith(".dmg"):
+                  if str(a.get("name", "")).lower().endswith((".dmg", ".zip")):
                       total += int(a.get("download_count", 0))
 
           latest = releases[0] if releases else {}

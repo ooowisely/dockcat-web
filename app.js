@@ -1050,7 +1050,7 @@
     for (const r of releases) {
       if (!Array.isArray(r.assets)) continue;
       for (const a of r.assets) {
-        if (typeof a.download_count === 'number' && /\.dmg$/i.test(a.name || '')) {
+        if (typeof a.download_count === 'number' && /\.(dmg|zip)$/i.test(a.name || '')) {
           total += a.download_count;
         }
       }
