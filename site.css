@@ -842,6 +842,28 @@ footer { padding: 22px 0; background: var(--paper); border-top: 1px solid var(--
   .install-bottom, .footer-main, .footer-bottom { align-items: flex-start; flex-direction: column; }
 }
 
+.mirror-tip {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #6e6688;
+}
+.mirror-tip a {
+  color: var(--purple-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(46, 37, 89, 0.32);
+  transition: color .18s ease, text-decoration-color .18s ease;
+}
+.mirror-tip a:hover {
+  color: #5b46b8;
+  text-decoration-color: #5b46b8;
+}
+.install-mirror-tip {
+  display: block;
+  margin-top: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after {
     scroll-behavior: auto !important;
