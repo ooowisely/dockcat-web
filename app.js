@@ -977,13 +977,43 @@
     if (!d || Number.isNaN(d.getTime())) return '2026年12月26日';
     return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
   }
+  let lastDisplayedDownloads = 0;
+  let downloadAnimRaf = 0;
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  function animateDownloadCount(target) {
+    const els = document.querySelectorAll('[data-stat-downloads]');
+    if (!els.length) return;
+    if (downloadAnimRaf) cancelAnimationFrame(downloadAnimRaf);
+    const startVal = lastDisplayedDownloads;
+    if (prefersReducedMotion || target <= startVal || startVal < 0) {
+      lastDisplayedDownloads = target;
+      const text = target.toLocaleString('en-US');
+      els.forEach((el) => { el.textContent = text; });
+      return;
+    }
+    const delta = target - startVal;
+    const duration = Math.min(1100, Math.max(600, 480 + delta * 12));
+    const startTs = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - startTs) / duration);
+      // easeOutCubic：起步干脆、收尾轻缓
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = Math.round(startVal + delta * eased);
+      const text = current.toLocaleString('en-US');
+      els.forEach((el) => { el.textContent = text; });
+      if (t < 1) {
+        downloadAnimRaf = requestAnimationFrame(tick);
+      } else {
+        lastDisplayedDownloads = target;
+        downloadAnimRaf = 0;
+      }
+    };
+    downloadAnimRaf = requestAnimationFrame(tick);
+  }
   function applyReleaseStats({ downloads, version, publishedAt, updatedAt, downloadUrl }) {
     if (typeof downloads === 'number') {
       const total = downloads + HISTORICAL_WORKER_DOWNLOADS;
-      const formatted = total.toLocaleString('en-US');
-      document.querySelectorAll('[data-stat-downloads]').forEach((el) => {
-        el.textContent = formatted;
-      });
+      animateDownloadCount(total);
     }
     const asOf = formatAsOf(updatedAt);
     const metaText = asOf ? `累计下载 · 截至 ${asOf}` : '累计下载';
