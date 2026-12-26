@@ -333,13 +333,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 .ic-finder   { background: #e9f3ff; }
 .ic-safari   { background: linear-gradient(155deg, #f8fbff, #dde8f8); }
 .ic-wechat   { background: linear-gradient(155deg, #43d375, #1ea74e); }
-.ic-qq       { background: linear-gradient(155deg, #f4f7ff, #dde5f7); }
+.ic-qq       { background: linear-gradient(155deg, #d7efff, #a7d4f8); }
 .ic-music    { background: linear-gradient(155deg, #f25564, #c92639); }
 .ic-bili     { background: linear-gradient(155deg, #ff79a8, #e64d84); }
 .ic-vscode   { background: linear-gradient(155deg, #4c8bf5, #3a4ec6); }
 .ic-notes    { background: #fbf9ff; }
 .ic-term     { background: linear-gradient(155deg, #2d2654, #171230); border: 1px solid rgba(206, 196, 255, .24); }
-.ic-settings { background: linear-gradient(155deg, #9892b8, #635c85); }
+.ic-trash    { background: transparent; box-shadow: none; overflow: visible; }
+.ic-trash:after { display: none; }
 
 .float-tag {
   position: absolute;
