@@ -64,14 +64,15 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
 .brand-mark {
   width: 34px;
   height: 34px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #4a3b8c, #271e50);
+  border-radius: 10px;
+  background: #fdfcff;
+  border: 1px solid rgba(54, 42, 98, .12);
   display: grid;
   place-items: center;
-  color: #f0ebff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 6px 14px rgba(46, 37, 89, .2);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(46, 37, 89, .14);
 }
-.brand-mark svg { width: 21px; height: 21px; }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .brand small { display: block; font-size: 9px; letter-spacing: .15em; color: #8b83a5; font-weight: 650; margin-top: 1px; }
 .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; color: #67607f; }
 .nav-links a:hover { color: var(--purple-deep); }
