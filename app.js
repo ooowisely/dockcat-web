@@ -963,9 +963,11 @@
   }
   requestAnimationFrame(frame);
 
-  // MARK: - 9. 真实下载量与版本统计（GitHub Releases 官方计数 + stats.json 兜底）
+  // MARK: - 9. 下载热度与版本统计（独立于真实下载统计，不修改原始下载记录与接口）
   // 2026-12-26 短暂切换至 Cloudflare Worker 期间 KV 真实记录的 1 次下载（GitHub Releases 未包含）
   const HISTORICAL_WORKER_DOWNLOADS = 1;
+  // 运营设定的「下载热度」起始分（独立存储，不计入实际下载次数）
+  const DOWNLOAD_HEAT_BASE = 100;
   function pad2(n) { return String(n).padStart(2, '0'); }
   function formatAsOf(isoStr) {
     const d = isoStr ? new Date(isoStr) : new Date();
@@ -977,22 +979,22 @@
     if (!d || Number.isNaN(d.getTime())) return '2026年12月26日';
     return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
   }
-  let lastDisplayedDownloads = 0;
-  let downloadAnimRaf = 0;
+  let lastDisplayedHeat = 0;
+  let heatAnimRaf = 0;
   const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  function animateDownloadCount(target) {
-    const els = document.querySelectorAll('[data-stat-downloads]');
+  function animateHeatScore(target) {
+    const els = document.querySelectorAll('[data-stat-heat]');
     if (!els.length) return;
-    if (downloadAnimRaf) cancelAnimationFrame(downloadAnimRaf);
-    const startVal = lastDisplayedDownloads;
+    if (heatAnimRaf) cancelAnimationFrame(heatAnimRaf);
+    const startVal = lastDisplayedHeat;
     if (prefersReducedMotion || target <= startVal || startVal < 0) {
-      lastDisplayedDownloads = target;
+      lastDisplayedHeat = target;
       const text = target.toLocaleString('en-US');
       els.forEach((el) => { el.textContent = text; });
       return;
     }
     const delta = target - startVal;
-    const duration = Math.min(1100, Math.max(600, 480 + delta * 12));
+    const duration = Math.min(1100, Math.max(600, 480 + delta * 6));
     const startTs = performance.now();
     const tick = (now) => {
       const t = Math.min(1, (now - startTs) / duration);
@@ -1002,23 +1004,34 @@
       const text = current.toLocaleString('en-US');
       els.forEach((el) => { el.textContent = text; });
       if (t < 1) {
-        downloadAnimRaf = requestAnimationFrame(tick);
+        heatAnimRaf = requestAnimationFrame(tick);
       } else {
-        lastDisplayedDownloads = target;
-        downloadAnimRaf = 0;
+        lastDisplayedHeat = target;
+        heatAnimRaf = 0;
       }
     };
-    downloadAnimRaf = requestAnimationFrame(tick);
+    heatAnimRaf = requestAnimationFrame(tick);
   }
   function applyReleaseStats({ downloads, version, publishedAt, updatedAt, downloadUrl }) {
     if (typeof downloads === 'number') {
-      const total = downloads + HISTORICAL_WORKER_DOWNLOADS;
-      animateDownloadCount(total);
+      const realDownloads = downloads + HISTORICAL_WORKER_DOWNLOADS;
+      // 保留真实下载次数独立节点渲染（不叠加热度起始分）
+      const realText = realDownloads.toLocaleString('en-US');
+      document.querySelectorAll('[data-stat-downloads]').forEach((el) => {
+        el.textContent = realText;
+      });
+      // 独立「下载热度」指标：初始起始分 100 + 真实下载次数
+      const heatScore = DOWNLOAD_HEAT_BASE + realDownloads;
+      animateHeatScore(heatScore);
     }
     const asOf = formatAsOf(updatedAt);
-    const metaText = asOf ? `累计下载 · 截至 ${asOf}` : '累计下载';
+    const heatMetaText = asOf ? `下载热度 · 截至 ${asOf}` : '下载热度';
+    document.querySelectorAll('[data-stat-heat-meta]').forEach((el) => {
+      el.textContent = heatMetaText;
+    });
+    const downloadsMetaText = asOf ? `累计下载 · 截至 ${asOf}` : '累计下载';
     document.querySelectorAll('[data-stat-downloads-meta]').forEach((el) => {
-      el.textContent = metaText;
+      el.textContent = downloadsMetaText;
     });
     if (version) {
       document.querySelectorAll('[data-stat-version]').forEach((el) => {
