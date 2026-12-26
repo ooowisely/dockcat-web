@@ -77,33 +77,42 @@
   const CELL_H = 144;
   const GROUND_FROM_TOP = 112; // 144 - 32
   const ANIMS = {
-    walk:     { row: 0, frames: 20, fps: 25 },
-    sit:      { row: 1, frames: 12, fps: 10 },
-    sleep2:   { row: 2, frames: 16, fps: 4.5 },
-    tap:      { row: 3, frames: 20, fps: 14 },
-    jump:     { row: 4, frames: 8,  fps: 14 },
-    standoff: { row: 5, frames: 6,  fps: 8 },
-    dangle:   { row: 6, frames: 12, fps: 10 },
-    stretch:  { row: 7, frames: 12, fps: 8 },
-    bandage:  { row: 8, frames: 12, fps: 16 },
-    sleep1:   { row: 9, frames: 12, fps: 4.5 }
+    walk:     { row: 0, frames: 24, fps: 30 },
+    sit:      { row: 1, frames: 16, fps: 12 },
+    sleep2:   { row: 2, frames: 20, fps: 5.5 },
+    tap:      { row: 3, frames: 24, fps: 18 },
+    jump:     { row: 4, frames: 12, fps: 20 },
+    standoff: { row: 5, frames: 8,  fps: 10 },
+    dangle:   { row: 6, frames: 16, fps: 12 },
+    stretch:  { row: 7, frames: 16, fps: 10 },
+    bandage:  { row: 8, frames: 16, fps: 20 },
+    sleep1:   { row: 9, frames: 16, fps: 5.5 }
   };
 
   const sprites = {};
+  const spriteBitmaps = {};
   const spriteReady = {};
+  function promoteBitmap(breed, img) {
+    spriteReady[breed] = true;
+    if (typeof createImageBitmap === 'function' && !spriteBitmaps[breed]) {
+      createImageBitmap(img).then((bmp) => {
+        spriteBitmaps[breed] = bmp;
+      }).catch(() => {});
+    }
+  }
   function loadSprite(breed) {
-    if (sprites[breed]) return sprites[breed];
+    if (sprites[breed]) return spriteBitmaps[breed] || sprites[breed];
     const img = new Image();
     img.decoding = 'async';
-    img.src = `assets/sprites/${breed}.png?v=3`;
-    // 预解码纹理，避免切换毛色或动作瞬间掉帧卡顿
-    img.decode?.().then(() => { spriteReady[breed] = true; }).catch(() => { spriteReady[breed] = true; });
-    img.onload = () => { spriteReady[breed] = true; };
+    img.src = `assets/sprites/${breed}.png?v=4`;
+    // 预解码并上传 GPU ImageBitmap，切换毛色/动作与开大会同框零掉帧
+    img.decode?.().then(() => promoteBitmap(breed, img)).catch(() => { spriteReady[breed] = true; });
+    img.onload = () => promoteBitmap(breed, img);
     sprites[breed] = img;
     return img;
   }
   loadSprite('calico');
-  setTimeout(() => { BREED_KEYS.forEach(loadSprite); }, 250);
+  setTimeout(() => { BREED_KEYS.forEach(loadSprite); }, 180);
 
   // MARK: - 3. Canvas 舞台状态与实体（纯视觉静音体验）
   const canvas = document.getElementById('dockCanvas');
@@ -460,8 +469,9 @@
   // MARK: - 5. 绘制原生精灵、烟雾大乱斗、毛线球、Dock 与粒子
   function drawCat(cat) {
     if (cat.state === 'hidden') return;
-    const img = loadSprite(cat.breed);
-    if (!img || (!spriteReady[cat.breed] && (!img.complete || img.naturalWidth === 0))) return;
+    const src = loadSprite(cat.breed);
+    const isBmp = typeof ImageBitmap !== 'undefined' && src instanceof ImageBitmap;
+    if (!src || (!isBmp && !spriteReady[cat.breed] && (!src.complete || src.naturalWidth === 0))) return;
 
     const animKey = cat.state === 'nap' ? (cat.sleepVariant === 0 ? 'sleep1' : 'sleep2') : cat.state;
     const anim = ANIMS[animKey] || ANIMS.sit;
@@ -484,9 +494,9 @@
     const anchorY = GROUND_FROM_TOP * drawScale;
 
     ctx.save();
-    ctx.translate(cat.x, cat.y - cat.jumpY);
+    ctx.translate(Math.round(cat.x * 2) * 0.5, Math.round((cat.y - cat.jumpY) * 2) * 0.5);
     if (!cat.facingRight) ctx.scale(-1, 1);
-    ctx.drawImage(img, sx, sy, CELL_W, CELL_H, -drawW * 0.5, -anchorY, drawW, drawH);
+    ctx.drawImage(src, sx, sy, CELL_W, CELL_H, -drawW * 0.5, -anchorY, drawW, drawH);
     ctx.restore();
   }
 
