@@ -6,5 +6,5 @@
   "notes": "1. 重构全 7 品种猫咪走路步态，还原自然四足剪刀交替、屈腕抬爪与后爪屈踝运动规律；\n2. 拎起小猫时鼠标指针精准对齐后颈提拎处，不再遮挡小猫；\n3. 全面优化三花猫走路、站立、伸懒腰、正坐与转身直翘大尾；\n4. 暹罗猫全姿势脸部色块升级为径向渐变自然晕染，移除切换品种音效。",
   "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.8/DockCat-1.0.8-universal.zip",
   "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.8/DockCat-1.0.8-universal.dmg",
-  "sha256": "c083b9d517cf64a89a1cb26bf669466458ab67fe41eae45892f31e07eb02d3b8"
+  "sha256": "1efdf2ac7f403bf8cefbd40735352a57cb12c97d17c29c71955876b8a4d9dd5a"
 }
