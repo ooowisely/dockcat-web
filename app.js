@@ -72,10 +72,11 @@
   };
   const BREED_KEYS = Object.keys(BREEDS);
 
-  // 原生 CatVectorRenderer 精灵表尺寸与锚点
-  const CELL_W = 156;
-  const CELL_H = 144;
-  const GROUND_FROM_TOP = 112; // 144 - 32
+  // 原生 CatVectorRenderer 精灵表尺寸与锚点（0.75x 移动端安全尺寸：2808×1080 ≈ 3.03MP）
+  const SPRITE_EXPORT_SCALE = 0.75;
+  const CELL_W = 117;
+  const CELL_H = 108;
+  const GROUND_FROM_TOP = 84; // 108 - 24
   const ANIMS = {
     walk:     { row: 0, frames: 24, fps: 30 },
     sit:      { row: 1, frames: 16, fps: 12 },
@@ -89,30 +90,41 @@
     sleep1:   { row: 9, frames: 16, fps: 5.5 }
   };
 
+  // 直接使用原生 HTMLImageElement + img.decode()，避免移动端 Safari/WebView 对
+  // createImageBitmap() 大图纹理淘汰导致的静默空白（部分猫咪显示不出来）
+  const SPRITE_VERSION = '5';
   const sprites = {};
-  const spriteBitmaps = {};
   const spriteReady = {};
-  function promoteBitmap(breed, img) {
-    spriteReady[breed] = true;
-    if (typeof createImageBitmap === 'function' && !spriteBitmaps[breed]) {
-      createImageBitmap(img).then((bmp) => {
-        spriteBitmaps[breed] = bmp;
-      }).catch(() => {});
-    }
-  }
+  const spriteRetries = {};
   function loadSprite(breed) {
-    if (sprites[breed]) return spriteBitmaps[breed] || sprites[breed];
+    const cached = sprites[breed];
+    if (cached) return cached;
     const img = new Image();
     img.decoding = 'async';
-    img.src = `assets/sprites/${breed}.png?v=4`;
-    // 预解码并上传 GPU ImageBitmap，切换毛色/动作与开大会同框零掉帧
-    img.decode?.().then(() => promoteBitmap(breed, img)).catch(() => { spriteReady[breed] = true; });
-    img.onload = () => promoteBitmap(breed, img);
+    img.onload = () => {
+      spriteReady[breed] = true;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    };
+    img.onerror = () => {
+      spriteReady[breed] = false;
+      const attempt = (spriteRetries[breed] || 0) + 1;
+      spriteRetries[breed] = attempt;
+      if (attempt <= 2) {
+        delete sprites[breed];
+        setTimeout(() => { loadSprite(breed); }, attempt * 900);
+      }
+    };
+    img.src = `assets/sprites/${breed}.png?v=${SPRITE_VERSION}`;
     sprites[breed] = img;
     return img;
   }
   loadSprite('calico');
-  setTimeout(() => { BREED_KEYS.forEach(loadSprite); }, 180);
+  // 错峰顺序预加载其余品种，降低移动端弱网并发压力
+  BREED_KEYS.filter((k) => k !== 'calico').forEach((k, idx) => {
+    setTimeout(() => loadSprite(k), 220 + idx * 140);
+  });
 
   // MARK: - 3. Canvas 舞台状态与实体（纯视觉静音体验）
   const canvas = document.getElementById('dockCanvas');
@@ -129,9 +141,10 @@
   let H = 288;
   const DOCK = { x: 30, y: 226, w: 540, h: 50, r: 15 };
   const DOCK_PIXEL_RATIO = 0.85;
-  // 固定使用小猫体型 0.8x（与 macOS 原生版「小巧 (0.8x)」一致）
+  // 固定使用小猫体型 0.8x（与 macOS 原生版「小巧 (0.8x)」一致），并补偿精灵表导出倍率
   const sizeScalePreset = 0.8;
   const getCatDrawScale = () => sizeScalePreset * DOCK_PIXEL_RATIO;
+  const getSpriteDrawScale = () => getCatDrawScale() / SPRITE_EXPORT_SCALE;
   let WALK_Y = DOCK.y;
   let TRACK_MIN = DOCK.x + 42;
   let TRACK_MAX = DOCK.x + DOCK.w - 42;
@@ -470,8 +483,7 @@
   function drawCat(cat) {
     if (cat.state === 'hidden') return;
     const src = loadSprite(cat.breed);
-    const isBmp = typeof ImageBitmap !== 'undefined' && src instanceof ImageBitmap;
-    if (!src || (!isBmp && !spriteReady[cat.breed] && (!src.complete || src.naturalWidth === 0))) return;
+    if (!src || !src.complete || src.naturalWidth === 0) return;
 
     const animKey = cat.state === 'nap' ? (cat.sleepVariant === 0 ? 'sleep1' : 'sleep2') : cat.state;
     const anim = ANIMS[animKey] || ANIMS.sit;
@@ -486,7 +498,7 @@
       frameIndex = Math.floor(cat.animTime * anim.fps) % anim.frames;
     }
 
-    const drawScale = getCatDrawScale();
+    const drawScale = getSpriteDrawScale();
     const sx = frameIndex * CELL_W;
     const sy = anim.row * CELL_H;
     const drawW = CELL_W * drawScale;
