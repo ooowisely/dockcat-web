@@ -308,33 +308,38 @@ button:focus-visible, a:focus-visible { outline: 3px solid #7f68d6; outline-offs
   z-index: 2;
 }
 .hero-dock-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   position: relative;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .28), 0 3px 8px rgba(0, 0, 0, .28);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .32), 0 4px 10px rgba(8, 5, 24, .32);
+}
+.hero-dock-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 .hero-dock-icon:after {
   content: "";
   position: absolute;
-  left: 50%;
-  bottom: -6px;
-  transform: translateX(-50%);
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .36);
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .18) 0%, transparent 48%);
+  pointer-events: none;
 }
-.ic-1  { background: linear-gradient(155deg, #2784e8, #195aa8); }
-.ic-2  { background: linear-gradient(155deg, #2c92d8, #1c669e); }
-.ic-3  { background: linear-gradient(155deg, #32a852, #1e7437); }
-.ic-4  { background: linear-gradient(155deg, #c95858, #913838); }
-.ic-5  { background: linear-gradient(155deg, #d79c3a, #9f6d20); }
-.ic-6  { background: linear-gradient(155deg, #7c4fd4, #4e2d95); }
-.ic-7  { background: linear-gradient(155deg, #27272e, #121216); }
-.ic-8  { background: linear-gradient(155deg, #2864b8, #1a3f78); }
-.ic-9  { background: linear-gradient(155deg, #b8bcc4, #7c8089); }
-.ic-10 { background: linear-gradient(155deg, #7d818b, #51555e); }
+.ic-finder   { background: #e9f3ff; }
+.ic-safari   { background: linear-gradient(155deg, #f8fbff, #dde8f8); }
+.ic-wechat   { background: linear-gradient(155deg, #43d375, #1ea74e); }
+.ic-qq       { background: linear-gradient(155deg, #f4f7ff, #dde5f7); }
+.ic-music    { background: linear-gradient(155deg, #f25564, #c92639); }
+.ic-bili     { background: linear-gradient(155deg, #ff79a8, #e64d84); }
+.ic-vscode   { background: linear-gradient(155deg, #4c8bf5, #3a4ec6); }
+.ic-notes    { background: #fbf9ff; }
+.ic-term     { background: linear-gradient(155deg, #2d2654, #171230); border: 1px solid rgba(206, 196, 255, .24); }
+.ic-settings { background: linear-gradient(155deg, #9892b8, #635c85); }
 
 .float-tag {
   position: absolute;

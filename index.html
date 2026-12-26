@@ -74,16 +74,102 @@
             <div class="hint" id="stageHint">悬停摸头 · 点击蹦跳 · 按住拎起晃尾巴</div>
             <canvas id="dockCanvas" class="hero-live-canvas" aria-label="DockCat 实时互动演示"></canvas>
             <div class="hero-dock" aria-hidden="true">
-              <span class="hero-dock-icon ic-1"></span>
-              <span class="hero-dock-icon ic-2"></span>
-              <span class="hero-dock-icon ic-3"></span>
-              <span class="hero-dock-icon ic-4"></span>
-              <span class="hero-dock-icon ic-5"></span>
-              <span class="hero-dock-icon ic-6"></span>
-              <span class="hero-dock-icon ic-7"></span>
-              <span class="hero-dock-icon ic-8"></span>
-              <span class="hero-dock-icon ic-9"></span>
-              <span class="hero-dock-icon ic-10"></span>
+              <!-- 1. Finder 访达 -->
+              <span class="hero-dock-icon ic-finder" title="访达">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M18 0h18v36H18z" fill="#e9f3ff" opacity=".92"/>
+                  <path d="M19.5 0c-3.2 8.2-3.4 15.8-1 22.2h3.4c-.6 4.8-1.5 9.2-2.6 13.8H0V0h19.5z" fill="url(#gFinder)"/>
+                  <rect x="11.2" y="11" width="2.4" height="5.2" rx="1.2" fill="#1e2d4d"/>
+                  <rect x="22.4" y="11" width="2.4" height="5.2" rx="1.2" fill="#1e2d4d"/>
+                  <path d="M11.5 22.8c3.8 3.2 9.2 3.2 13 0" stroke="#1e2d4d" stroke-width="2.1" stroke-linecap="round"/>
+                  <defs><linearGradient id="gFinder" x1="0" y1="0" x2="18" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#55b4ff"/><stop offset="1" stop-color="#2c7be5"/></linearGradient></defs>
+                </svg>
+              </span>
+              <!-- 2. Safari -->
+              <span class="hero-dock-icon ic-safari" title="Safari">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="13.2" fill="url(#gSaf)" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/>
+                  <path d="M18 7.5v2M18 26.5v2M7.5 18h2M26.5 18h2" stroke="rgba(255,255,255,.7)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M24.2 11.8 19.7 19.7 16.3 16.3z" fill="#ff5d5d"/>
+                  <path d="M11.8 24.2 16.3 16.3 19.7 19.7z" fill="#ffffff"/>
+                  <circle cx="18" cy="18" r="1.4" fill="#e6ecf5"/>
+                  <defs><linearGradient id="gSaf" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#4dc4ff"/><stop offset="1" stop-color="#2268e6"/></linearGradient></defs>
+                </svg>
+              </span>
+              <!-- 3. 微信 WeChat -->
+              <span class="hero-dock-icon ic-wechat" title="微信">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M14.5 9.2c-4.9 0-8.8 3.3-8.8 7.3 0 2.3 1.3 4.3 3.3 5.6l-.8 2.6 2.9-1.4c1.1.3 2.2.5 3.4.5.4 0 .8 0 1.2-.1-.3-.8-.5-1.6-.5-2.5 0-4 3.7-7.1 8.2-7.1.3 0 .6 0 .9.1-.8-3-4.9-5-9.8-5z" fill="#fff"/>
+                  <circle cx="11.6" cy="15.2" r="1.15" fill="#23b457"/>
+                  <circle cx="17.2" cy="15.2" r="1.15" fill="#23b457"/>
+                  <path d="M23.2 15.8c-4 0-7.2 2.7-7.2 6s3.2 6 7.2 6c.9 0 1.8-.2 2.6-.4l2.4 1.2-.6-2.1c1.7-1.1 2.8-2.8 2.8-4.7 0-3.3-3.2-6-7.2-6z" fill="#e9fff0"/>
+                  <circle cx="20.9" cy="20.9" r="1" fill="#1fa44f"/>
+                  <circle cx="25.5" cy="20.9" r="1" fill="#1fa44f"/>
+                </svg>
+              </span>
+              <!-- 4. QQ -->
+              <span class="hero-dock-icon ic-qq" title="QQ">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <ellipse cx="18" cy="18.6" rx="9.2" ry="10.4" fill="#1b1c26"/>
+                  <ellipse cx="18" cy="21.4" rx="5.8" ry="6.2" fill="#ffffff"/>
+                  <ellipse cx="14.9" cy="13.5" rx="1.4" ry="2.1" fill="#fff"/>
+                  <ellipse cx="21.1" cy="13.5" rx="1.4" ry="2.1" fill="#fff"/>
+                  <circle cx="15.2" cy="13.9" r=".8" fill="#1b1c26"/>
+                  <circle cx="20.8" cy="13.9" r=".8" fill="#1b1c26"/>
+                  <ellipse cx="18" cy="16.4" rx="3.4" ry="1.6" fill="#ffad33"/>
+                  <path d="M11 18.6c4.2 1.8 9.8 1.8 14 0v2.5c-4.2 1.8-9.8 1.8-14 0z" fill="#ef475d"/>
+                  <path d="M13.2 20.5v4.2l2.3-1.1v-2.6z" fill="#ef475d"/>
+                  <ellipse cx="13.8" cy="28.6" rx="3.1" ry="1.5" fill="#ffad33"/>
+                  <ellipse cx="22.2" cy="28.6" rx="3.1" ry="1.5" fill="#ffad33"/>
+                </svg>
+              </span>
+              <!-- 5. 网易云音乐 -->
+              <span class="hero-dock-icon ic-music" title="网易云音乐">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="10.8" stroke="rgba(255,255,255,.35)" stroke-width="1.6"/>
+                  <path d="M21 10.6c-2.6.4-4 2.4-3.4 4.8l1.7 6.8c.5 2-1 3.7-2.9 3.6-1.8-.1-3.1-1.6-2.9-3.4.2-1.7 1.7-2.9 3.4-2.7" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M18.6 14.2c3.8-.5 7.4 2.1 7.6 5.9.2 3.8-2.8 7-6.7 7.1-4.3.1-7.8-3.3-7.7-7.6.1-3.1 2-5.7 4.7-6.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <!-- 6. Bilibili -->
+              <span class="hero-dock-icon ic-bili" title="哔哩哔哩">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M13 8.8 16 12M23 8.8 20 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="7.5" y="11.8" width="21" height="15.2" rx="4.2" stroke="#fff" stroke-width="2.1"/>
+                  <path d="M13.2 18.2l2.4-1.2M22.8 18.2l-2.4-1.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M15.4 22.2c.8.9 1.8.9 2.6 0 .8.9 1.8.9 2.6 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <!-- 7. VS Code -->
+              <span class="hero-dock-icon ic-vscode" title="VS Code">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M25.6 8.5 13 20.6l-3.6-2.8-1.8 1 3.2 3.1-3.2 3.1 1.8 1 3.6-2.8 12.6 12.1 4.2-2V10.5l-4.2-2z" fill="rgba(255,255,255,.15)"/>
+                  <path d="M24.8 9.2 10.6 22.8l-2.4-1.8 16.6-15.6 4.4 2.1v21l-4.4 2.1-16.6-15.6 2.4-1.8 14.2 13.6z" fill="#fff"/>
+                  <path d="M24.8 9.2v17.6l4.4-2.1V11.3l-4.4-2.1z" fill="#cbe9ff"/>
+                </svg>
+              </span>
+              <!-- 8. 备忘录 Notes -->
+              <span class="hero-dock-icon ic-notes" title="备忘录">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <rect x="0" y="0" width="36" height="10.5" fill="url(#gNotes)"/>
+                  <path d="M6 16.5h24M6 22h24M6 27.5h17" stroke="#d9d2e9" stroke-width="1.6" stroke-linecap="round"/>
+                  <defs><linearGradient id="gNotes" x1="0" y1="0" x2="0" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd55a"/><stop offset="1" stop-color="#f2b22e"/></linearGradient></defs>
+                </svg>
+              </span>
+              <!-- 9. 终端 Terminal -->
+              <span class="hero-dock-icon ic-term" title="终端">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M9.5 12.5 15.8 17.5 9.5 22.5" stroke="#c8baff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M18.5 23h8" stroke="#f5f2ff" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <!-- 10. 系统设置 Settings -->
+              <span class="hero-dock-icon ic-settings" title="系统设置">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="9.5" stroke="#fff" stroke-width="3.2" stroke-dasharray="3.2 2.4"/>
+                  <circle cx="18" cy="18" r="4.6" fill="#2d2654" stroke="#fff" stroke-width="1.8"/>
+                </svg>
+              </span>
             </div>
           </div>
 
