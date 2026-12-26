@@ -1,10 +1,10 @@
 {
-  "version": "1.0.7",
-  "build": 7,
-  "tag": "v1.0.7",
-  "publishedAt": "2026-12-25T08:19:00Z",
-  "notes": "1. 每次直接点击猫咪静音，互动不打扰；\n2. 菜单新增「给咪打赏」专属弹窗（纯矢量碟子上的大肥鱼图标与三花猫赞赏码）；\n3. 菜单版本栏增加「内测版本」标识，支持全自动静默更新。",
-  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.7/DockCat-1.0.7-universal.zip",
-  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.7/DockCat-1.0.7-universal.dmg",
-  "sha256": "5ac66236af62308dbaf566956f77bf318b299e640c1e0b2459736b326977de97"
+  "version": "1.0.8",
+  "build": 8,
+  "tag": "v1.0.8",
+  "publishedAt": "2026-12-26T04:36:00Z",
+  "notes": "1. 重构全 7 品种猫咪走路步态，还原自然四足剪刀交替、屈腕抬爪与后爪屈踝运动规律；\n2. 拎起小猫时鼠标指针精准对齐后颈提拎处，不再遮挡小猫；\n3. 全面优化三花猫走路、站立、伸懒腰、正坐与转身直翘大尾；\n4. 暹罗猫全姿势脸部色块升级为径向渐变自然晕染，移除切换品种音效。",
+  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.8/DockCat-1.0.8-universal.zip",
+  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.8/DockCat-1.0.8-universal.dmg",
+  "sha256": "c083b9d517cf64a89a1cb26bf669466458ab67fe41eae45892f31e07eb02d3b8"
 }
