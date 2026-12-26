@@ -973,7 +973,7 @@
     if (!d || Number.isNaN(d.getTime())) return '2026年12月25日';
     return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
   }
-  function applyReleaseStats({ downloads, version, publishedAt, updatedAt, downloadUrl }) {
+  function applyReleaseStats({ downloads, version, publishedAt, updatedAt }) {
     if (typeof downloads === 'number') {
       const formatted = downloads.toLocaleString('en-US');
       document.querySelectorAll('[data-stat-downloads]').forEach((el) => {
@@ -996,11 +996,6 @@
         el.textContent = dateText;
       });
     }
-    if (downloadUrl) {
-      document.querySelectorAll('[data-release-download]').forEach((a) => {
-        a.setAttribute('href', downloadUrl);
-      });
-    }
   }
   async function fetchWorkerStats(fresh = false) {
     const url = fresh ? `${WORKER_STATS_URL}?fresh=1&t=${Date.now()}` : WORKER_STATS_URL;
@@ -1018,23 +1013,21 @@
   }
 
   async function loadReleaseStats() {
-    try {
-      const data = await fetchWorkerStats(false);
-      applyReleaseStats(data);
-    } catch {
-      try {
-        const fallback = await fetchFallbackStats();
-        applyReleaseStats(fallback);
-      } catch {}
+    const [fileRes, workerRes] = await Promise.allSettled([
+      fetchFallbackStats(),
+      fetchWorkerStats(false)
+    ]);
+    const fileData = fileRes.status === 'fulfilled' ? fileRes.value : null;
+    const workerData = workerRes.status === 'fulfilled' ? workerRes.value : null;
+    if (workerData && fileData) {
+      const merged = workerData.downloads >= (fileData.downloads || 0) ? workerData : { ...workerData, downloads: fileData.downloads };
+      applyReleaseStats(merged);
+    } else if (fileData) {
+      applyReleaseStats(fileData);
+    } else if (workerData) {
+      applyReleaseStats(workerData);
     }
   }
 
   loadReleaseStats();
-  // 用户点击下载后，延迟数秒静默向 Worker 拉取最新真实合计数
-  document.querySelectorAll('[data-release-download]').forEach((a) => {
-    a.addEventListener('click', () => {
-      setTimeout(() => { fetchWorkerStats(true).then(applyReleaseStats).catch(() => {}); }, 2200);
-      setTimeout(() => { fetchWorkerStats(true).then(applyReleaseStats).catch(() => {}); }, 6000);
-    });
-  });
 })();
