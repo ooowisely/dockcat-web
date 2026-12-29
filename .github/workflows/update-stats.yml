@@ -41,24 +41,41 @@ jobs:
               releases = json.loads(resp.read().decode("utf-8"))
 
           total = 0
+          dmg_count = 0
+          zip_count = 0
+          exe_count = 0
+          latest_dmg = None
           for r in releases:
               for a in r.get("assets", []):
-                  if str(a.get("name", "")).lower().endswith((".dmg", ".zip")):
-                      total += int(a.get("download_count", 0))
+                  name = str(a.get("name", "")).lower()
+                  cnt = int(a.get("download_count", 0))
+                  if name.endswith(".dmg"):
+                      dmg_count += cnt
+                      total += cnt
+                      if latest_dmg is None:
+                          latest_dmg = a
+                  elif name.endswith(".zip"):
+                      zip_count += cnt
+                      total += cnt
+                  elif name.endswith(".exe"):
+                      exe_count += cnt
+                      total += cnt
 
           latest = releases[0] if releases else {}
-          dmg = next(
-              (a for a in latest.get("assets", []) if str(a.get("name", "")).lower().endswith(".dmg")),
-              {},
-          )
+          dmg = latest_dmg or {}
           payload = {
               "downloads": total,
-              "version": latest.get("tag_name", "v1.0.4"),
-              "publishedAt": latest.get("published_at", "2026-12-25T04:18:28Z"),
+              "breakdown": {
+                  "dmg": dmg_count,
+                  "zip": zip_count,
+                  "exe": exe_count,
+              },
+              "version": latest.get("tag_name", "v1.0.16"),
+              "publishedAt": latest.get("published_at", "2026-12-29T00:00:00Z"),
               "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
               "downloadUrl": dmg.get(
                   "browser_download_url",
-                  f"https://github.com/{repo}/releases/download/v1.0.4/DockCat-1.0.0-universal.dmg",
+                  f"https://github.com/{repo}/releases/download/v1.0.16/DockCat-1.0.16-universal.dmg",
               ),
               "source": "github-releases",
           }
