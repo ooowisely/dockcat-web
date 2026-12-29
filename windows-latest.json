@@ -1,11 +1,11 @@
 {
-  "notes": "DockCat Windows v1.0.13",
+  "pub_date": "2026-12-29T05:12:05Z",
+  "notes": "DockCat Windows v1.0.14",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRbVpFQjdldWRrbVpHV1hMOVVqSUhsc1FkcVpTNjVGUmF5N20zVWs0a252MWRjQXVYakN0dEthR2hmQ0pLOWprK2s4YkNNYUNNY2hxazh3VHF5MWcrWjh6SS9Lb290eEFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTE1MDUyCWZpbGU6RG9ja0NhdF8xLjAuMTNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xMwpiZEFrRUdFT0pWYmVCTXhORG1KaVBaYnpRZFlZaitsSVJyejk5cG04aDh0RW1scnp2VmI3c200UWg5ZEphTEJCaXllTTFhRkJpRWFBYTF3N21ndXFCUT09Cg==",
-      "url": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.13/DockCat-Windows-Setup.exe"
+      "url": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.14/DockCat-Windows-Setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRbVpFQjdldWRrbWMxaEFDUGpybjJxZnRBS1dOSGlCWG96U29aMnJGbVFZT2MyY1ZWSU95SE5GU0NlNm1tbFhEMDdzeVZqYVpBOU1uM1dXcFVJNmU4YVBCdzFVRHpBU2c4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTIxMTI0CWZpbGU6RG9ja0NhdF8xLjAuMTRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xNApzNFI4Z2FDMExpV2swUzd2OFEvM2dmUHJtTkM1MTdKS29FRkpCVUNUWE5XRjcrUjlGMVBNSmVMbktLeVhPM0NlQm1CUUVMby90M08xKytISHc3VUFEQT09Cg=="
     }
   },
-  "pub_date": "2026-12-29T03:30:53Z",
-  "version": "1.0.13"
+  "version": "1.0.14"
 }
