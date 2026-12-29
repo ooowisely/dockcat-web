@@ -1,10 +1,10 @@
 {
-  "version": "1.0.17",
-  "build": 17,
-  "tag": "v1.0.17",
-  "publishedAt": "2026-12-29T09:26:00Z",
-  "notes": "修复录屏（系统 Cmd+Shift+5 及第三方录屏/截屏软件）时小猫被全屏检测误隐藏的问题，同时保留浏览器/播放器全屏时自动隐藏。\n\nFixed an issue where the cat disappeared during screen recording (macOS Cmd+Shift+5 and third-party screen recorders) due to overlay window detection, while preserving auto-hide for real fullscreen apps.",
-  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.17/DockCat-1.0.17-universal.zip",
-  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.17/DockCat-1.0.17-universal.dmg",
-  "sha256": "98bfd190d4e04a31d6df8e2cb50eb2c5dd54aadd58d35f0408ef50e91ad24a53"
+  "version": "1.0.18",
+  "build": 18,
+  "tag": "v1.0.18",
+  "publishedAt": "2026-12-29T12:35:00Z",
+  "notes": "完善录屏兼容：修复使用 QuickRecorder 等各类第三方录屏/截屏软件时选区窗口误触发隐藏的问题，并收紧非原生全屏判定，同时保持真实全屏应用自动隐藏。\n\nImproved screen recording compatibility: fixed QuickRecorder and other third-party screen recorders triggering auto-hide with selection overlays, while preserving auto-hide for real fullscreen apps.",
+  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.18/DockCat-1.0.18-universal.zip",
+  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.18/DockCat-1.0.18-universal.dmg",
+  "sha256": "f3c702ba38ea8026e4542dc3ec76648a489ed18ececcdf0025e5c44cb9393835"
 }
