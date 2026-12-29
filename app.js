@@ -20,7 +20,11 @@
       heroTitle: '桌面再忙，<br>也要有<span>猫。</span>',
       heroLead: '一只住在 Mac Dock 栏上的小猫。陪你散步、蜷缩打盹冒鼻涕泡、无聊趴顶拍打 Dock 图标、追逐蝴蝶，还能召集 7 只不同毛色与声线的朋友来一场猫猫大会。它很有存在感，却从不打扰你。',
       heroDownload: '下载 DockCat',
+      heroDownloadWin: '下载 Windows 版',
+      heroDownloadMac: '下载 macOS 版',
       downloadSub: '公开内测期，免费体验',
+      downloadSubWin: 'Windows 10 / 11 · 公开内测免费体验',
+      downloadSubMac: 'macOS 13.0+ · 公开内测免费体验',
       heroGuide: '两步安装指南',
       metricsAria: '累计下载与版本统计',
       metricCoats: '种毛色',
@@ -59,6 +63,7 @@
       winStep2Tip: '<strong>SmartScreen 放行：</strong>首次运行若弹出「Windows 已保护你的电脑」，点击弹窗中的「<b>更多信息</b>」，再点击「<b>仍要运行</b>」即可正常启动。',
       winStepTip: '启动后小猫会精准贴合 Windows 任务栏顶边，透明区域 100% 鼠标穿透；右键小猫或点击右下角系统托盘图标即可切换毛色、七猫同框、体型、打盹与开机自启。',
       installDownload: '下载 macOS 通用版',
+      installDownloadWin: '下载 Windows 版',
       installMetaPrefix: '当前版本：DockCat ',
       installMetaSuffix: ' 内测版本 · 2,390,670 字节',
       step1Title: '下载并拖入应用程序',
@@ -88,7 +93,11 @@
       heroTitle: 'Busy desktop,<br>cozy with a <span>cat.</span>',
       heroLead: 'A tiny cat living right on your Mac Dock. It strolls along the edge, curls up for bubble naps, taps your Dock icons, chases butterflies, and throws a 7-cat party—always charming, never in the way.',
       heroDownload: 'Download DockCat',
+      heroDownloadWin: 'Download for Windows',
+      heroDownloadMac: 'Download for macOS',
       downloadSub: 'Public Beta · Free to try',
+      downloadSubWin: 'Windows 10 / 11 · Free Public Beta',
+      downloadSubMac: 'macOS 13.0+ · Free Public Beta',
       heroGuide: '2-Step Guide',
       metricsAria: 'Downloads and version stats',
       metricCoats: 'Coats',
@@ -127,6 +136,7 @@
       winStep2Tip: '<strong>Windows SmartScreen:</strong> If you see "Windows protected your PC", click <b>More info</b> and then <b>Run anyway</b> to launch DockCat.',
       winStepTip: 'Your cat sits right above the Windows taskbar with 100% click-through on transparent areas. Right-click or use the system tray icon to switch coats, 7-cat party, size, naps, and launch at login.',
       installDownload: 'Download for macOS',
+      installDownloadWin: 'Download for Windows',
       installMetaPrefix: 'Current build: DockCat ',
       installMetaSuffix: ' Beta · 2,390,670 bytes',
       step1Title: 'Download & drag to Applications',
@@ -232,6 +242,7 @@
       sp.classList.toggle('active', sp.getAttribute('data-lang-opt') === currentLang);
     });
 
+    if (typeof applyPlatformDownloads === 'function') applyPlatformDownloads();
     updateDynamicStatsText(lastStatsPayload);
     if (typeof syncPartyDisabledState === 'function') syncPartyDisabledState();
   }
@@ -1247,30 +1258,67 @@
     };
     heatAnimRaf = requestAnimationFrame(tick);
   }
+  // 自动识别访问者操作系统（Windows 优先返回 win，其余默认 mac）
+  function detectClientOS() {
+    const uad = navigator.userAgentData?.platform || '';
+    const plat = navigator.platform || '';
+    const ua = navigator.userAgent || '';
+    if (/win/i.test(uad) || /win/i.test(plat) || /windows/i.test(ua)) return 'win';
+    return 'mac';
+  }
+  const CLIENT_OS = detectClientOS();
+  let platformAssets = {
+    macUrl: 'https://github.com/ooowisely/dockcat-web/releases/download/v1.0.16/DockCat-1.0.16-universal.dmg',
+    winUrl: 'https://github.com/ooowisely/dockcat-web/releases/download/v1.0.15/DockCat-Windows-Setup.exe',
+    macVersion: 'v1.0.16',
+    winVersion: 'v1.0.15'
+  };
+  function applyPlatformDownloads() {
+    const isWin = CLIENT_OS === 'win';
+    const targetUrl = isWin ? platformAssets.winUrl : platformAssets.macUrl;
+    document.querySelectorAll('[data-auto-download]').forEach((a) => {
+      a.setAttribute('href', targetUrl);
+    });
+    document.querySelectorAll('[data-win-download]').forEach((a) => {
+      a.setAttribute('href', platformAssets.winUrl);
+    });
+    document.querySelectorAll('[data-mac-download]').forEach((a) => {
+      a.setAttribute('href', platformAssets.macUrl);
+    });
+    const dict = I18N[currentLang];
+    document.querySelectorAll('[data-auto-dl-label]').forEach((el) => {
+      el.textContent = isWin ? dict.heroDownloadWin : dict.heroDownloadMac;
+    });
+    document.querySelectorAll('[data-auto-dl-install-label]').forEach((el) => {
+      el.textContent = isWin ? dict.installDownloadWin : dict.installDownload;
+    });
+    document.querySelectorAll('[data-auto-dl-sub]').forEach((el) => {
+      el.textContent = isWin ? dict.downloadSubWin : dict.downloadSubMac;
+    });
+  }
+
   function applyReleaseStats(payload) {
-    const { downloads, downloadUrl } = payload;
+    const { downloads, macDownloadUrl, winDownloadUrl, macVersion, winVersion } = payload;
     lastStatsPayload = payload;
     if (typeof downloads === 'number') {
       const ghAndWorkerDownloads = downloads + HISTORICAL_WORKER_DOWNLOADS;
-      // 保留 GitHub + Worker 独立统计节点
       const realText = ghAndWorkerDownloads.toLocaleString('en-US');
       document.querySelectorAll('[data-stat-downloads]').forEach((el) => {
         el.textContent = realText;
       });
-      // 多渠道汇总展示：GitHub Releases + 历史 Worker 1 次 + 网盘渠道
       const totalAllChannels = ghAndWorkerDownloads + NETDISK_DOWNLOADS;
       animateHeatScore(totalAllChannels);
     }
-    const DISPLAY_VERSION = 'v1.0.16';
+    if (macDownloadUrl) platformAssets.macUrl = macDownloadUrl;
+    if (winDownloadUrl) platformAssets.winUrl = winDownloadUrl;
+    if (macVersion) platformAssets.macVersion = macVersion;
+    if (winVersion) platformAssets.winVersion = winVersion;
+    const DISPLAY_VERSION = CLIENT_OS === 'win' ? platformAssets.winVersion : platformAssets.macVersion;
     document.querySelectorAll('[data-stat-version]').forEach((el) => {
       el.textContent = DISPLAY_VERSION;
     });
+    applyPlatformDownloads();
     updateDynamicStatsText(payload);
-    if (downloadUrl) {
-      document.querySelectorAll('[data-release-download]').forEach((a) => {
-        a.setAttribute('href', downloadUrl);
-      });
-    }
   }
   async function fetchGitHubReleaseStats() {
     const apiUrl = 'https://api.github.com/repos/ooowisely/dockcat-web/releases?per_page=100';
@@ -1282,22 +1330,37 @@
     const releases = await res.json();
     if (!Array.isArray(releases) || releases.length === 0) throw new Error('empty releases');
     let total = 0;
+    let macDmg = null;
+    let macVersion = null;
+    let winExe = null;
+    let winVersion = null;
     for (const r of releases) {
       if (!Array.isArray(r.assets)) continue;
       for (const a of r.assets) {
-        if (typeof a.download_count === 'number' && /\.(dmg|zip)$/i.test(a.name || '')) {
+        const name = a.name || '';
+        if (typeof a.download_count === 'number' && /\.(dmg|zip|exe)$/i.test(name)) {
           total += a.download_count;
+        }
+        if (!macDmg && /\.dmg$/i.test(name)) {
+          macDmg = a;
+          macVersion = r.tag_name;
+        }
+        if (!winExe && /\.exe$/i.test(name)) {
+          winExe = a;
+          winVersion = r.tag_name;
         }
       }
     }
     const latest = releases[0];
-    const dmg = (latest.assets || []).find((a) => /\.dmg$/i.test(a.name || ''));
     return {
       downloads: total,
       version: latest.tag_name || 'v1.0.16',
       publishedAt: latest.published_at,
       updatedAt: new Date().toISOString(),
-      downloadUrl: dmg?.browser_download_url
+      macDownloadUrl: macDmg?.browser_download_url,
+      winDownloadUrl: winExe?.browser_download_url,
+      macVersion,
+      winVersion
     };
   }
   async function fetchFallbackStats() {
