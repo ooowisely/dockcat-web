@@ -20,11 +20,7 @@
       heroTitle: '桌面再忙，<br>也要有<span>猫。</span>',
       heroLead: '一只住在 Mac Dock 栏上的小猫。陪你散步、蜷缩打盹冒鼻涕泡、无聊趴顶拍打 Dock 图标、追逐蝴蝶，还能召集 7 只不同毛色与声线的朋友来一场猫猫大会。它很有存在感，却从不打扰你。',
       heroDownload: '下载 DockCat',
-      heroDownloadWin: '下载 Windows 版',
-      heroDownloadMac: '下载 macOS 版',
       downloadSub: '公开内测期，免费体验',
-      downloadSubWin: 'Windows 10 / 11 · 公开内测免费体验',
-      downloadSubMac: 'macOS 13.0+ · 公开内测免费体验',
       heroGuide: '两步安装指南',
       metricsAria: '累计下载与版本统计',
       metricCoats: '种毛色',
@@ -63,11 +59,10 @@
       winStep2Tip: '<strong>SmartScreen 放行：</strong>首次运行若弹出「Windows 已保护你的电脑」，点击弹窗中的「<b>更多信息</b>」，再点击「<b>仍要运行</b>」即可正常启动。',
       winStepTip: '启动后小猫会精准贴合 Windows 任务栏顶边，透明区域 100% 鼠标穿透；右键小猫或点击右下角系统托盘图标即可切换毛色、七猫同框、体型、打盹与开机自启。',
       installDownload: '下载 macOS 通用版',
-      installDownloadWin: '下载 Windows 版',
       installMetaPrefix: '当前版本：DockCat ',
-      installMetaSuffix: ' 内测版本 · 2,390,670 字节',
+      installMetaSuffix: ' 内测版本 · 2,394,060 字节',
       step1Title: '下载并拖入应用程序',
-      step1Body: '下载 <code>DockCat-1.0.16-universal.dmg</code>，双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹即可完成安装。',
+      step1Body: '下载 <code>DockCat-1.0.17-universal.dmg</code>，双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹即可完成安装。',
       step1Tip: '启动后小猫即会出现在 Dock 顶部边缘；右键小猫或点击菜单栏猫咪图标，即可换毛色、调体型、开大会、切换节气特效、定时提醒与开机自启。',
       step2Title: '首次打开，允许应用运行',
       step2Tip: '<strong>系统设置放行（推荐）：</strong>首次启动若提示来自未识别开发者，请在「<b>系统设置 → 隐私与安全性</b>」页面底部找到 DockCat，点击「<b>仍要打开</b>」，再重新打开它即可。',
@@ -93,11 +88,7 @@
       heroTitle: 'Busy desktop,<br>cozy with a <span>cat.</span>',
       heroLead: 'A tiny cat living right on your Mac Dock. It strolls along the edge, curls up for bubble naps, taps your Dock icons, chases butterflies, and throws a 7-cat party—always charming, never in the way.',
       heroDownload: 'Download DockCat',
-      heroDownloadWin: 'Download for Windows',
-      heroDownloadMac: 'Download for macOS',
       downloadSub: 'Public Beta · Free to try',
-      downloadSubWin: 'Windows 10 / 11 · Free Public Beta',
-      downloadSubMac: 'macOS 13.0+ · Free Public Beta',
       heroGuide: '2-Step Guide',
       metricsAria: 'Downloads and version stats',
       metricCoats: 'Coats',
@@ -136,11 +127,10 @@
       winStep2Tip: '<strong>Windows SmartScreen:</strong> If you see "Windows protected your PC", click <b>More info</b> and then <b>Run anyway</b> to launch DockCat.',
       winStepTip: 'Your cat sits right above the Windows taskbar with 100% click-through on transparent areas. Right-click or use the system tray icon to switch coats, 7-cat party, size, naps, and launch at login.',
       installDownload: 'Download for macOS',
-      installDownloadWin: 'Download for Windows',
       installMetaPrefix: 'Current build: DockCat ',
-      installMetaSuffix: ' Beta · 2,390,670 bytes',
+      installMetaSuffix: ' Beta · 2,394,060 bytes',
       step1Title: 'Download & drag to Applications',
-      step1Body: 'Download <code>DockCat-1.0.16-universal.dmg</code>, mount it, and drag <code>DockCat.app</code> into your Applications folder.',
+      step1Body: 'Download <code>DockCat-1.0.17-universal.dmg</code>, mount it, and drag <code>DockCat.app</code> into your Applications folder.',
       step1Tip: 'Once launched, your cat appears on top of the Dock. Right-click it or click the menu bar icon to switch coats, resize, start a party, toggle solar-term effects, reminders, and launch at login.',
       step2Title: 'Allow on first launch',
       step2Tip: '<strong>System Settings (Recommended):</strong> If macOS warns about an unidentified developer, open <b>System Settings → Privacy &amp; Security</b>, scroll down to DockCat, click <b>Open Anyway</b>, and relaunch.',
@@ -199,7 +189,7 @@
     }
     const installMeta = document.getElementById('installMeta');
     if (installMeta) {
-      const ver = installMeta.querySelector('[data-stat-version]')?.textContent || 'v1.0.16';
+      const ver = installMeta.querySelector('[data-stat-version]')?.textContent || 'v1.0.17';
       installMeta.innerHTML = `${dict.installMetaPrefix}<b data-stat-version>${ver}</b>${dict.installMetaSuffix}`;
     }
   }
@@ -242,7 +232,6 @@
       sp.classList.toggle('active', sp.getAttribute('data-lang-opt') === currentLang);
     });
 
-    if (typeof applyPlatformDownloads === 'function') applyPlatformDownloads();
     updateDynamicStatsText(lastStatsPayload);
     if (typeof syncPartyDisabledState === 'function') syncPartyDisabledState();
   }
@@ -1258,67 +1247,30 @@
     };
     heatAnimRaf = requestAnimationFrame(tick);
   }
-  // 自动识别访问者操作系统（Windows 优先返回 win，其余默认 mac）
-  function detectClientOS() {
-    const uad = navigator.userAgentData?.platform || '';
-    const plat = navigator.platform || '';
-    const ua = navigator.userAgent || '';
-    if (/win/i.test(uad) || /win/i.test(plat) || /windows/i.test(ua)) return 'win';
-    return 'mac';
-  }
-  const CLIENT_OS = detectClientOS();
-  let platformAssets = {
-    macUrl: 'https://github.com/ooowisely/dockcat-web/releases/download/v1.0.16/DockCat-1.0.16-universal.dmg',
-    winUrl: 'https://github.com/ooowisely/dockcat-web/releases/download/v1.0.15/DockCat-Windows-Setup.exe',
-    macVersion: 'v1.0.16',
-    winVersion: 'v1.0.15'
-  };
-  function applyPlatformDownloads() {
-    const isWin = CLIENT_OS === 'win';
-    const targetUrl = isWin ? platformAssets.winUrl : platformAssets.macUrl;
-    document.querySelectorAll('[data-auto-download]').forEach((a) => {
-      a.setAttribute('href', targetUrl);
-    });
-    document.querySelectorAll('[data-win-download]').forEach((a) => {
-      a.setAttribute('href', platformAssets.winUrl);
-    });
-    document.querySelectorAll('[data-mac-download]').forEach((a) => {
-      a.setAttribute('href', platformAssets.macUrl);
-    });
-    const dict = I18N[currentLang];
-    document.querySelectorAll('[data-auto-dl-label]').forEach((el) => {
-      el.textContent = isWin ? dict.heroDownloadWin : dict.heroDownloadMac;
-    });
-    document.querySelectorAll('[data-auto-dl-install-label]').forEach((el) => {
-      el.textContent = isWin ? dict.installDownloadWin : dict.installDownload;
-    });
-    document.querySelectorAll('[data-auto-dl-sub]').forEach((el) => {
-      el.textContent = isWin ? dict.downloadSubWin : dict.downloadSubMac;
-    });
-  }
-
   function applyReleaseStats(payload) {
-    const { downloads, macDownloadUrl, winDownloadUrl, macVersion, winVersion } = payload;
+    const { downloads, downloadUrl } = payload;
     lastStatsPayload = payload;
     if (typeof downloads === 'number') {
       const ghAndWorkerDownloads = downloads + HISTORICAL_WORKER_DOWNLOADS;
+      // 保留 GitHub + Worker 独立统计节点
       const realText = ghAndWorkerDownloads.toLocaleString('en-US');
       document.querySelectorAll('[data-stat-downloads]').forEach((el) => {
         el.textContent = realText;
       });
+      // 多渠道汇总展示：GitHub Releases + 历史 Worker 1 次 + 网盘渠道
       const totalAllChannels = ghAndWorkerDownloads + NETDISK_DOWNLOADS;
       animateHeatScore(totalAllChannels);
     }
-    if (macDownloadUrl) platformAssets.macUrl = macDownloadUrl;
-    if (winDownloadUrl) platformAssets.winUrl = winDownloadUrl;
-    if (macVersion) platformAssets.macVersion = macVersion;
-    if (winVersion) platformAssets.winVersion = winVersion;
-    const DISPLAY_VERSION = CLIENT_OS === 'win' ? platformAssets.winVersion : platformAssets.macVersion;
+    const DISPLAY_VERSION = 'v1.0.17';
     document.querySelectorAll('[data-stat-version]').forEach((el) => {
       el.textContent = DISPLAY_VERSION;
     });
-    applyPlatformDownloads();
     updateDynamicStatsText(payload);
+    if (downloadUrl) {
+      document.querySelectorAll('[data-release-download]').forEach((a) => {
+        a.setAttribute('href', downloadUrl);
+      });
+    }
   }
   async function fetchGitHubReleaseStats() {
     const apiUrl = 'https://api.github.com/repos/ooowisely/dockcat-web/releases?per_page=100';
@@ -1330,37 +1282,22 @@
     const releases = await res.json();
     if (!Array.isArray(releases) || releases.length === 0) throw new Error('empty releases');
     let total = 0;
-    let macDmg = null;
-    let macVersion = null;
-    let winExe = null;
-    let winVersion = null;
     for (const r of releases) {
       if (!Array.isArray(r.assets)) continue;
       for (const a of r.assets) {
-        const name = a.name || '';
-        if (typeof a.download_count === 'number' && /\.(dmg|zip|exe)$/i.test(name)) {
+        if (typeof a.download_count === 'number' && /\.(dmg|zip)$/i.test(a.name || '')) {
           total += a.download_count;
-        }
-        if (!macDmg && /\.dmg$/i.test(name)) {
-          macDmg = a;
-          macVersion = r.tag_name;
-        }
-        if (!winExe && /\.exe$/i.test(name)) {
-          winExe = a;
-          winVersion = r.tag_name;
         }
       }
     }
     const latest = releases[0];
+    const dmg = (latest.assets || []).find((a) => /\.dmg$/i.test(a.name || ''));
     return {
       downloads: total,
-      version: latest.tag_name || 'v1.0.16',
+      version: latest.tag_name || 'v1.0.17',
       publishedAt: latest.published_at,
       updatedAt: new Date().toISOString(),
-      macDownloadUrl: macDmg?.browser_download_url,
-      winDownloadUrl: winExe?.browser_download_url,
-      macVersion,
-      winVersion
+      downloadUrl: dmg?.browser_download_url
     };
   }
   async function fetchFallbackStats() {
@@ -1387,27 +1324,11 @@
     }
   }
 
-  const EN_TRACK_URL = 'https://dockcat-dl.ooowisely.workers.dev/track';
-  function trackEnglishDownload(href) {
-    // 仅在英文官网静默异步上报，中文官网不向 workers.dev 发任何请求，且不影响下载本身
-    if (currentLang !== 'en') return;
-    const os = /\.exe($|\?)/i.test(href || '') ? 'win' : 'mac';
-    const url = `${EN_TRACK_URL}?lang=en&os=${os}&t=${Date.now()}`;
-    try {
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(url);
-      } else {
-        fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
-      }
-    } catch {}
-  }
-
   applyLanguage(currentLang, false);
   loadReleaseStats();
-  // 用户点击下载后：英文官网静默异步上报统计；所有语言延迟静默刷新 GitHub Releases 计数
+  // 用户点击下载后，延迟数秒静默重新向 GitHub Releases API 拉取最新真实计数
   document.querySelectorAll('[data-release-download]').forEach((a) => {
     a.addEventListener('click', () => {
-      trackEnglishDownload(a.getAttribute('href'));
       setTimeout(() => { fetchGitHubReleaseStats().then(applyReleaseStats).catch(() => {}); }, 2500);
       setTimeout(() => { fetchGitHubReleaseStats().then(applyReleaseStats).catch(() => {}); }, 7000);
     });
