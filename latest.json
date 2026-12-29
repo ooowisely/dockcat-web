@@ -1,11 +1,10 @@
 {
-  "version": "1.0.11",
-  "build": 11,
-  "tag": "v1.0.11",
-  "publishedAt": "2026-12-28T09:00:00Z",
-  "notes": "1. 将单猫打呼噜音量进一步下调至更轻柔的 0.15；\n2. 睡姿 2 每次鼻涕泡破灭瞬间新增清脆的泡泡破灭音效。\n\n1. Lowered single-cat purring volume further to a gentler 0.15;\n2. Added crisp bubble-pop sound effects synced with every bubble burst in Sleep Pose 2.",
-  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.11/DockCat-1.0.11-universal.zip",
-  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.11/DockCat-1.0.11-universal.dmg",
-  "windowsExeUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.13/DockCat-Windows-Setup.exe",
-  "sha256": "bd7d25971e57f1234d010c4efbfe48d35e43b46a3c77ee7bb17c4fc9be8b8edf"
+  "version": "1.0.14",
+  "build": 14,
+  "tag": "v1.0.14",
+  "publishedAt": "2026-12-29T05:02:00Z",
+  "notes": "1. 修复其他应用（如浏览器、视频播放器、编辑器等）全屏时，猫咪与节气积雪仍悬空显示的问题；\n2. 全屏期间自动静默隐藏并暂停渲染与音效，退出全屏后丝滑恢复。\n\n1. Fixed an issue where cats and seasonal snow remained floating above full-screen apps (browsers, videos, editors);\n2. Automatically hides windows, pauses audio, and idles during full-screen mode, resuming seamlessly when returning to the desktop.",
+  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.14/DockCat-1.0.14-universal.zip",
+  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.14/DockCat-1.0.14-universal.dmg",
+  "sha256": "b3cd4fb1312078dc212b4617905663f50cdbcad0d218d173dc7d9b6b75c5c83a"
 }
