@@ -1,10 +1,10 @@
 {
-  "version": "1.0.15",
-  "build": 15,
-  "tag": "v1.0.15",
-  "publishedAt": "2026-12-29T06:05:00Z",
-  "notes": "1. 新增触控板双指反复滑动抚摸小猫互动；\n2. 优化高空松手掉落物理：猫咪四肢朝地自然重力下落并 Q 弹着陆，不再瞬移回地面；\n3. 拎起左右摇晃新增真实物理单摆动画，猫身、腿尾随晃动自然摆荡；\n4. 放慢日常动作切换节奏，延长静坐与打盹时间，桌面陪伴更安静治愈。\n\n1. Added two-finger trackpad petting gesture directly over the cat;\n2. Replaced drop teleporting with realistic gravity falling (paws-down landing pose + bouncy touchdown);\n3. Added realistic pendulum swing physics when picking up and shaking the cat;\n4. Slowed down action cycling with longer naps and calm sits for more comforting companionship.",
-  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.15/DockCat-1.0.15-universal.zip",
-  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.15/DockCat-1.0.15-universal.dmg",
-  "sha256": "bc121f79bed2624687394d30bfb8f9c951ca14c8d37011370c954082a10e8d7e"
+  "version": "1.0.16",
+  "build": 16,
+  "tag": "v1.0.16",
+  "publishedAt": "2026-12-29T06:52:00Z",
+  "notes": "1. 新增日常光标眼神追踪与滞后微歪头（光标靠近时先转眼珠看你、再微微偏头）；\n2. 接入起步/刹停/转身二阶弹簧惯性微倾与尾巴延迟甩尾，并对齐起步步态相位；\n3. 轻抚与双指抚摸改为局部叠加享受层，不打断原姿态与呼吸节奏；\n4. 修复三花猫转身背对到背坐时花纹错位与肩膀跳动的问题。\n\n1. Added ambient cursor eye-tracking with subtle delayed head tilt;\n2. Added 2nd-order spring inertia for starts/stops/turns, delayed tail follow-through, and phase-aligned walking starts;\n3. Made petting an additive cozy overlay that preserves current posture and breathing;\n4. Fixed calico back-turn-to-sit pattern misalignment and shoulder jump.",
+  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.16/DockCat-1.0.16-universal.zip",
+  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.16/DockCat-1.0.16-universal.dmg",
+  "sha256": "018f22c515a190efa8b28359d885fd4fac4654abe7560405ab8123c405f4bd56"
 }
