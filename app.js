@@ -52,7 +52,7 @@
       winTag: 'TAURI V2 · 3.0 MB',
       winCardTitle: 'Windows 安装指南',
       winDownloadExe: '下载 Windows 安装包',
-      winDownloadSub: 'v1.0.14 · 3.0 MB · 支持静默更新',
+      winDownloadSub: 'v1.0.15 · 3.0 MB · 支持静默更新',
       winStep1Title: '下载并运行安装包',
       winStep1Body: '下载 <code>DockCat-Windows-Setup.exe</code>（仅 3.0 MB，复用系统 WebView2），双击按安装向导完成安装，无需管理员权限。',
       winStep2Title: '首次启动放行提示',
@@ -60,9 +60,9 @@
       winStepTip: '启动后小猫会精准贴合 Windows 任务栏顶边，透明区域 100% 鼠标穿透；右键小猫或点击右下角系统托盘图标即可切换毛色、七猫同框、体型、打盹与开机自启。',
       installDownload: '下载 macOS 通用版',
       installMetaPrefix: '当前版本：DockCat ',
-      installMetaSuffix: ' 内测版本 · 2,390,399 字节',
+      installMetaSuffix: ' 内测版本 · 2,396,179 字节',
       step1Title: '下载并拖入应用程序',
-      step1Body: '下载 <code>DockCat-1.0.14-universal.dmg</code>，双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹即可完成安装。',
+      step1Body: '下载 <code>DockCat-1.0.15-universal.dmg</code>，双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹即可完成安装。',
       step1Tip: '启动后小猫即会出现在 Dock 顶部边缘；右键小猫或点击菜单栏猫咪图标，即可换毛色、调体型、开大会、切换节气特效、定时提醒与开机自启。',
       step2Title: '首次打开，允许应用运行',
       step2Tip: '<strong>系统设置放行（推荐）：</strong>首次启动若提示来自未识别开发者，请在「<b>系统设置 → 隐私与安全性</b>」页面底部找到 DockCat，点击「<b>仍要打开</b>」，再重新打开它即可。',
@@ -120,7 +120,7 @@
       winTag: 'TAURI V2 · 3.0 MB',
       winCardTitle: 'Windows Guide',
       winDownloadExe: 'Download for Windows',
-      winDownloadSub: 'v1.0.14 · 3.0 MB · Auto Update',
+      winDownloadSub: 'v1.0.15 · 3.0 MB · Auto Update',
       winStep1Title: 'Download & run the installer',
       winStep1Body: 'Download <code>DockCat-Windows-Setup.exe</code> (only 3.0 MB, uses built-in WebView2) and follow the setup wizard. No admin privileges required.',
       winStep2Title: 'Allow on first launch',
@@ -128,9 +128,9 @@
       winStepTip: 'Your cat sits right above the Windows taskbar with 100% click-through on transparent areas. Right-click or use the system tray icon to switch coats, 7-cat party, size, naps, and launch at login.',
       installDownload: 'Download for macOS',
       installMetaPrefix: 'Current build: DockCat ',
-      installMetaSuffix: ' Beta · 2,390,399 bytes',
+      installMetaSuffix: ' Beta · 2,396,179 bytes',
       step1Title: 'Download & drag to Applications',
-      step1Body: 'Download <code>DockCat-1.0.14-universal.dmg</code>, mount it, and drag <code>DockCat.app</code> into your Applications folder.',
+      step1Body: 'Download <code>DockCat-1.0.15-universal.dmg</code>, mount it, and drag <code>DockCat.app</code> into your Applications folder.',
       step1Tip: 'Once launched, your cat appears on top of the Dock. Right-click it or click the menu bar icon to switch coats, resize, start a party, toggle solar-term effects, reminders, and launch at login.',
       step2Title: 'Allow on first launch',
       step2Tip: '<strong>System Settings (Recommended):</strong> If macOS warns about an unidentified developer, open <b>System Settings → Privacy &amp; Security</b>, scroll down to DockCat, click <b>Open Anyway</b>, and relaunch.',
@@ -189,7 +189,7 @@
     }
     const installMeta = document.getElementById('installMeta');
     if (installMeta) {
-      const ver = installMeta.querySelector('[data-stat-version]')?.textContent || 'v1.0.14';
+      const ver = installMeta.querySelector('[data-stat-version]')?.textContent || 'v1.0.15';
       installMeta.innerHTML = `${dict.installMetaPrefix}<b data-stat-version>${ver}</b>${dict.installMetaSuffix}`;
     }
   }
@@ -1261,7 +1261,7 @@
       const totalAllChannels = ghAndWorkerDownloads + NETDISK_DOWNLOADS;
       animateHeatScore(totalAllChannels);
     }
-    const DISPLAY_VERSION = 'v1.0.14';
+    const DISPLAY_VERSION = 'v1.0.15';
     document.querySelectorAll('[data-stat-version]').forEach((el) => {
       el.textContent = DISPLAY_VERSION;
     });
@@ -1294,7 +1294,7 @@
     const dmg = (latest.assets || []).find((a) => /\.dmg$/i.test(a.name || ''));
     return {
       downloads: total,
-      version: latest.tag_name || 'v1.0.14',
+      version: latest.tag_name || 'v1.0.15',
       publishedAt: latest.published_at,
       updatedAt: new Date().toISOString(),
       downloadUrl: dmg?.browser_download_url
