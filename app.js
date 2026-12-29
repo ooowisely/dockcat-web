@@ -1387,11 +1387,27 @@
     }
   }
 
+  const EN_TRACK_URL = 'https://dockcat-dl.ooowisely.workers.dev/track';
+  function trackEnglishDownload(href) {
+    // 仅在英文官网静默异步上报，中文官网不向 workers.dev 发任何请求，且不影响下载本身
+    if (currentLang !== 'en') return;
+    const os = /\.exe($|\?)/i.test(href || '') ? 'win' : 'mac';
+    const url = `${EN_TRACK_URL}?lang=en&os=${os}&t=${Date.now()}`;
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url);
+      } else {
+        fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
+      }
+    } catch {}
+  }
+
   applyLanguage(currentLang, false);
   loadReleaseStats();
-  // 用户点击下载后，延迟数秒静默重新向 GitHub Releases API 拉取最新真实计数
+  // 用户点击下载后：英文官网静默异步上报统计；所有语言延迟静默刷新 GitHub Releases 计数
   document.querySelectorAll('[data-release-download]').forEach((a) => {
     a.addEventListener('click', () => {
+      trackEnglishDownload(a.getAttribute('href'));
       setTimeout(() => { fetchGitHubReleaseStats().then(applyReleaseStats).catch(() => {}); }, 2500);
       setTimeout(() => { fetchGitHubReleaseStats().then(applyReleaseStats).catch(() => {}); }, 7000);
     });
