@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f5f3fa" />
+  <meta name="description" content="DockCat，一只住在你 Mac Dock 栏上的纯 Swift 原生小猫。7 种毛色与专属声线、8 种多猫互动剧本、趴顶拍打 Dock 图标、三段式鼻涕泡打盹、逗蝴蝶与 24 节气大雪联动。" />
+  <title>DockCat — 桌面再忙，也要有猫。</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav wrap" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="DockCat 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="apple-touch-icon.png?v=1" alt="" />
+        </span>
+        <span>DockCat<small>YOUR TINY DESK FRIEND</small></span>
+      </a>
+      <div class="nav-right">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="切换语言 / Switch language">
+          <span data-lang-opt="zh" class="active">中</span><span class="lang-sep">/</span><span data-lang-opt="en">EN</span>
+        </button>
+        <span class="version">macOS 13.0+ · <span data-stat-version>v1.0.11</span></span>
+        <a class="btn btn-dark" href="https://github.com/ooowisely/dockcat-web/releases/download/v1.0.11/DockCat-1.0.11-universal.dmg" data-release-download data-auto-download><span data-i18n="navAdopt">领养一只</span> <span class="arrow">↗</span></a>
+        <button class="mobile-menu" type="button" aria-label="跳转到安装" data-i18n-aria="navJumpInstall" onclick="document.querySelector('#install').scrollIntoView({behavior:'smooth'})">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- 首屏 Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">A LITTLE CAT, A LITTLE JOY</span>
+          <h1 data-i18n-html="heroTitle">桌面再忙，<br>也要有<span>猫。</span></h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            一只住在 Mac Dock 栏上的小猫。陪你散步、蜷缩打盹冒鼻涕泡、无聊趴顶拍打 Dock 图标、追逐蝴蝶，还能召集 7 只不同毛色与声线的朋友来一场猫猫大会。它很有存在感，却从不打扰你。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-dark btn-stack" href="https://github.com/ooowisely/dockcat-web/releases/download/v1.0.11/DockCat-1.0.11-universal.dmg" data-release-download data-auto-download>
+              <span class="btn-title"><span data-auto-dl-label data-i18n="heroDownload">下载 DockCat</span> <span class="arrow">↓</span></span>
+              <span class="btn-sub" data-auto-dl-sub data-i18n="downloadSub">公开内测期，免费体验</span>
+            </a>
+            <a class="btn btn-light" href="#install"><span data-i18n="heroGuide">两步安装指南</span> <span class="arrow">↘</span></a>
+          </div>
+          <div class="release-metrics hero-metrics" aria-label="累计下载与版本统计" data-i18n-aria="metricsAria">
+            <div class="release-metric">
+              <strong data-stat-heat>—</strong>
+              <span data-stat-heat-meta>全渠道累计下载 · 统计中</span>
+            </div>
+            <div class="release-metric">
+              <strong data-stat-version>v1.0.11</strong>
+              <span data-stat-version-meta>最新版本 · 2026年12月28日</span>
+            </div>
+            <div class="release-metric">
+              <strong>7</strong>
+              <span data-i18n="metricCoats">种毛色</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="desktop-scene" id="catStage" aria-label="暮光紫色桌面 Dock 栏实时互动舞台">
+            <div class="hero-stage-center">
+              <div class="hero-stage-title">DockCat</div>
+              <div class="hero-stage-sub" data-i18n="stageSub">100% 纯矢量 macOS 桌面萌宠 · 让每一次工作都有猫陪伴</div>
+              <div class="hero-stage-pill" data-i18n="stagePill">Apple Silicon &amp; Intel 通用版 · 免费轻量原生 App</div>
+            </div>
+            <div class="hint" id="stageHint" data-i18n="stageHint">悬停摸头 · 点击蹦跳 · 按住拎起晃尾巴</div>
+            <canvas id="dockCanvas" class="hero-live-canvas" aria-label="DockCat 实时互动演示"></canvas>
+            <div class="hero-dock" aria-hidden="true">
+              <!-- 1. Finder 访达 -->
+              <span class="hero-dock-icon ic-finder" title="访达">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M18 0h18v36H18z" fill="#e9f3ff" opacity=".92"/>
+                  <path d="M19.5 0c-3.2 8.2-3.4 15.8-1 22.2h3.4c-.6 4.8-1.5 9.2-2.6 13.8H0V0h19.5z" fill="url(#gFinder)"/>
+                  <rect x="11.2" y="11" width="2.4" height="5.2" rx="1.2" fill="#1e2d4d"/>
+                  <rect x="22.4" y="11" width="2.4" height="5.2" rx="1.2" fill="#1e2d4d"/>
+                  <path d="M11.5 22.8c3.8 3.2 9.2 3.2 13 0" stroke="#1e2d4d" stroke-width="2.1" stroke-linecap="round"/>
+                  <defs><linearGradient id="gFinder" x1="0" y1="0" x2="18" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#55b4ff"/><stop offset="1" stop-color="#2c7be5"/></linearGradient></defs>
+                </svg>
+              </span>
+              <!-- 2. Safari -->
+              <span class="hero-dock-icon ic-safari" title="Safari">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="13.2" fill="url(#gSaf)" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/>
+                  <path d="M18 7.5v2M18 26.5v2M7.5 18h2M26.5 18h2" stroke="rgba(255,255,255,.7)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M24.2 11.8 19.7 19.7 16.3 16.3z" fill="#ff5d5d"/>
+                  <path d="M11.8 24.2 16.3 16.3 19.7 19.7z" fill="#ffffff"/>
+                  <circle cx="18" cy="18" r="1.4" fill="#e6ecf5"/>
+                  <defs><linearGradient id="gSaf" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#4dc4ff"/><stop offset="1" stop-color="#2268e6"/></linearGradient></defs>
+                </svg>
+              </span>
+              <!-- 3. 微信 WeChat -->
+              <span class="hero-dock-icon ic-wechat" title="微信">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M14.5 9.2c-4.9 0-8.8 3.3-8.8 7.3 0 2.3 1.3 4.3 3.3 5.6l-.8 2.6 2.9-1.4c1.1.3 2.2.5 3.4.5.4 0 .8 0 1.2-.1-.3-.8-.5-1.6-.5-2.5 0-4 3.7-7.1 8.2-7.1.3 0 .6 0 .9.1-.8-3-4.9-5-9.8-5z" fill="#fff"/>
+                  <circle cx="11.6" cy="15.2" r="1.15" fill="#23b457"/>
+                  <circle cx="17.2" cy="15.2" r="1.15" fill="#23b457"/>
+                  <path d="M23.2 15.8c-4 0-7.2 2.7-7.2 6s3.2 6 7.2 6c.9 0 1.8-.2 2.6-.4l2.4 1.2-.6-2.1c1.7-1.1 2.8-2.8 2.8-4.7 0-3.3-3.2-6-7.2-6z" fill="#e9fff0"/>
+                  <circle cx="20.9" cy="20.9" r="1" fill="#1fa44f"/>
+                  <circle cx="25.5" cy="20.9" r="1" fill="#1fa44f"/>
+                </svg>
+              </span>
+              <!-- 4. 真实帝企鹅 -->
+              <span class="hero-dock-icon ic-qq" title="企鹅">
+                <img src="assets/dock/penguin.png?v=1" alt="企鹅" />
+              </span>
+              <!-- 5. 音乐符号 -->
+              <span class="hero-dock-icon ic-music" title="音乐">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M15.5 23.8V12.6l10.2-2.2v10.8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M15.5 16.4l10.2-2.2" stroke="rgba(255,255,255,.78)" stroke-width="1.6"/>
+                  <ellipse cx="12.6" cy="24.2" rx="3.3" ry="2.5" transform="rotate(-14 12.6 24.2)" fill="#ffffff"/>
+                  <ellipse cx="22.8" cy="21.8" rx="3.3" ry="2.5" transform="rotate(-14 22.8 21.8)" fill="#ffffff"/>
+                </svg>
+              </span>
+              <!-- 6. Bilibili -->
+              <span class="hero-dock-icon ic-bili" title="哔哩哔哩">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M13 8.8 16 12M23 8.8 20 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="7.5" y="11.8" width="21" height="15.2" rx="4.2" stroke="#fff" stroke-width="2.1"/>
+                  <path d="M13.2 18.2l2.4-1.2M22.8 18.2l-2.4-1.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M15.4 22.2c.8.9 1.8.9 2.6 0 .8.9 1.8.9 2.6 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <!-- 7. VS Code -->
+              <span class="hero-dock-icon ic-vscode" title="VS Code">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M25.6 8.5 13 20.6l-3.6-2.8-1.8 1 3.2 3.1-3.2 3.1 1.8 1 3.6-2.8 12.6 12.1 4.2-2V10.5l-4.2-2z" fill="rgba(255,255,255,.15)"/>
+                  <path d="M24.8 9.2 10.6 22.8l-2.4-1.8 16.6-15.6 4.4 2.1v21l-4.4 2.1-16.6-15.6 2.4-1.8 14.2 13.6z" fill="#fff"/>
+                  <path d="M24.8 9.2v17.6l4.4-2.1V11.3l-4.4-2.1z" fill="#cbe9ff"/>
+                </svg>
+              </span>
+              <!-- 8. 备忘录 Notes -->
+              <span class="hero-dock-icon ic-notes" title="备忘录">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <rect x="0" y="0" width="36" height="10.5" fill="url(#gNotes)"/>
+                  <path d="M6 16.5h24M6 22h24M6 27.5h17" stroke="#d9d2e9" stroke-width="1.6" stroke-linecap="round"/>
+                  <defs><linearGradient id="gNotes" x1="0" y1="0" x2="0" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd55a"/><stop offset="1" stop-color="#f2b22e"/></linearGradient></defs>
+                </svg>
+              </span>
+              <!-- 9. 终端 Terminal -->
+              <span class="hero-dock-icon ic-term" title="终端">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <path d="M9.5 12.5 15.8 17.5 9.5 22.5" stroke="#c8baff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M18.5 23h8" stroke="#f5f2ff" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <!-- 10. macOS 满废纸篓（按参考图还原） -->
+              <span class="hero-dock-icon ic-trash" title="废纸篓">
+                <img src="assets/dock/trash.png?v=3" alt="废纸篓" />
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-controls">
+            <div class="coat-grid" id="breedPills" role="group" aria-label="选择猫咪毛色" data-i18n-aria="coatsAria">
+              <button class="coat" data-breed="black" aria-pressed="false"><img class="coat-avatar" src="assets/avatars/black.png" alt="" /><span data-i18n="coatBlack">黑猫</span></button>
+              <button class="coat" data-breed="siamese" aria-pressed="false"><img class="coat-avatar" src="assets/avatars/siamese.png" alt="" /><span data-i18n="coatSiamese">暹罗</span></button>
+              <button class="coat" data-breed="calico" aria-pressed="true"><img class="coat-avatar" src="assets/avatars/calico.png" alt="" /><span data-i18n="coatCalico">三花</span></button>
+              <button class="coat" data-breed="orange" aria-pressed="false"><img class="coat-avatar" src="assets/avatars/orange.png" alt="" /><span data-i18n="coatOrange">橘猫</span></button>
+              <button class="coat" data-breed="cow" aria-pressed="false"><img class="coat-avatar" src="assets/avatars/cow.png" alt="" /><span data-i18n="coatCow">奶牛</span></button>
+              <button class="coat" data-breed="silver" aria-pressed="false"><img class="coat-avatar" src="assets/avatars/silver.png" alt="" /><span data-i18n="coatSilver">银渐层</span></button>
+              <button class="coat" data-breed="jianzhou" aria-pressed="false"><img class="coat-avatar" src="assets/avatars/jianzhou.png" alt="" /><span data-i18n="coatJianzhou">简州</span></button>
+            </div>
+
+            <div class="control-label" style="margin-top:12px" data-i18n="actionsLabel">试试真实互动</div>
+            <div class="actions-grid hero-actions-grid">
+              <button class="action-btn" id="btnParty" type="button" aria-pressed="false"><span>🐾</span><span data-i18n="actParty">喵喵队开大会</span></button>
+              <button class="action-btn" id="btnTapDock" type="button"><span>🎵</span><span data-i18n="actTap">趴顶拍图标</span></button>
+              <button class="action-btn" id="btnNap" type="button"><span>💤</span><span data-i18n="actNap">打个盹</span></button>
+              <button class="action-btn" id="btnWag" type="button"><span>〰️</span><span data-i18n="actWag">坐下摇尾巴</span></button>
+              <button class="action-btn action-wide" id="btnSnow" type="button" aria-pressed="false"><span>❄️</span><span data-i18n="actSnow">预览大雪节气</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 两步安装（横向双卡片设计） -->
+    <section class="install" id="install">
+      <div class="wrap">
+        <div class="install-header">
+          <div class="install-title">
+            <span class="eyebrow">READY TO ADOPT?</span>
+            <h2 data-i18n="installTitle">两步安装，马上有猫。</h2>
+            <p data-i18n="installLead">支持 Apple Silicon（M 系列）与 Intel Mac，macOS 13.0 及以上系统均可原生离线运行，无需额外隐私权限。</p>
+            <div class="compat">
+              <span>macOS 13.0+</span>
+              <span>Apple Silicon</span>
+              <span>Intel Mac</span>
+              <span data-i18n="compatSize">约 2.3 MB</span>
+              <span data-i18n="compatUpdate">静默自动更新</span>
+            </div>
+          </div>
+          <div class="install-cta">
+            <a class="btn btn-dark btn-lg btn-stack" href="https://github.com/ooowisely/dockcat-web/releases/download/v1.0.11/DockCat-1.0.11-universal.dmg" data-release-download data-auto-download>
+              <span class="btn-title"><span data-auto-dl-install-label data-i18n="installDownload">下载 macOS 通用版</span> <span class="arrow">↓</span></span>
+              <span class="btn-sub" data-auto-dl-sub data-i18n="downloadSub">公开内测期，免费体验</span>
+            </a>
+            <span class="install-meta" id="installMeta">当前版本：DockCat <b data-stat-version>v1.0.11</b> 内测版本 · 2,380,752 字节</span>
+          </div>
+        </div>
+
+        <div class="install-steps">
+          <!-- 左栏：macOS -->
+          <article class="install-card is-mac">
+            <div class="install-card-top">
+              <span class="os-badge" data-i18n="macBadge">macOS · 13.0+</span>
+              <span class="step-tag">APPLE SILICON / INTEL</span>
+            </div>
+            <h3 data-i18n="macCardTitle">macOS 安装指南</h3>
+
+            <div class="install-substep">
+              <div class="install-substep-head">
+                <span class="substep-num">1</span>
+                <h4 data-i18n="step1Title">下载并拖入应用程序</h4>
+              </div>
+              <p data-i18n-html="step1Body">下载 <code>DockCat-1.0.11-universal.dmg</code>，双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹即可完成安装。</p>
+            </div>
+
+            <div class="install-substep">
+              <div class="install-substep-head">
+                <span class="substep-num">2</span>
+                <h4 data-i18n="step2Title">首次打开，允许应用运行</h4>
+              </div>
+              <div class="settings-tip" data-i18n-html="step2Tip">
+                <strong>系统设置放行（推荐）：</strong>首次启动若提示来自未识别开发者，请在「<b>系统设置 → 隐私与安全性</b>」页面底部找到 DockCat，点击「<b>仍要打开</b>」，再重新打开它即可。
+              </div>
+              <p class="cmd-or" data-i18n="step2Or">或打开「终端」粘贴下方命令一键放行并启动：</p>
+              <div class="term-box">
+                <div class="term-head">
+                  <span class="term-dots"><i></i><i></i><i></i></span>
+                  <button class="copy-btn" type="button" id="copyCommand" data-i18n="copyBtn">复制命令</button>
+                </div>
+                <code id="terminalCommand">xattr -dr com.apple.quarantine /Applications/DockCat.app && open /Applications/DockCat.app</code>
+              </div>
+            </div>
+
+            <div class="install-tip-subtle">
+              <span>🐾</span>
+              <span data-i18n="step1Tip">启动后小猫即会出现在 Dock 顶部边缘；右键小猫或点击菜单栏猫咪图标，即可换毛色、调体型、开大会、切换节气特效、定时提醒与开机自启。</span>
+            </div>
+          </article>
+
+          <!-- 右栏：Windows -->
+          <article class="install-card is-win">
+            <div class="install-card-top">
+              <span class="os-badge win" data-i18n="winBadge">Windows · 10 / 11</span>
+              <span class="step-tag" data-i18n="winTag">TAURI V2 · 3.0 MB</span>
+            </div>
+            <h3 data-i18n="winCardTitle">Windows 安装指南</h3>
+
+            <div class="win-download-actions" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px;">
+              <a class="btn btn-dark btn-stack" href="https://github.com/ooowisely/dockcat-web/releases/download/v1.0.13/DockCat-Windows-Setup.exe" data-release-download data-win-download>
+                <span class="btn-title"><span data-i18n="winDownloadExe">下载 Windows 安装包</span> <span class="arrow">↓</span></span>
+                <span class="btn-sub" data-i18n="winDownloadSub">v1.0.13 · 3.0 MB · 支持静默更新</span>
+              </a>
+            </div>
+
+            <div class="install-substep">
+              <div class="install-substep-head">
+                <span class="substep-num">1</span>
+                <h4 data-i18n="winStep1Title">下载并运行安装包</h4>
+              </div>
+              <p data-i18n-html="winStep1Body">下载 <code>DockCat-Windows-Setup.exe</code>（仅 3.0 MB，复用系统 WebView2），双击按安装向导完成安装，无需管理员权限。</p>
+            </div>
+
+            <div class="install-substep">
+              <div class="install-substep-head">
+                <span class="substep-num">2</span>
+                <h4 data-i18n="winStep2Title">首次启动放行提示</h4>
+              </div>
+              <div class="settings-tip" data-i18n-html="winStep2Tip">
+                <strong>SmartScreen 放行：</strong>首次运行若弹出「Windows 已保护你的电脑」，点击弹窗中的「<b>更多信息</b>」，再点击「<b>仍要运行</b>」即可正常启动。
+              </div>
+            </div>
+
+            <div class="install-tip-subtle">
+              <span>🐾</span>
+              <span data-i18n="winStepTip">启动后小猫会精准贴合 Windows 任务栏顶边，透明区域 100% 鼠标穿透；右键小猫或点击右下角系统托盘图标即可切换毛色、七猫同框、体型、打盹与开机自启。</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© 2026 DockCat · 由 ooowisely 个人独立开发，禁止未经授权修改发布或收费转卖</span>
+        <div class="footer-links">
+          <a href="https://github.com/ooowisely" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="#top" data-i18n="backToTop">回到顶部 ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" data-i18n="toastCopied">已复制命令</div>
+  <script src="app.js"></script>
+</body>
+</html>

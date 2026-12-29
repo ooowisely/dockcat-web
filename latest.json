@@ -1,0 +1,11 @@
+{
+  "version": "1.0.11",
+  "build": 11,
+  "tag": "v1.0.11",
+  "publishedAt": "2026-12-28T09:00:00Z",
+  "notes": "1. 将单猫打呼噜音量进一步下调至更轻柔的 0.15；\n2. 睡姿 2 每次鼻涕泡破灭瞬间新增清脆的泡泡破灭音效。\n\n1. Lowered single-cat purring volume further to a gentler 0.15;\n2. Added crisp bubble-pop sound effects synced with every bubble burst in Sleep Pose 2.",
+  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.11/DockCat-1.0.11-universal.zip",
+  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.11/DockCat-1.0.11-universal.dmg",
+  "windowsExeUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.0.13/DockCat-Windows-Setup.exe",
+  "sha256": "bd7d25971e57f1234d010c4efbfe48d35e43b46a3c77ee7bb17c4fc9be8b8edf"
+}
