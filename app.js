@@ -1363,28 +1363,60 @@
       winVersion
     };
   }
+  async function fetchPlatformManifests() {
+    const tq = `t=${Date.now()}`;
+    const [macRes, winRes] = await Promise.allSettled([
+      fetch(`latest.json?${tq}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
+      fetch(`windows-latest.json?${tq}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null))
+    ]);
+    const macData = macRes.status === 'fulfilled' ? macRes.value : null;
+    const winData = winRes.status === 'fulfilled' ? winRes.value : null;
+    const result = {};
+    if (macData && macData.dmgUrl) {
+      result.macDownloadUrl = macData.dmgUrl;
+      result.macVersion = macData.tag || (macData.version ? `v${String(macData.version).replace(/^v/i, '')}` : null);
+    }
+    const winUrl = winData?.platforms?.['windows-x86_64']?.url || winData?.url;
+    if (winData && winUrl) {
+      result.winDownloadUrl = winUrl;
+      result.winVersion = winData.version ? `v${String(winData.version).replace(/^v/i, '')}` : null;
+    }
+    return result;
+  }
+
   async function fetchFallbackStats() {
     const res = await fetch(`stats.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
   }
   async function loadReleaseStats() {
-    const [fileRes, apiRes] = await Promise.allSettled([
+    const [fileRes, apiRes, manifestRes] = await Promise.allSettled([
       fetchFallbackStats(),
-      fetchGitHubReleaseStats()
+      fetchGitHubReleaseStats(),
+      fetchPlatformManifests()
     ]);
     const fileData = fileRes.status === 'fulfilled' ? fileRes.value : null;
     const apiData = apiRes.status === 'fulfilled' ? apiRes.value : null;
+    const manifests = manifestRes.status === 'fulfilled' && manifestRes.value ? manifestRes.value : {};
+    let merged = null;
     if (apiData && fileData) {
-      const merged = apiData.downloads >= (fileData.downloads || 0)
+      merged = apiData.downloads >= (fileData.downloads || 0)
         ? apiData
         : { ...apiData, downloads: fileData.downloads };
-      applyReleaseStats(merged);
     } else if (apiData) {
-      applyReleaseStats(apiData);
+      merged = apiData;
     } else if (fileData) {
-      applyReleaseStats(fileData);
+      merged = fileData;
     }
+    // 平台下载链接与版本号优先由各自独立清单驱动（latest.json / windows-latest.json），互不干扰
+    const finalPayload = {
+      ...(merged || {}),
+      macDownloadUrl: manifests.macDownloadUrl || merged?.macDownloadUrl,
+      macVersion: manifests.macVersion || merged?.macVersion,
+      winDownloadUrl: manifests.winDownloadUrl || merged?.winDownloadUrl,
+      winVersion: manifests.winVersion || merged?.winVersion
+    };
+    applyReleaseStats(finalPayload);
   }
 
   const EN_TRACK_URL = 'https://dockcat-dl.ooowisely.workers.dev/track';
