@@ -1,10 +1,10 @@
 {
-  "version": "1.1.1",
-  "build": 21,
-  "tag": "v1.1.1",
-  "publishedAt": "2026-12-30T09:15:00Z",
-  "notes": "热修复与体验优化（v1.1.1）：\n1. 修复 v1.1.0 性能优化后小猫无法拖进 Finder 文件夹、微信等应用窗口寄居的问题，继续保持 O(1) 单窗口低 CPU 追踪；\n2. 优化猫咪松手掉落着陆手感：取消落地二次回弹，四爪稳稳着陆并自然衔接散步。\n\nHotfix & polish (v1.1.1):\n1. Fixed drag-and-drop into Finder folders, WeChat, and other app windows while keeping O(1) low-CPU single-window tracking;\n2. Removed landing bounce when dropping the cat so it lands steadily on all four paws.",
-  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.1.1/DockCat-1.1.1-universal.zip",
-  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.1.1/DockCat-1.1.1-universal.dmg",
-  "sha256": "5bc176fd098f9b7d83196503efc71bcdfc5ac710f30321428a4d88b1aa7804f1"
+  "version": "1.2.0",
+  "build": 22,
+  "tag": "v1.2.0",
+  "publishedAt": "2026-12-30T12:08:00Z",
+  "notes": "2027 跨年特别版（v1.2.0）：\n1. 跨年零点惊喜烟花：2026 年 12 月 31 日晚跨年进入 2027 零点时全屏绽放「2027」粒子烟花与暖心祝福（若跨年当晚未开电脑，1 月 1 日首次打开电脑满 5 分钟自动送上惊喜）；\n2. 新年限定红围巾彩蛋：跨年烟花出现后自动为猫咪戴上针织红围巾，限定展示 1 天后自动隐藏；\n3. 新增单猫互动动作：侧坐按按钮随机嘀咕、扒 Dock 栏探爪并实时转头追视鼠标（支持压雪回弹）；\n4. 全新四季节气特效：春天步步生花、夏天沙漠风沙与夜晚萤火虫、秋天银杏枫叶、冬天飘雪积雪。\n\n2027 New Year Edition (v1.2.0):\n1. Full-screen 2027 New Year fireworks at midnight (or 5 minutes after first opening your Mac on Jan 1 if missed at midnight);\n2. Limited-edition red scarf unlocked for 24 hours after the fireworks;\n3. New solo-cat interactions: side-sit button pressing with random mumbles & Dock-edge peeking with 2.5D head/eye cursor tracking;\n4. Four-season solar-term desktop effects.",
+  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.0/DockCat-1.2.0-universal.zip",
+  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.0/DockCat-1.2.0-universal.dmg",
+  "sha256": "79e368dba5e7518ccbe04d6ca73aaae453eb8af940d6069072232678e07369e8"
 }
