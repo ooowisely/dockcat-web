@@ -65,9 +65,9 @@
       installDownload: '下载 macOS 通用版',
       installDownloadWin: '下载 Windows 版',
       installMetaPrefix: '当前版本：DockCat ',
-      installMetaSuffix: ' 内测版本 · 2,436,100 字节',
+      installMetaSuffix: ' 内测版本 · 2,435,795 字节',
       step1Title: '下载并拖入应用程序',
-      step1Body: '下载 <code>DockCat-1.1.0-universal.dmg</code>，双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹即可完成安装。',
+      step1Body: '下载 <code>DockCat-1.1.1-universal.dmg</code>，双击挂载后，将 <code>DockCat.app</code> 拖进「应用程序」文件夹即可完成安装。',
       step1Tip: '启动后小猫即会出现在 Dock 顶部边缘；右键小猫或点击菜单栏猫咪图标，即可换毛色、调体型、开大会、切换节气特效、定时提醒与开机自启。',
       step2Title: '首次打开，允许应用运行',
       step2Tip: '<strong>系统设置放行（推荐）：</strong>首次启动若提示来自未识别开发者，请在「<b>系统设置 → 隐私与安全性</b>」页面底部找到 DockCat，点击「<b>仍要打开</b>」，再重新打开它即可。',
@@ -138,9 +138,9 @@
       installDownload: 'Download for macOS',
       installDownloadWin: 'Download for Windows',
       installMetaPrefix: 'Current build: DockCat ',
-      installMetaSuffix: ' Beta · 2,436,100 bytes',
+      installMetaSuffix: ' Beta · 2,435,795 bytes',
       step1Title: 'Download & drag to Applications',
-      step1Body: 'Download <code>DockCat-1.1.0-universal.dmg</code>, mount it, and drag <code>DockCat.app</code> into your Applications folder.',
+      step1Body: 'Download <code>DockCat-1.1.1-universal.dmg</code>, mount it, and drag <code>DockCat.app</code> into your Applications folder.',
       step1Tip: 'Once launched, your cat appears on top of the Dock. Right-click it or click the menu bar icon to switch coats, resize, start a party, toggle solar-term effects, reminders, and launch at login.',
       step2Title: 'Allow on first launch',
       step2Tip: '<strong>System Settings (Recommended):</strong> If macOS warns about an unidentified developer, open <b>System Settings → Privacy &amp; Security</b>, scroll down to DockCat, click <b>Open Anyway</b>, and relaunch.',
@@ -199,7 +199,7 @@
     }
     const installMeta = document.getElementById('installMeta');
     if (installMeta) {
-      const ver = installMeta.querySelector('[data-stat-version]')?.textContent || 'v1.1.0';
+      const ver = installMeta.querySelector('[data-stat-version]')?.textContent || 'v1.1.1';
       installMeta.innerHTML = `${dict.installMetaPrefix}<b data-stat-version>${ver}</b>${dict.installMetaSuffix}`;
     }
   }
@@ -1268,9 +1268,9 @@
   }
   const CLIENT_OS = detectClientOS();
   let platformAssets = {
-    macUrl: 'https://github.com/ooowisely/dockcat-web/releases/download/v1.1.0/DockCat-1.1.0-universal.dmg',
+    macUrl: 'https://github.com/ooowisely/dockcat-web/releases/download/v1.1.1/DockCat-1.1.1-universal.dmg',
     winUrl: 'https://github.com/ooowisely/dockcat-web/releases/download/v1.1.0/DockCat-Windows-Setup.exe',
-    macVersion: 'v1.1.0',
+    macVersion: 'v1.1.1',
     winVersion: 'v1.0.15'
   };
   function applyPlatformDownloads() {
@@ -1354,7 +1354,7 @@
     const latest = releases[0];
     return {
       downloads: total,
-      version: latest.tag_name || 'v1.1.0',
+      version: latest.tag_name || 'v1.1.1',
       publishedAt: latest.published_at,
       updatedAt: new Date().toISOString(),
       macDownloadUrl: macDmg?.browser_download_url,
