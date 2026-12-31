@@ -1,10 +1,10 @@
 {
-  "version": "1.2.1",
-  "build": 23,
-  "tag": "v1.2.1",
-  "publishedAt": "2026-12-31T03:54:00Z",
-  "notes": "体验优化（v1.2.1）：\n1. 优化睡姿2打呼噜节奏：不会一睡下就持续打呼，改为熟睡后偶尔轻打一小段，气泡破灭瞬间呼噜声随之立刻停住；\n2. 优化抚摸互动：鼠标移到小猫身上变为小手且小猫乖乖坐下，持续抚摸超过 5 秒后小猫会舒服地直接躺下睡觉。\n\nExperience polish (v1.2.1):\n1. Refined Sleep Pose 2 purring: intermittent gentle purrs only while deeply asleep, stopping immediately the moment a bubble pops;\n2. Enhanced petting: hovering shows the hand cursor and makes the cat sit down, and continuous petting for 5 seconds puts the cat right to sleep.",
-  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.1/DockCat-1.2.1-universal.zip",
-  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.1/DockCat-1.2.1-universal.dmg",
-  "sha256": "84c7b4f0b2cd8fd7155697ae7ab1d38525554e9f86f4480886d9506f2a168b02"
+  "version": "1.2.2",
+  "build": 24,
+  "tag": "v1.2.2",
+  "publishedAt": "2026-12-31T06:53:00Z",
+  "notes": "音乐陪伴更新（v1.2.2）：\n1. 听歌自动坐下摇摆：零权限监控电脑音乐播放（支持网易云音乐、Apple Music、QQ 音乐、Spotify、Primuse 等各类播放器），放歌时小猫立刻坐下跟着节奏摇晃并飘出音符，暂停即刻停摇；\n2. 耳机自动佩戴：播放音乐且连接有线或蓝牙耳机（如 AirPods）时，小猫同步戴上复古头戴式大耳机一起听歌；\n3. 点击打断与冷却：摇摆时点击小猫可打断互动，持续放歌时 3~5 分钟后恢复摇摆，暂停后重新播放则立即触发；\n4. 拖拽小手细节：拎起小猫拖拽时鼠标切换为抓紧小手图标。\n\nMusic Companion Update (v1.2.2):\n1. Automatic music vibing: detects music playback with zero permission prompts (Apple Music, Spotify, NetEase Music, Primuse, and more) and stops immediately when paused;\n2. Auto headphones: puts retro over-ear headphones on your cat whenever headphones are connected while listening to music;\n3. Click to interrupt: clicking the cat pauses vibing for 3–5 minutes (resets immediately if music is paused and resumed);\n4. Grabbing hand cursor while dragging the cat.",
+  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.2/DockCat-1.2.2-universal.zip",
+  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.2/DockCat-1.2.2-universal.dmg",
+  "sha256": "03a74dd31b20af25240b40696550cfdc6176dcd41a07ddc6a5bcc9a239c1ce1a"
 }
