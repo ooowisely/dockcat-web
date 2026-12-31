@@ -1,10 +1,10 @@
 {
-  "version": "1.2.3",
-  "build": 25,
-  "tag": "v1.2.3",
-  "publishedAt": "2026-12-31T07:39:00Z",
-  "notes": "跨年体验优化（v1.2.3）：\n1. 确保跨年零点时即使全屏看晚会或全屏使用软件，也能准时触发 2027 跨年惊喜烟花与 1 天限定红围巾彩蛋；\n2. 包含 v1.2.2 全部音乐陪伴新特性（听歌自动坐下摇摆、连接耳机自动佩戴耳机、点击打断与抓起小手光标）。\n\nNew Year Polish (v1.2.3):\n1. Ensures 2027 midnight fireworks & 24-hour red scarf trigger on time even while watching full-screen videos or using full-screen apps;\n2. Includes all v1.2.2 music companion features (auto music vibing, auto headphones, click to interrupt, and grabbing hand cursor).",
-  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.3/DockCat-1.2.3-universal.zip",
-  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.3/DockCat-1.2.3-universal.dmg",
-  "sha256": "f706cb20c4e982876071ba1cfe217e1480f66adc9cda745e73d3743db546a37f"
+  "version": "1.2.4",
+  "build": 26,
+  "tag": "v1.2.4",
+  "publishedAt": "2026-12-31T11:37:00Z",
+  "notes": "音乐识别修复（v1.2.4）：\n1. 修复未播放音乐时因后台 WebKit / 浏览器 / 视频软件等非音乐进程活跃导致的偶发误触发摇摆问题；\n2. 保持对网易云音乐、Apple Music、QQ 音乐、Spotify、Primuse 等音乐播放器的精准响应。\n\nMusic Detection Fix (v1.2.4):\n1. Fixed occasional false-positive music vibing triggered by background WebKit, browser, or non-music system processes;\n2. Keeps accurate detection for Apple Music, Spotify, NetEase Music, QQ Music, Primuse, and other dedicated music players.",
+  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.4/DockCat-1.2.4-universal.zip",
+  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.4/DockCat-1.2.4-universal.dmg",
+  "sha256": "aef05d0ba4d32f9c3c4688f023d07bd0f853fde65767b92bfe0d95cf21232dbc"
 }
