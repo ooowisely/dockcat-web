@@ -56,7 +56,7 @@
       winTag: 'TAURI V2 · 3.0 MB',
       winCardTitle: 'Windows 安装指南',
       winDownloadExe: '下载 Windows 安装包',
-      winDownloadSub: 'v1.1.12 · 5.6 MB · 支持静默更新',
+      winDownloadSub: 'v1.1.13 · 5.6 MB · 支持静默更新',
       winStep1Title: '下载并运行安装包',
       winStep1Body: '下载 <code>DockCat-Windows-Setup.exe</code>（仅 3.0 MB，复用系统 WebView2），双击按安装向导完成安装，无需管理员权限。',
       winStep2Title: '首次启动放行提示',
@@ -129,7 +129,7 @@
       winTag: 'TAURI V2 · 3.0 MB',
       winCardTitle: 'Windows Guide',
       winDownloadExe: 'Download for Windows',
-      winDownloadSub: 'v1.1.12 · 5.6 MB · Auto Update',
+      winDownloadSub: 'v1.1.13 · 5.6 MB · Auto Update',
       winStep1Title: 'Download & run the installer',
       winStep1Body: 'Download <code>DockCat-Windows-Setup.exe</code> (only 3.0 MB, uses built-in WebView2) and follow the setup wizard. No admin privileges required.',
       winStep2Title: 'Allow on first launch',
@@ -1269,7 +1269,7 @@
   const CLIENT_OS = detectClientOS();
   let platformAssets = {
     macUrl: 'https://github.com/ooowisely/dockcat-web/releases/download/v1.1.1/DockCat-1.1.1-universal.dmg',
-    winUrl: 'https://github.com/ooowisely/dockcat-web/releases/download/v1.1.12/DockCat-Windows-Setup.exe',
+    winUrl: 'https://github.com/ooowisely/dockcat-web/releases/download/v1.1.13/DockCat-Windows-Setup.exe',
     macVersion: 'v1.1.1',
     winVersion: 'v1.0.15'
   };
