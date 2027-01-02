@@ -1,13 +1,13 @@
 {
-  "downloads": 268,
+  "downloads": 270,
   "breakdown": {
     "dmg": 108,
     "zip": 89,
-    "exe": 71
+    "exe": 73
   },
-  "version": "v1.2.4",
-  "publishedAt": "2026-12-31T11:46:36Z",
-  "updatedAt": "2027-01-02T05:54:49Z",
-  "downloadUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.4/DockCat-1.2.4-universal.dmg",
+  "version": "v1.2.5",
+  "publishedAt": "2027-01-02T05:59:33Z",
+  "updatedAt": "2027-01-02T05:59:55Z",
+  "downloadUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.5/DockCat-1.2.5-universal.dmg",
   "source": "github-releases"
 }
