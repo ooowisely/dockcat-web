@@ -1,10 +1,10 @@
 {
-  "version": "1.2.4",
-  "build": 26,
-  "tag": "v1.2.4",
-  "publishedAt": "2026-12-31T11:37:00Z",
-  "notes": "音乐识别修复（v1.2.4）：\n1. 修复未播放音乐时因后台 WebKit / 浏览器 / 视频软件等非音乐进程活跃导致的偶发误触发摇摆问题；\n2. 保持对网易云音乐、Apple Music、QQ 音乐、Spotify、Primuse 等音乐播放器的精准响应。\n\nMusic Detection Fix (v1.2.4):\n1. Fixed occasional false-positive music vibing triggered by background WebKit, browser, or non-music system processes;\n2. Keeps accurate detection for Apple Music, Spotify, NetEase Music, QQ Music, Primuse, and other dedicated music players.",
-  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.4/DockCat-1.2.4-universal.zip",
-  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.4/DockCat-1.2.4-universal.dmg",
-  "sha256": "aef05d0ba4d32f9c3c4688f023d07bd0f853fde65767b92bfe0d95cf21232dbc"
+  "version": "1.2.5",
+  "build": 27,
+  "tag": "v1.2.5",
+  "publishedAt": "2027-01-02T05:59:00Z",
+  "notes": "新增单猫闲置互动（v1.2.5）：\n1. 单猫长时间未互动（45 秒）后，会自动在 Dock 上摆出按钮并反复按压 40~60 秒；\n2. 每次按压会弹出可爱圆角对话气泡，随机嘀咕 28 句中英文台词；\n3. 自动自然触发，不占用右键菜单项（不含其他未发布测试功能）。\n\nNew idle interaction (v1.2.5):\n1. In single-cat mode, after 45s without interaction, the cat automatically sits beside a cute button and presses it for 40–60s;\n2. Each press pops up a rounded speech bubble with one of 28 random localized lines;\n3. Triggers automatically with no extra menu item.",
+  "zipUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.5/DockCat-1.2.5-universal.zip",
+  "dmgUrl": "https://github.com/ooowisely/dockcat-web/releases/download/v1.2.5/DockCat-1.2.5-universal.dmg",
+  "sha256": "26ed79da5e0dd297bf61d0c2c5cd4fe244496b51d658ce05527c617fedbb5b25"
 }
